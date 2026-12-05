@@ -2,8 +2,6 @@ THE WITCHER 3 MODMANAGER²
 Version 0.3.23 · ODSystem
 For The Witcher 3: Wild Hunt – Remastered on Windows
 
-SUPPORT AND REPORT ERRORS
-odsystemsupport@gmail.com
 
 In ModManager² you can find the address under “Info & Support”.
 If you receive an error message, you can copy the report directly in the window.
@@ -34,8 +32,6 @@ THE WITCHER 3 MODMANAGER²
 Version 0.3.23 · ODSystem
 Für The Witcher 3: Wild Hunt – Remastered unter Windows
 
-SUPPORT UND FEHLER MELDEN
-odsystemsupport@gmail.com
 
 Im ModManager² findest du die Adresse unter „Info & Support“.
 Bei einer Fehlermeldung kannst du den Bericht direkt im Fenster kopieren
