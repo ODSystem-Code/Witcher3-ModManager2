@@ -1,5 +1,37 @@
 THE WITCHER 3 MODMANAGER²
 Version 0.3.23 · ODSystem
+For The Witcher 3: Wild Hunt – Remastered on Windows
+
+SUPPORT AND REPORT ERRORS
+odsystemsupport@gmail.com
+
+In ModManager² you can find the address under “Info & Support”.
+If you receive an error message, you can copy the report directly in the window.
+or transfer it to your email program using "Open email draft".
+
+Send the error report and briefly describe what you did, what you
+You expected and what happened. If a specific mod is affected
+If it is, please state its name and version. A screenshot is helpful.
+when the error is difficult to describe.
+
+Check the report for personal information before sending it, for example:
+Your Windows username in file paths. Passwords and personal information.
+Nexus API keys do not belong in a bug report.
+
+START
+1. Unzip the entire folder and start WitcherWerkstatt.exe.
+2. If Windows cannot find the required runtime, install the
+   .NET 10 Desktop Runtime for Windows x64 from Microsoft.
+3. If necessary, select the game folder under "Paths and Import" and the
+   Document folder from The Witcher 3.
+4. Open ZIP, RAR, or 7z mod archives via "Add archive" or
+   Drag them into the window. Check the preview before applying.
+
+The ModManager² is an independent tool from ODSystem.
+
+
+THE WITCHER 3 MODMANAGER²
+Version 0.3.23 · ODSystem
 Für The Witcher 3: Wild Hunt – Remastered unter Windows
 
 SUPPORT UND FEHLER MELDEN
