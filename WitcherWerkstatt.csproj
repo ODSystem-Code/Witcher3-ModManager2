@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>WitcherWerkstatt</AssemblyName>
+    <RootNamespace>WitcherWerkstatt</RootNamespace>
+    <Version>0.3.23</Version>
+    <ApplicationIcon>Assets\WolfMedallion.ico</ApplicationIcon>
+    <Authors>ODSystem</Authors>
+    <Company>ODSystem</Company>
+    <Product>The Witcher 3 Modmanager</Product>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SharpCompress" Version="0.50.12-witcherwerkstatt.1" />
+    <Resource Include="Assets\WolfMedallion.png" />
+    <Resource Include="Assets\WolfMedallion.ico" />
+  </ItemGroup>
+</Project>
