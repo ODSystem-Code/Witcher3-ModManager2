@@ -1,0 +1,25 @@
+name: Publish 0.4.6
+on:
+  push:
+    branches: [publish-v0.4.6]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'ODSystem-Code/Witcher3-ModManager2' && github.event.created
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish verified Windows ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          curl -fsSL 'https://raw.githubusercontent.com/ODSystem-Code/Witcher3-ModManager2/180414f7ad67fefe7f6bbe04bdebfbc3f0331024/downloads/Witcher3-ModManager2-v0.4.6-Windows.zip' -o 'Witcher3-ModManager2-v0.4.6-Windows.zip'
+          echo '7EDE324A76A115E6D9073C1F5DB305F492035CA866C3B2E99CBFD4706AB36E2F  Witcher3-ModManager2-v0.4.6-Windows.zip' | sha256sum -c -
+          gh release create v0.4.6 'Witcher3-ModManager2-v0.4.6-Windows.zip' --repo 'ODSystem-Code/Witcher3-ModManager2' --target 180414f7ad67fefe7f6bbe04bdebfbc3f0331024 --latest --title 'The Witcher 3 ModManager² v0.4.6' --notes 'Die Nexus-Prüfung unterscheidet Hauptdateien und optionale Dateien mit eigenen Versionsnummern. Neu seit 0.3.24 sind auch Hexersinne, die Systemprüfung und Reparaturberichte.
+
+          Das Windows-ZIP vollständig entpacken und **The Witcher3 ModManager².exe** starten. Benötigt die .NET 10 Desktop Runtime für Windows x64.
+
+          [Alle Änderungen](https://github.com/ODSystem-Code/Witcher3-ModManager2/blob/v0.4.6/CHANGELOG.md)
+
+          SHA-256 `7EDE324A76A115E6D9073C1F5DB305F492035CA866C3B2E99CBFD4706AB36E2F`'
