@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>WitcherWerkstatt</AssemblyName>
     <RootNamespace>WitcherWerkstatt</RootNamespace>
-    <Version>0.3.23</Version>
+    <Version>0.4.6</Version>
     <ApplicationIcon>Assets\WolfMedallion.ico</ApplicationIcon>
     <Authors>ODSystem</Authors>
     <Company>ODSystem</Company>
@@ -19,3 +19,4 @@
     <Resource Include="Assets\WolfMedallion.ico" />
   </ItemGroup>
 </Project>
+

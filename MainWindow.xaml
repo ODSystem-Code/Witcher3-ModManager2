@@ -184,7 +184,20 @@
     <Border Grid.Column="1" Width="28" Height="28" HorizontalAlignment="Left" Background="#32271F" CornerRadius="6">
      <TextBlock Text="{Binding Monogram}" FontWeight="SemiBold" FontSize="10" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{StaticResource Copper}"/>
     </Border>
-    <TextBlock Grid.Column="2" Style="{StaticResource TableText}" Text="{Binding DisplayName}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+    <DockPanel Grid.Column="2"><TextBlock Text="{Binding UpdateMark}" ToolTip="{Binding UpdateHint}" FontSize="16" VerticalAlignment="Center" Background="Transparent">
+      <TextBlock.Style>
+       <Style TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#78D990"/>
+        <Style.Triggers>
+         <DataTrigger Binding="{Binding UpdateMark}" Value="?">
+          <Setter Property="Foreground" Value="#FFD54F"/>
+          <Setter Property="FontWeight" Value="Bold"/>
+          <Setter Property="Padding" Value="2,0,6,0"/>
+         </DataTrigger>
+        </Style.Triggers>
+       </Style>
+      </TextBlock.Style>
+     </TextBlock><TextBlock Style="{StaticResource TableText}" Text="{Binding DisplayName}" FontWeight="SemiBold" VerticalAlignment="Center"/></DockPanel>
    </Grid>
   </DataTemplate>
   <DataTemplate x:Key="StatusTemplate">
@@ -202,10 +215,15 @@
   </DataTemplate>
  </Window.Resources>
  <Grid>
-  <Grid.ColumnDefinitions><ColumnDefinition Width="212"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <Grid.ColumnDefinitions><ColumnDefinition Width="236"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
   <Border Background="#1B1A17" BorderBrush="{StaticResource Edge}" BorderThickness="0,0,1,0">
    <DockPanel Margin="16,22,16,14" LastChildFill="True">
-    <StackPanel DockPanel.Dock="Top">
+    <StackPanel DockPanel.Dock="Bottom">
+     <Button Style="{StaticResource Nav}" Click="OpenSupport" Content="{local:Loc 'Info &amp; Support'}" Margin="0,0,0,8"/>
+     <TextBlock x:Name="GameLabel" Margin="4,0,0,9" Foreground="{StaticResource Soft}" TextTrimming="CharacterEllipsis"/>
+     <Button x:Name="LaunchButton" Style="{StaticResource Primary}" Click="LaunchGame" Content="{local:Loc 'Spiel starten'}"/>
+    </StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel>
      <Grid Margin="3,0,0,27">
       <Grid.ColumnDefinitions><ColumnDefinition Width="52"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
       <Border Width="42" Height="42" CornerRadius="8" Background="#30251C" BorderBrush="#604632" BorderThickness="1" HorizontalAlignment="Left">
@@ -234,6 +252,8 @@
      <Border Height="1" Background="{StaticResource Edge}" Margin="3,18"/>
      <Button Style="{StaticResource Nav}" Click="OpenPaths" Content="{local:Loc 'Pfade und Import'}"/>
      <Button Style="{StaticResource Nav}" Click="OpenMerger" Content="Script Merger"/>
+     <Button x:Name="HuntNav" Style="{StaticResource Nav}" Click="OpenHunt" Foreground="{StaticResource Copper}" Content="Hexersinne"/>
+     <Button x:Name="HealthNav" Style="{StaticResource Nav}" Click="OpenHealth" Content="Systemprüfung"/>
      <Border Height="1" Background="{StaticResource Edge}" Margin="3,14,3,9"/>
      <Button Style="{StaticResource Nav}" Click="OpenNexusSite" Content="Nexus Mods"/>
      <Border x:Name="NexusCard" Visibility="Collapsed" Background="{StaticResource Panel}"
@@ -252,13 +272,8 @@
        <Button x:Name="NexusConnectButton" Click="ConnectNexus" Content="{local:Loc 'Nexus verbinden'}" Margin="0,5,0,0" Padding="7,5"/>
       </StackPanel>
      </Border>
-    </StackPanel>
-    <StackPanel DockPanel.Dock="Bottom">
-     <Button Style="{StaticResource Nav}" Click="OpenSupport" Content="{local:Loc 'Info &amp; Support'}" Margin="0,0,0,8"/>
-     <TextBlock x:Name="GameLabel" Margin="4,0,0,9" Foreground="{StaticResource Soft}" TextTrimming="CharacterEllipsis"/>
-     <Button x:Name="LaunchButton" Style="{StaticResource Primary}" Click="LaunchGame" Content="{local:Loc 'Spiel starten'}"/>
-    </StackPanel>
-    <Grid/>
+    </StackPanel></ScrollViewer>
+
    </DockPanel>
   </Border>
   <Grid Grid.Column="1" Margin="25,22,25,11">
@@ -300,11 +315,12 @@
     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
     <TextBlock Text="{local:Loc 'Suchen'}" VerticalAlignment="Center" Margin="0,0,10,0" Style="{StaticResource Quiet}"/>
     <TextBox x:Name="SearchBox" Grid.Column="1" TextChanged="SearchChanged" AutomationProperties.Name="{local:Loc 'Mods suchen'}" ToolTip="{local:Loc 'Name, Autor, Kategorie oder Dateipfad'}"/>
+    <StackPanel Grid.Column="4" Orientation="Horizontal"><Button x:Name="UpdateFilter" Click="ToggleUpdates" Margin="8,0,0,0" Content="⬆ Updates"/><Button Click="UpdateOptions" Content="⚙ Nexus" Margin="6,0,0,0"/></StackPanel>
     <Button x:Name="FilterActive" Grid.Column="2" Margin="10,0,0,0" Click="ToggleFilter" Content="{local:Loc 'Nur aktive'}"/>
     <Button Grid.Column="3" Margin="8,0,0,0" Click="RefreshClicked" Content="{local:Loc 'Neu einlesen'}"/>
    </Grid>
    <Grid Grid.Row="2">
-    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="13"/><ColumnDefinition Width="292"/></Grid.ColumnDefinitions>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="13"/><ColumnDefinition Width="324"/></Grid.ColumnDefinitions>
     <Border Background="{StaticResource Panel}" BorderBrush="{StaticResource Edge}" BorderThickness="1" CornerRadius="9" ClipToBounds="True">
      <Grid>
       <DataGrid x:Name="Library" SelectionChanged="SelectionChanged" SizeChanged="LibrarySizeChanged">
@@ -314,6 +330,7 @@
         <DataGridTextColumn Header="{local:Loc 'Version'}" Binding="{Binding VersionText}" ElementStyle="{StaticResource TableText}" Width="118"/>
         <DataGridTextColumn Header="{local:Loc 'Quelle'}" Binding="{Binding OriginText}" ElementStyle="{StaticResource TableText}" Width="115"/>
         <DataGridTemplateColumn x:Name="CategoryColumn" Header="{local:Loc 'Kategorie'}" CellTemplate="{StaticResource CategoryTemplate}" SortMemberPath="Category" Width="220" MinWidth="92"/>
+        <DataGridTextColumn Header="ID" Binding="{Binding NexusModId, TargetNullValue=—}" SortMemberPath="NexusModId" ElementStyle="{StaticResource TableText}" Width="82" MinWidth="54"/>
        </DataGrid.Columns>
       </DataGrid>
       <DataGrid x:Name="Order" Visibility="Collapsed" SelectionChanged="OrderSelected" SizeChanged="OrderSizeChanged">
@@ -337,6 +354,7 @@
        <WrapPanel Margin="0,13,0,0">
         <Button x:Name="ToggleButton" Style="{StaticResource Primary}" Click="ToggleMod" Margin="0,0,6,6" Content="{local:Loc 'Aktivieren'}"/>
         <Button x:Name="FolderButton" Click="OpenFolder" Margin="0,0,6,6" Content="{local:Loc 'Dateiort'}"/>
+        <Button x:Name="FilesButton" Click="OpenFiles" Content="Nexus ↓" Margin="0,0,6,6"/>
         <Button x:Name="NexusButton" Click="OpenNexus" Margin="0,0,6,6" Content="Nexus"/>
         <Button x:Name="UpdateButton" Click="UpdateMod" Margin="0,0,6,6" Content="{local:Loc 'Archiv aktualisieren'}"/>
         <Button x:Name="RemoveButton" Click="RemoveMod" Margin="0,0,6,6" Content="{local:Loc 'Deinstallieren'}"/>
@@ -365,9 +383,12 @@
     </Border>
    </Grid>
    <DockPanel Grid.Row="3" Margin="0,10,0,0">
+    <TextBlock x:Name="UpdateSummary" DockPanel.Dock="Right" Foreground="#78D990" Margin="12,0,0,0"/>
     <TextBlock x:Name="CountLabel" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Margin="12,0,0,0"/>
     <TextBlock x:Name="Footer" Style="{StaticResource Quiet}" TextTrimming="CharacterEllipsis"/>
    </DockPanel>
   </Grid>
  </Grid>
 </Window>
+
+

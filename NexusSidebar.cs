@@ -18,7 +18,7 @@ public partial class MainWindow
         Timeout = TimeSpan.FromSeconds(12)
     };
     private static readonly Regex NexusId = new(@"^[1-9][0-9]{0,9}$", RegexOptions.CultureInvariant);
-    private readonly Dictionary<string, (DateTime Timestamp, string Version, BitmapSource? Image)> nexusCache = new();
+    private readonly Dictionary<string, (DateTime Timestamp, BitmapSource? Image)> nexusCache = new();
     private Dictionary<string, string>? nexusLinks;
     private string? nexusKey;
     private CancellationTokenSource? nexusRequest;
@@ -114,6 +114,8 @@ public partial class MainWindow
             }
             finally { File.Delete(temp); }
             nexusLinks = copy;
+            MarkUpdates();
+            ApplyFilter();
             nexusSelection = null;
             Detail();
         });
@@ -121,10 +123,13 @@ public partial class MainWindow
 
     private void ConnectNexus(object sender, RoutedEventArgs e)
     {
-        var key = EditNexusValue("Nexus verbinden", "Gib deinen persönlichen Nexus-API-Schlüssel ein. Er gilt nur für diese Sitzung.", new PasswordBox(), linkToApi: true);
+        var key = EditNexusValue("Nexus verbinden", "Gib deinen persönlichen Nexus-API-Schlüssel ein. Windows speichert ihn verschlüsselt für dein Benutzerkonto.", new PasswordBox(), linkToApi: true);
         if (string.IsNullOrWhiteSpace(key)) return;
+        if (!SaveKey(key)) return;
         nexusKey = key;
         nexusCache.Clear();
+        if (autoCheck) CheckUpdates(true);
+        else MarkUpdates();
         nexusSelection = null;
         Detail();
     }
@@ -135,8 +140,8 @@ public partial class MainWindow
         var visible = mod is not null && mod.Origin != "mod.io";
         NexusCard.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
         var address = NexusAddress(mod);
-        var id = address?.Segments.Last().TrimEnd('/');
-        var selection = visible ? $"{NexusLinkKey(mod!)}|{id}|{mod!.Version}|{UiText.Current.Code}" : "";
+        var id = address?.Segments[3].TrimEnd('/');
+        var selection = visible ? $"{NexusLinkKey(mod!)}|{id}|{mod!.ArchiveName}|{mod.Version}|{UiText.Current.Code}" : "";
         if (nexusSelection == selection) return;
         nexusSelection = selection;
         nexusRequest?.Cancel();
@@ -162,17 +167,35 @@ public partial class MainWindow
         nexusRequest = request;
         try
         {
-            if (!nexusCache.TryGetValue(id, out var item) || DateTime.UtcNow - item.Timestamp > TimeSpan.FromMinutes(10))
+            if (!results.TryGetValue(id,out var catalog) || catalog.At>DateTime.UtcNow ||
+                DateTime.UtcNow-catalog.At>TimeSpan.FromMinutes(10))
             {
-                NexusStatus.Text = T("Nexus-Daten werden geladen …");
-                item = await ReadNexus(NexusClient, id, key, request.Token);
-                if (request.IsCancellationRequested) return;
-                nexusCache[id] = item;
+                NexusStatus.Text=T("Nexus-Daten werden geladen …");
+                var live=await ReadCatalog(NexusClient,id,key,request.Token);
+                if(request.IsCancellationRequested)return;
+                PublishCatalog(id,live);
+                if(request.IsCancellationRequested || nexusSelection!=selection)return;
             }
-            NexusLiveVersion.Text = T("Nexus-Version: {0}", item.Version.Length == 0 ? "—" : item.Version);
-            NexusImage.Source = item.Image;
-            NexusImageFrame.Visibility = item.Image is null ? Visibility.Collapsed : Visibility.Visible;
-            NexusStatus.Text = CompareNexusVersion(mod.Version, item.Version) ? T("Neuere Versionsnummer auf Nexus.") : "";
+            var file=OnlineFile(mod,id);
+            var online=file?.Version??"";
+            NexusLiveVersion.Text=T("Nexus-Version: {0}",online.Length==0?"—":online);
+            if(file?.Category=="OPTIONAL") NexusLiveVersion.Text+=L(" · Optional"," · Optional"," · 可选");
+            NexusLiveVersion.ToolTip=file?.Name;
+            NexusStatus.Text=file==null ? UnknownVariant :
+                CompareNexusVersion(mod.Version,online)?T("Neuere Versionsnummer auf Nexus."):"";
+            // Artwork belongs to the page. It must never supply the package version.
+            try
+            {
+                if(!nexusCache.TryGetValue(id,out var item) || DateTime.UtcNow-item.Timestamp>TimeSpan.FromMinutes(10))
+                {
+                    var image=await ReadNexusImage(NexusClient,id,key,request.Token);
+                    if(request.IsCancellationRequested)return;
+                    nexusCache[id]=item=(DateTime.UtcNow,image);
+                }
+                NexusImage.Source=item.Image;
+                NexusImageFrame.Visibility=item.Image==null?Visibility.Collapsed:Visibility.Visible;
+            }
+            catch(Exception ex) when(ex is HttpRequestException or JsonException or IOException or OperationCanceledException or FormatException or InvalidOperationException) { }
         }
         catch (OperationCanceledException) when (request.IsCancellationRequested) { }
         catch (HttpRequestException ex) when (!request.IsCancellationRequested && (ex.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden))
@@ -197,27 +220,28 @@ public partial class MainWindow
 
     internal static bool CompareNexusVersion(string installed, string online)
     {
-        static Version? Parse(string value)
+        return Parse(installed) is { } current && Parse(online) is { } latest && latest > current;
+    }
+
+    private static Version? Parse(string value)
         {
             var numeric = value.Trim().TrimStart('v', 'V');
             if (!Regex.IsMatch(numeric, @"^\d+(?:\.\d+){0,3}$")) return null;
             var parts = numeric.Split('.');
             return Version.TryParse(string.Join(".", parts.Concat(Enumerable.Repeat("0", 4 - parts.Length))), out var version) ? version : null;
         }
-        return Parse(installed) is { } current && Parse(online) is { } latest && latest > current;
-    }
-
-    private static async Task<(DateTime Timestamp, string Version, BitmapSource? Image)> ReadNexus(HttpClient client, string id, string key, CancellationToken token)
+    private static async Task<BitmapSource?> ReadNexusImage(HttpClient client, string id, string key, CancellationToken token)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, $"https://api.nexusmods.com/v1/games/witcher3/mods/{id}.json");
         request.Headers.Add("apikey", key);
         var versionNumber = typeof(MainWindow).Assembly.GetName().Version!.ToString(3);
         request.Headers.UserAgent.ParseAdd($"WitcherWerkstatt/{versionNumber}");
+
         using var response = await client.SendAsync(request, token);
         response.EnsureSuccessStatusCode();
         using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync(token));
         var root = body.RootElement;
-        var version = root.TryGetProperty("version", out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() ?? "" : "";
+
         BitmapSource? image = null;
         if (root.TryGetProperty("picture_url", out var picture) && picture.ValueKind == JsonValueKind.String &&
             Uri.TryCreate(picture.GetString(), UriKind.Absolute, out var url) && url.Scheme == "https" &&
@@ -248,6 +272,7 @@ public partial class MainWindow
             }
             catch (Exception ex) when (ex is HttpRequestException or IOException or NotSupportedException or FormatException) { }
         }
-        return (DateTime.UtcNow, version, image);
+        return image;
     }
 }
+

@@ -13,6 +13,30 @@ public sealed class UiText : INotifyPropertyChanged
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WitcherWerkstatt", "language.txt");
     private static readonly Dictionary<string, (string English, string Chinese)> Dictionary = new(StringComparer.Ordinal)
     {
+        ["Updates verfügbar"] = ("Updates available", "可用更新"),
+        ["Mods von mod.io werden nicht über Nexus geprüft."] = ("Mods from mod.io cannot be checked via Nexus.", "无法通过 Nexus 检查 mod.io 的模组。"),
+        ["Nexus-ID fehlt. Über „Nexus-ID ändern“ kannst du die Mod verknüpfen."] = ("Missing Nexus ID. Use “Edit Nexus ID” to link the mod.", "缺少 Nexus ID。通过“编辑 Nexus ID”关联模组。"),
+        ["Die installierte Versionsnummer fehlt."] = ("The installed version number is missing.", "缺少已安装的版本号。"),
+        ["Die installierte Version „{0}“ lässt sich nicht vergleichen."] = ("Cannot compare installed version “{0}”.", "无法比较已安装版本“{0}”。"),
+        ["Nexus liefert keine Versionsnummer."] = ("Nexus returned no version number.", "Nexus 未提供版本号。"),
+        ["Die Nexus-Version „{0}“ lässt sich nicht vergleichen."] = ("Cannot compare Nexus version “{0}”.", "无法比较 Nexus 版本“{0}”。"),
+        ["? = nicht prüfbar"] = ("? = cannot check", "? = 无法检查"),
+        ["{0} Mod-Updates"] = ("{0} mod updates", "{0} 个模组更新"),
+        ["Prüfe Nexus {0}/{1}"] = ("Checking Nexus {0}/{1}", "正在检查 Nexus {0}/{1}"),
+        ["Prüfung unvollständig · ältere Daten möglich"] = ("Incomplete check · data may be stale", "检查未完成，数据可能已过期"),
+        ["Prüfergebnis konnte nicht gespeichert werden."] = ("Could not save results.", "无法保存结果。"),
+        [" · {0} nicht erreichbar"] = (" · {0} unavailable", " · {0} 个不可用"),
+        ["Beim Start nach Updates suchen"] = ("Check for updates at startup", "启动时检查更新"),
+        ["Updateanzahl anzeigen"] = ("Show update count", "显示更新数量"),
+        ["Bei jedem Start"] = ("Every launch", "每次启动"),
+        ["Frühestens nach {0} Stunden"] = ("After at least {0} hours", "至少间隔 {0} 小时"),
+        ["Jetzt prüfen"] = ("Check now", "立即检查"),
+        ["API-Schlüssel ändern"] = ("Change API key", "更改 API 密钥"),
+        ["API-Schlüssel löschen"] = ("Delete API key", "删除 API 密钥"),
+        ["Schlüssel konnte nicht gespeichert oder gelöscht werden."] = ("Could not save or delete key.", "无法保存或删除密钥。"),
+        ["Schlüssel nicht lesbar. Bitte Nexus erneut verbinden."] = ("Could not read key. Reconnect Nexus.", "无法读取密钥，请重新连接 Nexus。"),
+        ["Einstellungen konnten nicht gespeichert werden."] = ("Could not save settings.", "无法保存设置。"),
+        ["Noch nicht geprüft"] = ("Not checked yet", "尚未检查"),
         ["Mod-Seite öffnen"] = ("Open mod page", "打开模组页面"),
         ["Nexus verbinden"] = ("Connect Nexus", "连接 Nexus"),
         ["Nexus-ID ändern"] = ("Edit Nexus ID", "编辑 Nexus ID"),
@@ -26,7 +50,7 @@ public sealed class UiText : INotifyPropertyChanged
         ["Nexus-Zugriff abgelehnt. Prüfe deinen API-Schlüssel."] = ("Nexus access denied. Check your API key.", "Nexus 拒绝访问。请检查 API 密钥。"),
         ["Neuere Versionsnummer auf Nexus."] = ("Higher version number on Nexus.", "Nexus 上的版本号更高。"),
         ["Nexus-ID oder Witcher-3-Mod-Link eingeben. Ein leeres Feld entfernt die eigene Zuordnung."] = ("Enter a Nexus ID or a Witcher 3 mod link. Leave blank to clear your override.", "请输入 Nexus ID 或《巫师 3》模组链接。留空可清除自定义关联。"),
-        ["Gib deinen persönlichen Nexus-API-Schlüssel ein. Er gilt nur für diese Sitzung."] = ("Enter your personal Nexus API key. It is kept only for this session.", "请输入个人 Nexus API 密钥。密钥仅在当前会话中使用。"),
+        ["Gib deinen persönlichen Nexus-API-Schlüssel ein. Windows speichert ihn verschlüsselt für dein Benutzerkonto."] = ("Enter your personal Nexus API key. Windows encrypts and saves it for your user account.", "请输入个人 Nexus API 密钥。Windows 会为你的用户帐户加密保存密钥。"),
         ["Spielversion {0}"] = ("Game version {0}", "游戏版本 {0}"),
         ["EXE-Build {0}"] = ("Executable build {0}", "可执行文件构建版本 {0}"),
         ["Archiv: {0}"] = ("Archive: {0}", "压缩包：{0}"),
@@ -260,3 +284,4 @@ public sealed class LocExtension(string key) : MarkupExtension
     public override object ProvideValue(IServiceProvider serviceProvider) =>
         new Binding($"[{key}]") { Source = UiText.Current, Mode = BindingMode.OneWay }.ProvideValue(serviceProvider);
 }
+

@@ -43,6 +43,9 @@ internal record ModRow(string Name, string Origin, string Category, string Versi
         (uri.Host is "www.nexusmods.com" or "nexusmods.com") &&
         Regex.IsMatch(uri.AbsolutePath, @"^/witcher3/mods/[1-9]\d*(?:/.*)?$", RegexOptions.IgnoreCase) ? uri : null;
     public string PriorityText => Priority?.ToString() ?? T("Auto");
+    [JsonIgnore] public string? UpdateHint { get; set; }
+    [JsonIgnore] public long? NexusModId { get; set; }
+    [JsonIgnore] public string UpdateMark { get; set; } = "";
     public string VersionText => string.IsNullOrWhiteSpace(Version) ? "—" : Version;
     public string CategoryText => string.IsNullOrWhiteSpace(Category) ? "—" : T(Category);
     public string DisplayName => Receipt is null ? Name : Engine.NexusArchiveSource(Name).Name;
@@ -52,7 +55,7 @@ internal record Payload(string Path, string Hash);
 internal record Receipt(string Id, string Name, bool Enabled, Payload[] Files, string? Nexus = null, string? Version = null, string? ArchiveName = null);
 internal record Change(string Path, string? Before, string? After);
 internal record PackageUpdate(string FromVersion, string ToVersion);
-internal record Plan(string Title, Change[] Changes, string[]? Protected = null, string[]? Skipped = null, string[]? SavedLocalFiles = null, string? InstalledPackage = null, bool Overwrite = false, string[]? SharedFiles = null, Plan? RemoveShared = null, PackageUpdate? Update = null, string? UpdateBackupFolder = null);
+internal record Plan(string Title, Change[] Changes, string[]? Protected = null, string[]? Skipped = null, string[]? SavedLocalFiles = null, string? InstalledPackage = null, bool Overwrite = false, string[]? SharedFiles = null, Plan? RemoveShared = null, PackageUpdate? Update = null, string? UpdateBackupFolder = null, string? ExpectedManifest = null, RepairItem[]? RepairItems = null);
 internal record OrderRow(string Name, int? Priority, string Origin)
 {
     public string OriginText => T(Origin);
@@ -101,7 +104,8 @@ internal sealed class ModSettings
             var match = Setting.Match(lines[i]);
             if (!match.Success) continue;
             if (match.Groups[1].Value.Equals("Enabled", StringComparison.OrdinalIgnoreCase))
-                enabled = match.Groups[2].Value.Trim() != "0";
+                enabled = match.Groups[2].Value.Trim() != "0" &&
+                    !match.Groups[2].Value.Trim().Equals("false", StringComparison.OrdinalIgnoreCase);
             else if (int.TryParse(match.Groups[2].Value.Trim(), out int p)) priority = p;
         }
         return (enabled, priority);
@@ -171,8 +175,7 @@ internal sealed partial class Engine(Locations locations, string state)
         File.Exists(path) && File.GetLastWriteTimeUtc(path) >= Directory.GetCreationTimeUtc(locations.Game);
 
     private Receipt[] Receipts() => BelongsToCurrentInstallation(Manifest)
-        ? (Read<Receipt[]>(Manifest) ?? []).Where(receipt => !receipt.Enabled ||
-            receipt.Files.Any(file => ImportedPartExists(file.Path, fileOnly: true))).ToArray()
+        ? Read<Receipt[]>(Manifest) ?? []
         : [];
     private static string Relative(string path) => path.Replace('\\', '/');
     private static string? HashFile(string path)
@@ -347,7 +350,11 @@ internal sealed partial class Engine(Locations locations, string state)
             var hash = HashFile(temp)!;
             var target = Blob(hash);
             try { File.Move(temp, target); }
-            catch (IOException) when (File.Exists(target) && HashFile(target) == hash) { }
+            catch (IOException) when (File.Exists(target))
+            {
+                // A verified, freshly read copy can replenish a damaged cache object.
+                if (HashFile(target) != hash) File.Move(temp,target,true);
+            }
             return hash;
         }
         finally { File.Delete(temp); }
@@ -371,7 +378,7 @@ internal sealed partial class Engine(Locations locations, string state)
             var head = p[i].ToLowerInvariant();
             if (head == "mods" && p.Length > i + 2 && IsModFolder(p[i + 1]) &&
                 ((IgnoreCase.Equals(p[i + 2], "content") && p.Length > i + 3) ||
-                 (p.Length == i + 3 && (p[i + 2].ToLowerInvariant() is "input.settings.txt" or "version.txt" ||
+                 (p.Length == i + 3 && (p[i + 2].ToLowerInvariant() is "input.settings.txt" or "version.txt" or "potp_achievements.xml" or "third-party-notices.txt" ||
                     Path.GetExtension(p[i + 2]).ToLowerInvariant() is ".md" or ".pdf"))))
                 return string.Join('/', p.Skip(i));
             if (head == "dlc" && p.Length > i + 3 && IgnoreCase.Equals(p[i + 2], "content"))
@@ -485,7 +492,7 @@ internal sealed partial class Engine(Locations locations, string state)
         }
     }
 
-    public Plan ImportArchive(string path, string? update = null)
+    public Plan ImportArchive(string path, string? update = null, IReadOnlyDictionary<string,string>? assigned = null)
     {
         Ready();
         var initialManifest = HashFile(Manifest);
@@ -525,6 +532,17 @@ internal sealed partial class Engine(Locations locations, string state)
 
         if (old is not null)
         {
+            if (CheckUpdate(old,path,roots,paths,assigned) is Plan rejected) return rejected;
+            if (old.Enabled)
+            {
+                var filesCheck = FileCheck(old.Id);
+                if (filesCheck.Warning)
+                {
+                    if (filesCheck.Restore is Plan recovery)
+                        return recovery with { InstalledPackage = MainWindow.L("Zuerst werden nur fehlende Dateien repariert. Für ein Versionsupdate öffne das Archiv danach erneut.","Only missing files will be restored. Reopen the archive afterwards to update.","先恢复缺失文件，之后请重新打开压缩包以更新。") + Environment.NewLine + string.Join(Environment.NewLine,filesCheck.Notes) };
+                    return new Plan(filesCheck.Title, [], Skipped: [], InstalledPackage: string.Join(Environment.NewLine,filesCheck.Notes));
+                }
+            }
             var previous = old.Files.ToDictionary(file => file.Path, file => file.Hash, IgnoreCase);
             if (previous.Count == files.Count && files.All(file => previous.GetValueOrDefault(file.Path) == file.Hash))
                 return new Plan("Diese Mod ist bereits installiert.", [], Skipped: [.. skipped], InstalledPackage: old.Name);
@@ -712,15 +730,15 @@ internal sealed partial class Engine(Locations locations, string state)
         return new(key == "Priority" ? "Priorität ändern" : "Mod-Status ändern", [new(locations.Ini, before, Put(ini.Bytes()))]);
     }
 
-    private void Write(string path, string? hash)
+    private void Write(string path, string? hash, bool replace = true)
     {
         if (hash is null) { File.Delete(path); return; }
         var source = Blob(hash);
         if (HashFile(source) != hash) throw new IOException(T("Sicherung fehlt oder ist beschädigt: {0}", hash));
-        AtomicCopy(source, path);
+        AtomicCopy(source, path, replace);
     }
 
-    private static void AtomicCopy(string source, string destination)
+    private static void AtomicCopy(string source, string destination, bool replace = true)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
         var temp = destination + "." + Guid.NewGuid().ToString("N") + ".tmp";
@@ -732,7 +750,7 @@ internal sealed partial class Engine(Locations locations, string state)
                 from.CopyTo(to);
                 to.Flush(true);
             }
-            File.Move(temp, destination, true);
+            File.Move(temp, destination, replace);
         }
         finally { File.Delete(temp); }
     }
@@ -758,6 +776,7 @@ internal sealed partial class Engine(Locations locations, string state)
             _ = SafePath(locations.Settings, "mods.settings");
             return;
         }
+        if (IgnoreCase.Equals(path, Session)) return;
         if (IgnoreCase.Equals(path, Manifest))
         {
             _ = SafePath(state, "packages.json");
@@ -815,6 +834,16 @@ internal sealed partial class Engine(Locations locations, string state)
     {
         Ready();
         using var gate = Lock();
+        if (Hunting) throw new IOException("Hexersinne · Bitte zuerst die Diagnose beenden.");
+        if (plan.RepairItems is { Length: > 0 } items)
+            TrackRepair(items,()=>ApplyLocked(plan));
+        else ApplyLocked(plan);
+    }
+
+    private void ApplyLocked(Plan plan)
+    {
+        if (plan.ExpectedManifest != null && HashFile(Manifest) != plan.ExpectedManifest)
+            throw new IOException(T("Seit der Vorschau geändert: {0}",Manifest));
         if (BelongsToCurrentInstallation(Journal)) throw new IOException(T("Eine frühere Änderung muss zuerst wiederhergestellt werden."));
         foreach (var change in plan.Changes)
         {
@@ -825,7 +854,12 @@ internal sealed partial class Engine(Locations locations, string state)
         AtomicCopy(Blob(Put(JsonSerializer.SerializeToUtf8Bytes(plan.Changes, Json))), Journal);
         try
         {
-            foreach (var change in plan.Changes) Write(change.Path, change.After);
+            foreach (var change in plan.Changes)
+            {
+                if (change.Before != null && HashFile(change.Path) != change.Before)
+                    throw new IOException(T("Seit der Vorschau geändert: {0}", change.Path));
+                Write(change.Path, change.After, change.Before != null);
+            }
             File.Delete(Journal);
         }
         catch

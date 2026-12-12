@@ -35,7 +35,8 @@ public partial class MainWindow : Window
         WindowFrame.Attach(this);
         UpdateLanguage();
         NavAll.Tag = "selected";
-        Loaded += (_, _) => Refresh();
+        Loaded += (_, _) => { LoadUpdates(); Refresh(); if (autoCheck) CheckUpdates(false); };
+        Closed += (_, _) => { scan?.Cancel(); nexusRequest?.Cancel(); };
         PreviewKeyDown += (_, e) =>
         {
             if (e.Key == Key.F && Keyboard.Modifiers.HasFlag(ModifierKeys.Control))
@@ -59,7 +60,7 @@ public partial class MainWindow : Window
         return Locations.Detect();
     }
 
-    private void Refresh(string? selection = null)
+    private void Refresh(string? selection = null,bool skipHealth=false)
     {
         try
         {
@@ -78,8 +79,11 @@ public partial class MainWindow : Window
             GameLabel.Text = T("Spielpfad prüfen");
             Footer.Text = ex.Message;
         }
+        HuntLabel();
         ReadGameVersion();
+        MarkUpdates();
         ApplyFilter(selection);
+        if (IsLoaded && !skipHealth) CheckHealth();
     }
 
     internal void PreparePreview() => Refresh();
@@ -94,7 +98,10 @@ public partial class MainWindow : Window
         ChineseButton.IsChecked = code == "zh-CN";
         var version = Assembly.GetExecutingAssembly().GetName().Version!.ToString(3);
         VersionCredit.Text = $"v{version} · {T("von ODSystem")}";
+        HuntLabel();
+        HealthNav.Content = HealthTitle;
         ReadGameVersion();
+        MarkUpdates();
         FilterActive.Content = T("Nur aktive") + (activeOnly ? " ✓" : "");
     }
 
@@ -141,7 +148,7 @@ public partial class MainWindow : Window
         if (SearchBox is null || Library is null || CounterUnavailable()) return;
         var query = SearchBox.Text.Trim();
         bool Match(string? value) => (value ?? "").Contains(query, StringComparison.OrdinalIgnoreCase);
-        var library = mods.Where(m => (page != 2 || m.Receipt is not null) && (!activeOnly || m.Enabled) &&
+        var library = mods.Where(m => (!updatesOnly || page == 1 || m.UpdateMark == "⬆") && (page != 2 || m.Receipt is not null) && (!activeOnly || m.Enabled) &&
             (Match(m.Name) || Match(m.Author) || Match(m.Category) || Match(m.CategoryText) ||
              Match(m.Origin) || Match(m.OriginText) || m.Parts.Any(p => Match(p.Path)))).ToArray();
         var ordered = order.Where(r => Match(r.Name)).ToArray();
@@ -150,7 +157,7 @@ public partial class MainWindow : Window
         Order.ItemsSource = ordered;
         Library.Visibility = page == 1 ? Visibility.Collapsed : Visibility.Visible;
         Order.Visibility = page == 1 ? Visibility.Visible : Visibility.Collapsed;
-        FilterActive.Visibility = page == 1 ? Visibility.Collapsed : Visibility.Visible;
+        UpdateFilter.Visibility = FilterActive.Visibility = page == 1 ? Visibility.Collapsed : Visibility.Visible;
         PageTitle.Text = T(page switch { 1 => "Ladereihenfolge", 2 => "Eigene Pakete", _ => "Mod-Bibliothek" });
         PageSubtitle.Text = page switch
         {
@@ -160,7 +167,7 @@ public partial class MainWindow : Window
                 mods.Count(m => m.Enabled), mods.Count(m => m.Origin == "Redux"))
         };
         var count = page == 1 ? ordered.Length : library.Length;
-        EmptyMessage.Text = T(query.Length > 0 ? "Keine passenden Einträge."
+        EmptyMessage.Text = T(query.Length > 0 || updatesOnly && page != 1 ? "Keine passenden Einträge."
             : page == 2 ? "Ziehe ein ZIP, RAR oder 7z hierher oder wähle „Archiv hinzufügen“." : "Keine Einträge vorhanden.");
         EmptyMessage.Visibility = count == 0 ? Visibility.Visible : Visibility.Collapsed;
         CountLabel.Text = T("{0} sichtbar", count);
@@ -191,9 +198,9 @@ public partial class MainWindow : Window
     private void LibrarySizeChanged(object sender, SizeChangedEventArgs e)
     {
         if (NameColumn is null || CategoryColumn is null) return;
-        const double minName = 252;
-        const double minCategory = 220;
-        var fixedWidth = Library.Columns.Skip(1).Take(3).Sum(c => c.Width.Value);
+        const double minName = 194;
+        const double minCategory = 124;
+        var fixedWidth = Library.Columns.Where(c => c != NameColumn && c != CategoryColumn).Sum(c => c.Width.Value);
         var extra = Math.Max(0, e.NewSize.Width - fixedWidth - minName - minCategory - 19);
         ResizeDefaultColumn(NameColumn, minName + extra * .65, ref autoNameWidth);
         ResizeDefaultColumn(CategoryColumn, minCategory + extra * .35, ref autoCategoryWidth);
@@ -239,7 +246,7 @@ public partial class MainWindow : Window
         ToggleButton.Visibility = mod is { CanToggle: true } or { Removed: true } ? Visibility.Visible : Visibility.Collapsed;
         FolderButton.Visibility = mod is { Removed: false } && mod.Parts.Any(p => p.Kind != "Taste") || row?.Origin == "Spielordner"
             ? Visibility.Visible : Visibility.Collapsed;
-        NexusButton.Visibility = NexusAddress(mod) is not null ? Visibility.Visible : Visibility.Collapsed;
+        FilesButton.Visibility = NexusButton.Visibility = NexusAddress(mod) is not null ? Visibility.Visible : Visibility.Collapsed;
         UpdateNexusCard(mod);
         UpdateButton.Visibility = owned ? Visibility.Visible : Visibility.Collapsed;
         RemoveButton.Visibility = owned || mod?.CanRemove == true ? Visibility.Visible : Visibility.Collapsed;
@@ -278,9 +285,9 @@ public partial class MainWindow : Window
         });
     }
 
-    private void LaunchGame(object sender, RoutedEventArgs e) => Run(() => Launch(engine.Where.Exe));
-    private void OpenMerger(object sender, RoutedEventArgs e) => Run(() => Launch(engine.Where.Merger,
-        "Bitte Script Merger unter „Pfade und Import“ auswählen."));
+    private void LaunchGame(object sender, RoutedEventArgs e) { if (engine.Hunting) OpenHunt(sender,e); else Run(() => Launch(engine.Where.Exe)); }
+    private void OpenMerger(object sender, RoutedEventArgs e) { if (!HuntBlock()) Run(() => Launch(engine.Where.Merger,
+        "Bitte Script Merger unter „Pfade und Import“ auswählen.")); }
 
     private static void Launch(string path, string error = "Die Spiel-EXE wurde nicht gefunden.")
     {
@@ -293,7 +300,14 @@ public partial class MainWindow : Window
     private void PickArchive(string? receipt = null)
     {
         var picker = new OpenFileDialog { Filter = T("Mod-Archiv (*.zip, *.rar, *.7z)") + "|*.zip;*.rar;*.7z", Title = T(receipt is null ? "Mod-Archiv auswählen" : "Archiv für das Update auswählen") };
-        if (picker.ShowDialog(this) == true) _ = PlanAndApply(() => engine.ImportArchive(picker.FileName, receipt), archivePath: picker.FileName);
+        if (picker.ShowDialog(this) == true) ImportWithLinks(picker.FileName,receipt);
+    }
+
+    private void ImportWithLinks(string path,string? receipt=null)
+    {
+        var assigned=mods.Where(m=>m.Receipt!=null && m.NexusModId.HasValue)
+            .ToDictionary(m=>m.Receipt!,m=>m.NexusModId!.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        _ = PlanAndApply(()=>engine.ImportArchive(path,receipt,assigned),archivePath:path);
     }
 
     private void LibraryDragOver(object sender, DragEventArgs e)
@@ -307,7 +321,7 @@ public partial class MainWindow : Window
     private void LibraryDrop(object sender, DragEventArgs e)
     {
         if (!busy && IsArchiveDrop(e) && e.Data.GetData(DataFormats.FileDrop) is string[] files)
-            _ = PlanAndApply(() => engine.ImportArchive(files[0]), archivePath: files[0]);
+            ImportWithLinks(files[0]);
         e.Handled = true;
     }
 
@@ -361,7 +375,7 @@ public partial class MainWindow : Window
 
     private async Task PlanAndApply(Func<Plan> prepare, string? question = null, string? action = null, string? archivePath = null)
     {
-        if (busy) return;
+        if (busy || HuntBlock()) return;
         busy = true;
         IsEnabled = false;
         Footer.Text = T("Dateien werden geprüft …");
@@ -382,7 +396,9 @@ public partial class MainWindow : Window
             Footer.Text = T("Änderung wird angewendet …");
             await Task.Run(() => engine.Apply(confirmed));
             Refresh(selection);
-            Footer.Text = T("{0} · abgeschlossen", T(plan.Title));
+            Footer.Text = confirmed.RepairItems!=null && engine.ReportWriteFailed
+                ? L("Reparatur abgeschlossen · Bericht nicht gespeichert","Repair completed · Report not saved","修复完成 · 记录未保存")
+                : T("{0} · abgeschlossen", T(plan.Title));
         }
         catch (Exception ex)
         {
@@ -408,9 +424,10 @@ public partial class MainWindow : Window
         return window;
     }
 
-    private Plan? Confirm(Plan plan, string? question = null, string? action = null, string? selection = null)
+    private Plan? Confirm(Plan plan, string? question = null, string? action = null, string? selection = null, Window? owner = null)
     {
         var window = Dialog(question ?? plan.Title, plan.RemoveShared is null ? 770 : 820, 490);
+        if(owner!=null) window.Owner=owner;
         var layout = new DockPanel { Margin = new Thickness(18), LastChildFill = true };
         var title = new TextBlock { Text = question is not null ? T(question) : plan.Changes.Length == 0 ? T(plan.Title) : T("{0} · {1} Dateiänderungen", T(plan.Title), plan.Changes.Length), TextWrapping = TextWrapping.Wrap, FontSize = 21, Margin = new Thickness(0, 0, 0, 12) };
         DockPanel.SetDock(title, Dock.Top);
@@ -499,6 +516,7 @@ public partial class MainWindow : Window
 
     private void OpenPaths(object sender, RoutedEventArgs e)
     {
+        if (HuntBlock()) return;
         var window = Dialog("Pfade und Import", 740, 410);
         var values = new List<TextBox>();
         var form = new StackPanel { Margin = new Thickness(18) };
@@ -672,3 +690,4 @@ public partial class MainWindow : Window
         dialog.ShowDialog();
     }
 }
+
