@@ -1,8 +1,10 @@
 # Änderungen
 
-## 0.4.8 (Testversion)
+## 0.4.8 (Test 3)
 
 Mod-Radar: versions- und dateigeprüfte gemeinsame Funktionen in Systemprüfung und Installationsvorschau. Erste Regel: bestätigte Schnellreise-Kernfunktion von Almighty Geralt 2.0 und Fast Travel Anywhere NG 1.0.2 unabhängig vom aktuellen Schnellreise-Schalter. Zusätzliche Schutzprüfungen werden ausdrücklich genannt. Die Installationsvorschau zeigt, in welcher vorhandenen Mod die Funktion bereits enthalten ist.
+
+Test 3: All Quest Markers on Map Remaster 1.12.0 ergänzt. Fünf verifizierte Paarregeln für drei gemeinsame Funktionen: Schnellreise, echte Kartensymbole und Teleport zu eigenen Markierungen. Hinweise bleiben freiwillig und benennen Unterschiede.
 
 ## 0.4.7
 

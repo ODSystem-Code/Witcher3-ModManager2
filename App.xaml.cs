@@ -270,7 +270,9 @@ internal static class Test
         int Count(params ModRow[] rows) => engine.RadarCompare(rows,rules:[rule]).Length;
         Check(Count(rowA,rowB)==1,"Gemeinsame Skriptfunktion wurde nicht erkannt.");
         Check(engine.RadarCompare([rowA,rowB],rules:[rule]).Single().Description.Contains("Testunterschied"),"Unterschiede fehlen im Hinweis.");
-        Check(Engine.RadarRuleCount == 1,"Erstes verifiziertes Paar fehlt oder ungeprüfte Regeln sind aktiv.");
+        var secondRule = rule with { German="Zweite Testfunktion", English="Second test feature", Chinese="第二项测试功能" };
+        Check(engine.RadarCompare([rowA,rowB],rules:[rule,secondRule]).Length==2,"Mehrere gemeinsame Funktionen wurden nicht getrennt erkannt.");
+        Check(Engine.RadarRuleCount == 5,"Verifizierte Paarregeln fehlen oder ungeprüfte Regeln sind aktiv.");
         Check(Count(rowA with {Version="1.1"},rowB)==0,"Falsche Version erkannt.");
         Check(Count(rowA with {Nexus="https://www.nexusmods.com/witcher3/mods/900003"},rowB)==0,"Falsche Nexus-ID erkannt.");
         Check(Count(rowA with {Removed=true},rowB)==0,"Deinstallierte Mod wurde als vorhanden angezeigt.");
@@ -295,6 +297,7 @@ internal static class Test
         File.WriteAllText(PathFor(menu),menu);
         var incoming = new Receipt("fixture","Beta",true,[new(pb,Hash(pb))],rowB.Nexus,rowB.Version);
         var preview = engine.RadarCompare([rowA],incoming,[rule]).Single();
+        Check(engine.RadarCompare([rowA],incoming,[rule,secondRule]).Length==2,"Installationsvorschau verliert weitere gemeinsame Funktionen.");
         Check(preview.InstalledProvider=="Alpha (1.0)" && preview.Description.Contains("Bereits vorhanden in:"),"Installationshinweis nennt die vorhandene Mod nicht.");
         Check(engine.RadarCompare([rowA],incoming with {Version="2.1"},[rule]).Length==0,"Unbekannte Archivversion gemeldet.");
         Check(engine.RadarCompare([rowB],new Receipt("fixture","Alpha",true,[new(pa,Hash(pa)),new(menu,Hash(menu))],rowA.Nexus,rowA.Version),[rule]).Length==1,

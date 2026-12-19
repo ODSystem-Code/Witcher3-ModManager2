@@ -48,6 +48,40 @@ Die Version 1.0.2 bietet die gemeinsame Kernfunktion der Schnellreise zu entdeck
 
 **Entscheidung:** Eine Regel für die eindeutig belegte gemeinsame Schnellreise-Kernfunktion ist freigegeben. Sie erfordert die passenden Referenzversionen und Dateiprüfsummen sowie einen tatsächlich vorhandenen Mod-Ordner. Der Schnellreise-Schalter in `dx12user.settings` ist bewusst nicht Teil des Vergleichs. Die Hinweismeldung benennt ausdrücklich die zusätzlichen Schutzprüfungen und behauptet weder vollständige Austauschbarkeit noch geprüfte Laufzeitkompatibilität. Auch bei ausgeschalteter oder unbekannter Einstellung erscheint der Hinweis, sofern die Funktion durch die Dateien eindeutig belegt ist.
 
-### AllQuestMarkersOnMapRemaster (Nexus 13087, Version 1.12.0) – geprüft, keine Freigabe
+### All Quest Markers on Map Remaster (Nexus 13087, Version 1.12.0)
 
-Die Mod besitzt eine optional abschaltbare Schnellreisefunktion mit weiteren Optionen für Reisen im Kampf und zu unentdeckten Wegweisern. Die Implementierung unterscheidet sich von Almighty Geralt und besitzt zusätzliche Funktionen für Questmarker. Keine vollständige Gleichwertigkeit; keine produktive Paarregel. Originalskript `Mods/modAllQuestMarkersOnMapRemaster/content/scripts/local/AllQuestMarkersOnMapRemaster.ws`, SHA-256 `58165e8b9f1af315db56fd75d3358a49b0ea32b143fbc15d7cc226843f6d730b`.
+Originalarchiv vom 2026-12-02. Nach der Entscheidung, einzelne bestätigte Teilfunktionen unabhängig von anderen Mod-Funktionen zu melden, sind vier weitere Paarregeln freigegeben:
+
+| Mod-Paar | Gemeinsame Kernfunktion | Unterschiede |
+| --- | --- | --- |
+| Almighty Geralt / AQM | Schnellreise zu entdeckten Wegweisern von der Karte aus | AQM hat separate Reiseoptionen, u. a. für Kampf und unentdeckte Wegweiser; unterschiedliche Sperren |
+| Fast Travel Anywhere NG / AQM | Dieselbe Schnellreise-Kernfunktion | Unterschiedliche Schutzprüfungen und zusätzliche Kartenfunktionen |
+| Almighty Geralt / AQM | Tatsächliche Symbole für noch nicht besuchte Orte | AG ändert den Entdeckungsstatus; AQM kann die Darstellung ändern, ohne Orte zwingend als entdeckt zu markieren |
+| Almighty Geralt / AQM | Teleport zu eigenen Kartenmarkierungen | AG verwendet erste/letzte Markierung und Aktion; AQM Auswahl über die Karte |
+
+Die optionalen AQM-Schlüssel für Reisen, Marker und POI-Darstellung sowie die entsprechenden AG-Skriptfunktionen belegen die jeweiligen gemeinsamen Teilfunktionen. Keine Aussage zu vollständiger Gleichwertigkeit, tatsächlicher Aktivierung oder Laufzeitkompatibilität.
+
+Zusätzliche Prüfsignaturen (bereits oben aufgeführte AG-Dateien bleiben verpflichtend):
+
+| Originalpfad | SHA-256 |
+| --- | --- |
+| `Mods/modAllQuestMarkersOnMapRemaster/content/scripts/local/AllQuestMarkersOnMapRemaster.ws` | `58165e8b9f1af315db56fd75d3358a49b0ea32b143fbc15d7cc226843f6d730b` |
+| `bin/config/r4game/user_config_matrix/pc/AllQuestMarkersOnMapRemaster.xml` | `9ecc522436921bb3860e5a47990cbe1985f720cc7d7d924f2efeefb5b1deee28` |
+| `mods/modAlmightyGeralt/content/scripts/local/qol/revealMapIcons.ws` | `8972cc97861cb940cbd528d2cadcdb89a5e60b38c9e965eaf9396aa51e91938e` |
+| `mods/modAlmightyGeralt/content/scripts/local/ag_progress.ws` | `acda9b2361771f8549bc48f61539497d25db83fae525bec5df52984b0141b61e` |
+
+## Funktionsinventar und nächste Vergleiche
+
+Die fünf bereitgestellten Textdateien entsprechen den Dateien im AG-2.0-Originalarchiv. Das Menü enthält 562 Einträge, davon 42 Alias-Einträge: 520 eindeutige Kombinationen aus Gruppe und Schlüssel in 58 Gruppen. Darunter sind 225 Schalter, 117 Ganzzahlparameter, 86 Aktionen, 50 Auswahllisten und 42 Gleitkommaparameter. Das sind keine 520 eigenständigen Spielfunktionen: Parameter und Aktionen können zu derselben Funktion gehören. Die Gegenstands- und Begleiterkataloge zählen nicht als eigenständige Funktionen; Hook-Liste und Änderungsverlauf helfen bei der Zuordnung zur Implementierung.
+
+Als Nächstes sollen Originalarchive eigenständiger Mods für folgende im AG-Menü vorhandene Fähigkeiten verglichen werden:
+- Kein Fallschaden
+- Unbegrenzte Ausdauer
+- Automatische Beuteaufnahme
+- Automatisches Nachfüllen bzw. Anwendung von Ölen
+- Unbegrenzte Ausdauer von Plötze
+- Erhaltung von Effekten nach Meditation
+- Nachfüllen von Tränken und Bomben ohne Alkohol
+- Freischalten von Schnellreise-Wegweisern
+
+Diese Liste ist ausschließlich eine Recherchepriorität, keine veröffentlichte Erkennungsregel. Ein Eintrag wird erst in das Radar aufgenommen, wenn die gemeinsame Funktion auch in der anderen konkreten Mod-Version anhand ihrer Dateien belegt ist.
