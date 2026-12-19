@@ -34,11 +34,11 @@ internal sealed partial class Engine
         var active=rows.Where(r=>r.Enabled && !r.Removed).ToArray();
         Check("mods.settings",()=>SettingsCheck(ok));
         Check("Mod-Radar",()=>{
-            var overlaps = RadarCompare(rows,order);
-            var summary = overlaps.Length > 0 ? L("Bestätigte Funktionsüberschneidungen","Confirmed feature overlaps","已确认的功能重叠") :
+            var overlaps = RadarCompare(rows);
+            var summary = overlaps.Length > 0 ? L("Bestätigte gemeinsame Funktionen","Confirmed shared features","已确认的共同功能") :
                 RadarRuleCount == 0 ? L("Noch keine verifizierten Regeln","No verified rules yet","尚无已验证规则") :
                 L("Keine bestätigten Überschneidungen","No confirmed overlaps","无已确认重叠");
-            return new("",summary,overlaps.Select(o=>o.Description).ToArray(),overlaps.Length>0);
+            return new("",summary,overlaps.Length==0?[]:[L("Vergleicht vorhandene Funktionen unabhängig von ihrem aktuellen Schalterzustand.","Compares provided features regardless of their current toggle state.","比较已提供的功能，不受当前开关状态影响。"),..overlaps.Select(o=>o.Description)],overlaps.Length>0);
         });
         Check(L("Dateivollständigkeit","File completeness","文件完整性"),()=>FileCheck());
         Check(L("Mod-Ordner","Mod folders","模组目录"),()=>{

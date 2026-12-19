@@ -255,59 +255,51 @@ internal static class Test
         string PathFor(string relative) => Path.Combine(loc.Game,relative);
         const string pa = "mods/modAlpha/content/scripts/a.ws";
         const string pb = "mods/modBeta/content/scripts/b.ws";
-        var config = Path.Combine(loc.Settings,"radar-fixture.ini");
-        foreach (var path in new[]{pa,pb})
+        const string menu = "bin/config/r4game/user_config_matrix/pc/Alpha.xml";
+        var config = Path.Combine(loc.Settings,"dx12user.settings");
+        foreach (var path in new[]{pa,pb,menu})
         {
             Directory.CreateDirectory(Path.GetDirectoryName(PathFor(path))!);
             File.WriteAllText(PathFor(path),path);
         }
-        File.WriteAllText(config,"on");
-        var alpha = new RadarVariant(900001,"1.0",[new(pa,Hash(pa))],new(false,"radar-fixture.ini",Hash("on")));
-        var beta = new RadarVariant(900002,"2.0",[new(pb,Hash(pb))],new(true));
+        var alpha = new RadarVariant(900001,"1.0",[new(pa,Hash(pa)),new(menu,Hash(menu))],"Alpha");
+        var beta = new RadarVariant(900002,"2.0",[new(pb,Hash(pb))],"Beta");
         var rule = new RadarRule(alpha,beta,"Testfunktion","Test feature","测试功能","Testunterschied","Test difference","测试差异");
         var rowA = new ModRow("Alpha","Redux","","1.0","","https://www.nexusmods.com/witcher3/mods/900001",true,null,["modAlpha"],[new("mods/modAlpha","data")]);
         var rowB = new ModRow("Beta","Redux","","2.0","","https://www.nexusmods.com/witcher3/mods/900002",true,null,["modBeta"],[new("mods/modBeta","data")]);
-        OrderRow[] order = [new("modAlpha",null,"Spielordner"),new("modBeta",null,"Spielordner")];
-        int Count(params ModRow[] rows) => engine.RadarCompare(rows,order,rules:[rule]).Length;
-        Check(Count(rowA,rowB)==1,"Verifizierte Mod-Radar-Regel wurde nicht erkannt.");
-        Check(engine.RadarCompare([rowA,rowB],order,rules:[rule]).Single().Description.Contains("Testunterschied"),"Unterschiede fehlen im Hinweis.");
+        int Count(params ModRow[] rows) => engine.RadarCompare(rows,rules:[rule]).Length;
+        Check(Count(rowA,rowB)==1,"Gemeinsame Skriptfunktion wurde nicht erkannt.");
+        Check(engine.RadarCompare([rowA,rowB],rules:[rule]).Single().Description.Contains("Testunterschied"),"Unterschiede fehlen im Hinweis.");
         Check(Engine.RadarRuleCount == 1,"Erstes verifiziertes Paar fehlt oder ungeprüfte Regeln sind aktiv.");
         Check(Count(rowA with {Version="1.1"},rowB)==0,"Falsche Version erkannt.");
         Check(Count(rowA with {Nexus="https://www.nexusmods.com/witcher3/mods/900003"},rowB)==0,"Falsche Nexus-ID erkannt.");
-        Check(Count(rowA with {Enabled=false},rowB)==0 && Count(rowA with {Removed=true},rowB)==0,"Inaktive Mods gemeldet.");
+        Check(Count(rowA with {Removed=true},rowB)==0,"Deinstallierte Mod wurde als vorhanden angezeigt.");
+        Check(Count(rowA with {Enabled=false},rowB)==1,"Vorhandene Dateien einer deaktivierten Mod wurden ignoriert.");
         Check(Count(rowA,rowA,rowB)==0,"Mehrdeutige Zuordnung gemeldet.");
-        Check(engine.RadarCompare([rowA,rowB],[order[1]],rules:[rule]).Length==0,"Deaktivierter Mod-Ordner gemeldet.");
-        File.WriteAllText(config,"off");
-        Check(Count(rowA,rowB)==0,"Abgeschaltete Funktion gemeldet.");
+        Check(Count(rowA with {Folders=["modAndere"]},rowB)==0,"Unpassender Mod-Ordner erkannt.");
+        var manual = rowA with {Name="modAlpha", Origin="Spielordner", Nexus="", Version=""};
+        Check(Count(manual,rowB)==1,"Exakte Dateisignatur einer manuellen Mod wurde nicht erkannt.");
+        Check(engine.RadarCompare([manual,rowB],rules:[rule]).Single().Description.Contains("Dateien entsprechen Version"),
+            "Die Referenzversion darf bei fehlenden Metadaten nicht als installierte Version ausgegeben werden.");
+        File.WriteAllText(config,"[AG_Freedom]\r\nfastTravelAnywhere=true");
+        Check(Count(rowA,rowB)==1,"Eingeschaltete Funktion nicht erkannt.");
+        File.WriteAllText(config,"[AG_Freedom]\r\nfastTravelAnywhere=false");
+        Check(Count(rowA,rowB)==1,"Ausgeschaltete Funktion ist weiterhin vorhanden.");
         File.Delete(config);
-        Check(Count(rowA,rowB)==0,"Fehlende Funktionskonfiguration gemeldet.");
-        File.WriteAllText(config,"on");
+        Check(Count(rowA,rowB)==1,"Fehlende Funktionskonfiguration darf einen vorhandenen Funktionsumfang nicht ausblenden.");
         File.WriteAllText(PathFor(pa),"changed");
-        Check(Count(rowA,rowB)==0,"Veränderte Datei als verifiziert behandelt.");
+        Check(Count(rowA,rowB)==0 && Count(manual,rowB)==0,"Veränderte Datei als verifiziert behandelt.");
         File.WriteAllText(PathFor(pa),pa);
+        File.Delete(PathFor(menu));
+        Check(Count(rowA,rowB)==0,"Fehlende Prüfdatei wurde ignoriert.");
+        File.WriteAllText(PathFor(menu),menu);
         var incoming = new Receipt("fixture","Beta",true,[new(pb,Hash(pb))],rowB.Nexus,rowB.Version);
-        Check(engine.RadarCompare([rowA],order,incoming,[rule]).Length==1,"Verifizierter Archiv-Hinweis fehlt.");
-        Check(engine.RadarCompare([rowA],order,incoming with {Version="2.1"},[rule]).Length==0,"Unbekannte Archivversion gemeldet.");
-        Check(engine.RadarCompare([rowB],order,new Receipt("fixture","Alpha",true,[new(pa,Hash(pa))],rowA.Nexus,rowA.Version),[rule]).Length==0,
-            "Optionale Archivfunktion ohne Aktivierungsnachweis gemeldet.");
-        var iniAlpha = alpha with {Activation = new(false,"radar-fixture.ini",Ini:new("AG_Freedom","fastTravelAnywhere",["true","1"]))};
-        var iniRule = rule with {Left = iniAlpha};
-        int IniCount(string content)
-        {
-            File.WriteAllText(config,content);
-            return engine.RadarCompare([rowA,rowB],order,rules:[iniRule]).Length;
-        }
-        Check(IniCount("[Other]\r\nvalue=76\r\n[AG_Freedom]\r\nfastTravelAnywhere=true\r\nnoMapBorders=false")==1,"Exakter aktiver INI-Schalter wurde nicht erkannt.");
-        Check(IniCount("[AG_Freedom]\r\nfastTravelAnywhere=1")==1,"Aktivierungswert 1 wurde nicht erkannt.");
-        Check(IniCount("[AG_Freedom]\r\nfastTravelAnywhere=false")==0 &&
-            IniCount("[Other]\r\nfastTravelAnywhere=true")==0 &&
-            IniCount("[AG_Freedom]\r\nfastTravelAnywhere=True")==0 &&
-            IniCount("[AG_Freedom]\r\nfastTravelAnywhere=true ; unknown")==0 &&
-            IniCount("[AG_Freedom]\r\nfastTravelAnywhere=true\r\nfastTravelAnywhere=false")==0 &&
-            IniCount("[AG_Freedom]\r\nfastTravelAnywhere=true\r\n[ag_freedom]\r\nfastTravelAnywhere=false")==0 &&
-            IniCount("[AG_Freedom\r\nfastTravelAnywhere=true")==0,
-            "Unklare oder inaktive INI-Einstellung löste Hinweis aus.");
-        Check(engine.RadarCompare([rowA,rowB],order).Length==0,"Testregel wurde als öffentliche Regel ausgeliefert.");
+        var preview = engine.RadarCompare([rowA],incoming,[rule]).Single();
+        Check(preview.InstalledProvider=="Alpha (1.0)" && preview.Description.Contains("Bereits vorhanden in:"),"Installationshinweis nennt die vorhandene Mod nicht.");
+        Check(engine.RadarCompare([rowA],incoming with {Version="2.1"},[rule]).Length==0,"Unbekannte Archivversion gemeldet.");
+        Check(engine.RadarCompare([rowB],new Receipt("fixture","Alpha",true,[new(pa,Hash(pa)),new(menu,Hash(menu))],rowA.Nexus,rowA.Version),[rule]).Length==1,
+            "Gemeinsame optionale Archivfunktion wurde nicht erkannt.");
+        Check(engine.RadarCompare([rowA,rowB]).Length==0,"Testregel wurde als öffentliche Regel ausgeliefert.");
     }
 
     public static string RunExisting(string output)

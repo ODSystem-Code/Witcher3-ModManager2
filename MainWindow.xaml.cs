@@ -518,9 +518,9 @@ public partial class MainWindow : Window
                 Environment.NewLine + Environment.NewLine + preview.Text;
         if (plan.RadarOverlaps is { Length: > 0 } overlaps)
             preview.Text = L("Mod-Radar · Bestätigte gemeinsame Funktionen","Mod Radar · Confirmed shared features","模组雷达 · 已确认的共同功能") +
-                Environment.NewLine + L("Die aufgeführten Funktionen überschneiden sich. Andere Funktionen können unterschiedlich sein. Die Installation bleibt deine Entscheidung.",
-                    "The listed features overlap. Other features may differ. You decide whether to install.",
-                    "列出的功能存在重叠，其他功能可能不同。是否安装由你决定。") +
+                Environment.NewLine + L("Die folgende Funktion ist bereits vorhanden – unabhängig von ihrer Aktivierung. Andere Funktionen können unterschiedlich sein. Die Installation bleibt deine Entscheidung.",
+                    "The following feature is already available, regardless of its activation. Other features may differ. You decide whether to install.",
+                    "下列功能已经存在，无论是否启用。其他功能可能不同。是否安装由你决定。") +
                 Environment.NewLine + Environment.NewLine + string.Join(Environment.NewLine + Environment.NewLine,overlaps.Select(o=>o.Description)) +
                 Environment.NewLine + Environment.NewLine + preview.Text;
         layout.Children.Add(preview);
