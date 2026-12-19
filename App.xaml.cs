@@ -288,6 +288,23 @@ internal static class Test
         Check(engine.RadarCompare([rowA],order,incoming with {Version="2.1"},[rule]).Length==0,"Unbekannte Archivversion gemeldet.");
         Check(engine.RadarCompare([rowB],order,new Receipt("fixture","Alpha",true,[new(pa,Hash(pa))],rowA.Nexus,rowA.Version),[rule]).Length==0,
             "Optionale Archivfunktion ohne Aktivierungsnachweis gemeldet.");
+        var iniAlpha = alpha with {Activation = new(false,"radar-fixture.ini",Ini:new("AG_Freedom","fastTravelAnywhere",["true","1"]))};
+        var iniRule = rule with {Left = iniAlpha};
+        int IniCount(string content)
+        {
+            File.WriteAllText(config,content);
+            return engine.RadarCompare([rowA,rowB],order,rules:[iniRule]).Length;
+        }
+        Check(IniCount("[Other]\r\nvalue=76\r\n[AG_Freedom]\r\nfastTravelAnywhere=true\r\nnoMapBorders=false")==1,"Exakter aktiver INI-Schalter wurde nicht erkannt.");
+        Check(IniCount("[AG_Freedom]\r\nfastTravelAnywhere=1")==1,"Aktivierungswert 1 wurde nicht erkannt.");
+        Check(IniCount("[AG_Freedom]\r\nfastTravelAnywhere=false")==0 &&
+            IniCount("[Other]\r\nfastTravelAnywhere=true")==0 &&
+            IniCount("[AG_Freedom]\r\nfastTravelAnywhere=True")==0 &&
+            IniCount("[AG_Freedom]\r\nfastTravelAnywhere=true ; unknown")==0 &&
+            IniCount("[AG_Freedom]\r\nfastTravelAnywhere=true\r\nfastTravelAnywhere=false")==0 &&
+            IniCount("[AG_Freedom]\r\nfastTravelAnywhere=true\r\n[ag_freedom]\r\nfastTravelAnywhere=false")==0 &&
+            IniCount("[AG_Freedom\r\nfastTravelAnywhere=true")==0,
+            "Unklare oder inaktive INI-Einstellung löste Hinweis aus.");
         Check(engine.RadarCompare([rowA,rowB],order).Length==0,"Testregel wurde als öffentliche Regel ausgeliefert.");
     }
 

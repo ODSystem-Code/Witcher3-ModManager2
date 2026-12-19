@@ -8,7 +8,8 @@ namespace WitcherWerkstatt;
 // archives, exact versions, feature behavior and activation conditions.
 // Unknown or ambiguous evidence MUST never produce a finding.
 internal record RadarFile(string Path, string Sha256);
-internal record RadarActivation(bool AlwaysOn, string? SettingsPath = null, string? SettingsSha256 = null, bool InGameFolder = false);
+internal record RadarIniProof(string Section, string Key, string[] ActiveValues);
+internal record RadarActivation(bool AlwaysOn, string? SettingsPath = null, string? SettingsSha256 = null, bool InGameFolder = false, RadarIniProof? Ini = null);
 internal record RadarVariant(long NexusId, string Version, RadarFile[] Files, RadarActivation Activation);
 internal record RadarRule(RadarVariant Left, RadarVariant Right, string German, string English, string Chinese);
 internal record RadarOverlap(string Left, string Right, string Feature, string SourceLeft, string SourceRight)
@@ -38,8 +39,51 @@ internal sealed partial class Engine
         v.Files.Length > 0 && v.Files.Any(f => ProofFolder(f) is not null) &&
         v.Files.All(f => ValidProof(f.Sha256)) &&
         (v.Activation.AlwaysOn
-            ? v.Activation.SettingsPath is null && v.Activation.SettingsSha256 is null
-            : !string.IsNullOrWhiteSpace(v.Activation.SettingsPath) && ValidProof(v.Activation.SettingsSha256));
+            ? v.Activation.SettingsPath is null && v.Activation.SettingsSha256 is null && v.Activation.Ini is null
+            : !string.IsNullOrWhiteSpace(v.Activation.SettingsPath) &&
+                (v.Activation.Ini is { } ini
+                    ? v.Activation.SettingsSha256 is null && ValidIniProof(ini)
+                    : ValidProof(v.Activation.SettingsSha256)));
+
+    private static bool ValidIniProof(RadarIniProof proof) =>
+        !string.IsNullOrWhiteSpace(proof.Section) && !string.IsNullOrWhiteSpace(proof.Key) &&
+        proof.Section.IndexOfAny(['[',']','\r','\n']) < 0 && proof.Key.IndexOfAny(['=','\r','\n']) < 0 &&
+        proof.ActiveValues.Length > 0 && proof.ActiveValues.All(v => !string.IsNullOrWhiteSpace(v));
+
+    // An exact section/key/value check is less brittle than hashing all settings.
+    // Reject duplicate sections and keys (including case variants), malformed
+    // headers, unsupported values, and missing evidence instead of guessing.
+    private static bool VerifiedIni(string path, RadarIniProof proof)
+    {
+        if (!ValidIniProof(proof) || !File.Exists(path) || new FileInfo(path).Length > 4 * 1024 * 1024) return false;
+        int sections = 0, keys = 0;
+        bool inside = false;
+        string? value = null;
+        using var reader = new StreamReader(path, new System.Text.UTF8Encoding(false,true), true);
+        while (reader.ReadLine() is { } line)
+        {
+            if (line.Contains('\0') || line.Contains('\uFFFD')) return false;
+            var t = line.Trim();
+            if (t.Length == 0 || t.StartsWith(';') || t.StartsWith('#')) continue;
+            if (t.StartsWith('['))
+            {
+                if (!t.EndsWith(']') || t.Length < 3 || t[1..^1].IndexOfAny(['[',']']) >= 0) return false;
+                var section = t[1..^1].Trim();
+                inside = IgnoreCase.Equals(section,proof.Section);
+                if (inside && (++sections > 1 || !string.Equals(section,proof.Section,StringComparison.Ordinal))) return false;
+                continue;
+            }
+            if (!inside) continue;
+            int eq = t.IndexOf('=');
+            if (eq <= 0) return false;
+            var key = t[..eq].Trim();
+            if (!IgnoreCase.Equals(key,proof.Key)) continue;
+            if (++keys > 1 || !string.Equals(key,proof.Key,StringComparison.Ordinal)) return false;
+            value = t[(eq+1)..].Trim();
+        }
+        return sections == 1 && keys == 1 && value is not null &&
+            proof.ActiveValues.Contains(value,StringComparer.Ordinal);
+    }
     private static bool SameIdentity(ModRow row, RadarVariant v) =>
         row.NexusPage?.AbsolutePath == $"/witcher3/mods/{v.NexusId}" &&
         string.Equals(row.Version, v.Version, StringComparison.Ordinal);
@@ -60,7 +104,7 @@ internal sealed partial class Engine
             if (v.Activation.AlwaysOn) return true;
             var settings = SafePath(v.Activation.InGameFolder ? locations.Game : locations.Settings,v.Activation.SettingsPath!);
             return BelongsToCurrentInstallation(settings) &&
-                SameProof(HashFile(settings),v.Activation.SettingsSha256!);
+                (v.Activation.Ini is { } ini ? VerifiedIni(settings,ini) : SameProof(HashFile(settings),v.Activation.SettingsSha256!));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or System.Security.SecurityException)
         {
