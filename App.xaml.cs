@@ -13,6 +13,12 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        if (e.Args.Length == 2 && e.Args[0] == "--self-test-existing")
+        {
+            try { File.WriteAllText(e.Args[1], Test.RunExisting(Path.GetDirectoryName(Path.GetFullPath(e.Args[1]))!)); Shutdown(0); }
+            catch (Exception ex) { File.WriteAllText(e.Args[1], ex.ToString()); Shutdown(1); }
+            return;
+        }
         if (e.Args.Length == 2 && e.Args[0] == "--self-test")
         {
             try { File.WriteAllText(e.Args[1], Test.Run(Path.GetDirectoryName(Path.GetFullPath(e.Args[1]))!)); Shutdown(0); }
@@ -224,6 +230,14 @@ internal static class Test
         }
     }
 
+
+    public static string RunExisting(string output)
+    {
+        var root = Path.Combine(output, "existing-fixture-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        VerifyExistingMods(root);
+        return "Existing mod tests passed.";
+    }
 
     private static void VerifyExistingMods(string root)
     {
