@@ -516,6 +516,13 @@ public partial class MainWindow : Window
             preview.Text = T("Andere Mods nutzen diese Dateien. Sie könnten ohne diese Dateien nicht mehr richtig funktionieren.") +
                 Environment.NewLine + Environment.NewLine + string.Join(Environment.NewLine, shared) +
                 Environment.NewLine + Environment.NewLine + preview.Text;
+        if (plan.RadarOverlaps is { Length: > 0 } overlaps)
+            preview.Text = L("Mod-Radar · Bestätigte gemeinsame Funktionen","Mod Radar · Confirmed shared features","模组雷达 · 已确认的共同功能") +
+                Environment.NewLine + L("Die aufgeführten Funktionen überschneiden sich. Andere Funktionen können unterschiedlich sein. Die Installation bleibt deine Entscheidung.",
+                    "The listed features overlap. Other features may differ. You decide whether to install.",
+                    "列出的功能存在重叠，其他功能可能不同。是否安装由你决定。") +
+                Environment.NewLine + Environment.NewLine + string.Join(Environment.NewLine + Environment.NewLine,overlaps.Select(o=>o.Description)) +
+                Environment.NewLine + Environment.NewLine + preview.Text;
         layout.Children.Add(preview);
         window.Content = layout;
         return window.ShowDialog() == true ? selectedPlan : null;

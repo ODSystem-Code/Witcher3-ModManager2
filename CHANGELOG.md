@@ -1,5 +1,9 @@
 # Änderungen
 
+## In Vorbereitung (0.4.8)
+
+Mod-Radar: Grundlage für versions-, datei- und aktivierungsgeprüfte Funktionsüberschneidungen in Systemprüfung und Installationsvorschau. Noch keine produktive Vergleichsregel freigegeben.
+
 ## 0.4.7
 
 Deinstallierte Mods können nach Bestätigung endgültig aus der Bibliothek entfernt werden. Bis dahin bleibt die Wiederherstellung möglich. Gemeinsame Dateien und Redux-Verwaltungsdaten werden beim endgültigen Entfernen nicht verändert.

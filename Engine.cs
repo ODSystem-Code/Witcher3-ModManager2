@@ -55,7 +55,7 @@ internal record Payload(string Path, string Hash);
 internal record Receipt(string Id, string Name, bool Enabled, Payload[] Files, string? Nexus = null, string? Version = null, string? ArchiveName = null);
 internal record Change(string Path, string? Before, string? After);
 internal record PackageUpdate(string FromVersion, string ToVersion);
-internal record Plan(string Title, Change[] Changes, string[]? Protected = null, string[]? Skipped = null, string[]? SavedLocalFiles = null, string? InstalledPackage = null, bool Overwrite = false, string[]? SharedFiles = null, Plan? RemoveShared = null, PackageUpdate? Update = null, string? UpdateBackupFolder = null, string? ExpectedManifest = null, RepairItem[]? RepairItems = null);
+internal record Plan(string Title, Change[] Changes, string[]? Protected = null, string[]? Skipped = null, string[]? SavedLocalFiles = null, string? InstalledPackage = null, bool Overwrite = false, string[]? SharedFiles = null, Plan? RemoveShared = null, PackageUpdate? Update = null, string? UpdateBackupFolder = null, string? ExpectedManifest = null, RepairItem[]? RepairItems = null, RadarOverlap[]? RadarOverlaps = null);
 internal record OrderRow(string Name, int? Priority, string Origin)
 {
     public string OriginText => T(Origin);
@@ -580,7 +580,8 @@ internal sealed partial class Engine(Locations locations, string state)
                 Skipped = [.. skipped],
                 InstalledPackage = old is null ? null : NexusArchiveSource(old.Name).Name,
                 Overwrite = old is not null,
-                Update = old is null ? null : new(old.Version ?? NexusArchiveSource(old.Name).Version, source.Version)
+                Update = old is null ? null : new(old.Version ?? NexusArchiveSource(old.Name).Version, source.Version),
+                 RadarOverlaps = old is null ? RadarForImport(newReceipt) : []
             };
     }
 

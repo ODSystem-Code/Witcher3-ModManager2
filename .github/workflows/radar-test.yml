@@ -1,0 +1,28 @@
+name: Mod-Radar verification
+on:
+  push:
+    branches: [feature/mod-radar-verified]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build Windows x64
+        shell: pwsh
+        run: |
+          dotnet publish WitcherWerkstatt.csproj --configfile NuGet.Config -c Release -r win-x64 --self-contained false -o publish
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify strict radar detection and negative cases
+        shell: pwsh
+        run: |
+          $report = Join-Path $PWD 'mod-radar-fixture.txt'
+          $proc = Start-Process -FilePath 'publish/WitcherWerkstatt.exe' -ArgumentList @('--self-test-radar', ('"' + $report + '"')) -PassThru -Wait
+          if (Test-Path $report) { Get-Content -LiteralPath $report }
+          if ($proc.ExitCode -ne 0 -or !(Test-Path $report)) { throw 'Mod Radar test failed' }

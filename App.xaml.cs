@@ -13,6 +13,12 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        if (e.Args.Length == 2 && e.Args[0] == "--self-test-radar")
+        {
+            try { File.WriteAllText(e.Args[1], Test.RunRadar(Path.GetDirectoryName(Path.GetFullPath(e.Args[1]))!)); Shutdown(0); }
+            catch (Exception ex) { File.WriteAllText(e.Args[1], ex.ToString()); Shutdown(1); }
+            return;
+        }
         if (e.Args.Length == 2 && e.Args[0] == "--self-test-existing")
         {
             try { File.WriteAllText(e.Args[1], Test.RunExisting(Path.GetDirectoryName(Path.GetFullPath(e.Args[1]))!)); Shutdown(0); }
@@ -197,6 +203,7 @@ internal static class Test
         engine.Recover();
         Check(!File.Exists(journal) && engine.Scan().Order.Single().Priority is null, "Wiederherstellung fehlgeschlagen.");
         VerifyExistingMods(root);
+        VerifyRadar(root);
         Check(actual.Mods.Any(m => m.Name == "modSpokenPages" && m.CanToggle && m.CanRemove) &&
             actual.Mods.Any(m => m.Name == "CWSO 1.6.1" && m.CanToggle && m.CanRemove),
             "Die Aktionen für vorhandene Mods fehlen.");
@@ -230,6 +237,59 @@ internal static class Test
         }
     }
 
+
+    public static string RunRadar(string output)
+    {
+        VerifyRadar(Path.Combine(output,"radar-fixture-"+Guid.NewGuid().ToString("N")));
+        return "Mod Radar tests passed.";
+    }
+
+    private static void VerifyRadar(string root)
+    {
+        var loc = new Locations(Path.Combine(root,"game"),Path.Combine(root,"settings"),"","");
+        Directory.CreateDirectory(Path.GetDirectoryName(loc.Exe)!);
+        File.WriteAllText(loc.Exe,"fixture");
+        Directory.CreateDirectory(loc.Settings);
+        var engine = new Engine(loc,Path.Combine(root,"state"));
+        string Hash(string value) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(value)));
+        string PathFor(string relative) => Path.Combine(loc.Game,relative);
+        const string pa = "mods/modAlpha/content/scripts/a.ws";
+        const string pb = "mods/modBeta/content/scripts/b.ws";
+        var config = Path.Combine(loc.Settings,"radar-fixture.ini");
+        foreach (var path in new[]{pa,pb})
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(PathFor(path))!);
+            File.WriteAllText(PathFor(path),path);
+        }
+        File.WriteAllText(config,"on");
+        var alpha = new RadarVariant(900001,"1.0",[new(pa,Hash(pa))],new(false,"radar-fixture.ini",Hash("on")));
+        var beta = new RadarVariant(900002,"2.0",[new(pb,Hash(pb))],new(true));
+        var rule = new RadarRule(alpha,beta,"Testfunktion","Test feature","测试功能");
+        var rowA = new ModRow("Alpha","Redux","","1.0","","https://www.nexusmods.com/witcher3/mods/900001",true,null,["modAlpha"],[new("mods/modAlpha","data")]);
+        var rowB = new ModRow("Beta","Redux","","2.0","","https://www.nexusmods.com/witcher3/mods/900002",true,null,["modBeta"],[new("mods/modBeta","data")]);
+        OrderRow[] order = [new("modAlpha",null,"Spielordner"),new("modBeta",null,"Spielordner")];
+        int Count(params ModRow[] rows) => engine.RadarCompare(rows,order,rules:[rule]).Length;
+        Check(Count(rowA,rowB)==1,"Verifizierte Mod-Radar-Regel wurde nicht erkannt.");
+        Check(Count(rowA with {Version="1.1"},rowB)==0,"Falsche Version erkannt.");
+        Check(Count(rowA with {Nexus="https://www.nexusmods.com/witcher3/mods/900003"},rowB)==0,"Falsche Nexus-ID erkannt.");
+        Check(Count(rowA with {Enabled=false},rowB)==0 && Count(rowA with {Removed=true},rowB)==0,"Inaktive Mods gemeldet.");
+        Check(Count(rowA,rowA,rowB)==0,"Mehrdeutige Zuordnung gemeldet.");
+        Check(engine.RadarCompare([rowA,rowB],[order[1]],rules:[rule]).Length==0,"Deaktivierter Mod-Ordner gemeldet.");
+        File.WriteAllText(config,"off");
+        Check(Count(rowA,rowB)==0,"Abgeschaltete Funktion gemeldet.");
+        File.Delete(config);
+        Check(Count(rowA,rowB)==0,"Fehlende Funktionskonfiguration gemeldet.");
+        File.WriteAllText(config,"on");
+        File.WriteAllText(PathFor(pa),"changed");
+        Check(Count(rowA,rowB)==0,"Veränderte Datei als verifiziert behandelt.");
+        File.WriteAllText(PathFor(pa),pa);
+        var incoming = new Receipt("fixture","Beta",true,[new(pb,Hash(pb))],rowB.Nexus,rowB.Version);
+        Check(engine.RadarCompare([rowA],order,incoming,[rule]).Length==1,"Verifizierter Archiv-Hinweis fehlt.");
+        Check(engine.RadarCompare([rowA],order,incoming with {Version="2.1"},[rule]).Length==0,"Unbekannte Archivversion gemeldet.");
+        Check(engine.RadarCompare([rowB],order,new Receipt("fixture","Alpha",true,[new(pa,Hash(pa))],rowA.Nexus,rowA.Version),[rule]).Length==0,
+            "Optionale Archivfunktion ohne Aktivierungsnachweis gemeldet.");
+        Check(engine.RadarCompare([rowA,rowB],order).Length==0,"Testregel wurde als öffentliche Regel ausgeliefert.");
+    }
 
     public static string RunExisting(string output)
     {
