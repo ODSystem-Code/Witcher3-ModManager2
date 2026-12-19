@@ -5,8 +5,8 @@ using static WitcherWerkstatt.UiText;
 
 namespace WitcherWerkstatt;
 
-internal enum ExistingAction { Toggle, Remove, Restore }
-internal record ExistingBackup(ModRow Row, bool Removed, Payload[] Parked);
+internal enum ExistingAction { Toggle, Remove, Restore, Forget }
+internal record ExistingBackup(ModRow Row, bool Removed, Payload[] Parked, string[]? ForgottenFiles = null);
 
 internal sealed partial class Engine
 {
@@ -46,6 +46,17 @@ internal sealed partial class Engine
             }
         }
 
+        // Forgetting drops the restore payload. Remember only files already present at
+        // that moment, so stale Redux entries with shared/protected parts cannot
+        // resurrect the removed row. A new physical installation is shown again.
+        foreach (var forgotten in backups.Where(b => b.ForgottenFiles is not null))
+        {
+            var index = rows.FindIndex(r => IgnoreCase.Equals(r.ExistingKey, forgotten.Row.ExistingKey));
+            if (index >= 0 && !HasNewExistingFiles(rows[index], forgotten.ForgottenFiles!))
+                rows.RemoveAt(index);
+        }
+        backups = backups.Where(b => b.ForgottenFiles is null).ToArray();
+
         foreach (var backup in backups)
         {
             var index = rows.FindIndex(r => IgnoreCase.Equals(r.ExistingKey, backup.Row.ExistingKey));
@@ -76,6 +87,20 @@ internal sealed partial class Engine
                 Removed = restore
             };
         }
+    }
+
+    private string[] PresentExistingFiles(ModRow row) =>
+        row.Parts.Where(p => Ownable(p)).SelectMany(ExistingFiles).Distinct(IgnoreCase).ToArray();
+
+    private bool HasNewExistingFiles(ModRow row, string[] retained)
+    {
+        try
+        {
+            return PresentExistingFiles(row).Except(retained, IgnoreCase).Any();
+        }
+        // Do not hide a real entry when its contents cannot be inspected.
+        catch (IOException) { return true; }
+        catch (UnauthorizedAccessException) { return true; }
     }
 
     private static bool Ownable(Component p, IReadOnlyDictionary<string, int>? owners = null)
@@ -134,13 +159,27 @@ internal sealed partial class Engine
         Ready();
         var priorManifest = HashFile(ExistingManifest);
         var backups = ExistingBackups();
-        var restorePoint = backups.FirstOrDefault(b => IgnoreCase.Equals(b.Row.ExistingKey, key));
+        var restorePoint = backups.FirstOrDefault(b => b.ForgottenFiles is null && IgnoreCase.Equals(b.Row.ExistingKey, key));
         var (rows, _) = Scan();
         var row = rows.FirstOrDefault(r => IgnoreCase.Equals(r.ExistingKey, key)) ??
             throw new InvalidOperationException(T("Der Eintrag ist inzwischen nicht mehr vorhanden."));
         if ((action == ExistingAction.Toggle && !row.CanToggle) || (action == ExistingAction.Remove && !row.CanRemove) ||
-            (action == ExistingAction.Restore && !row.Removed))
+            (action == ExistingAction.Restore && !row.Removed) ||
+            (action == ExistingAction.Forget && (!row.Removed || restorePoint?.Removed != true)))
             throw new InvalidOperationException(T("Für diesen Eintrag ist die gewählte Aktion nicht verfügbar."));
+
+        if (action == ExistingAction.Forget)
+        {
+            // Only change our own manifest; do not touch the game, settings, Redux
+            // metadata or shared content-addressed blobs.
+            var remaining = backups.Where(b => !IgnoreCase.Equals(b.Row.ExistingKey, key)).ToList();
+            // If one of the removed files has already returned, treat it as a new
+            // installation rather than hiding it as a retained shared file.
+            var retainedFiles = PresentExistingFiles(row).Except(restorePoint!.Parked.Select(f => f.Path), IgnoreCase).ToArray();
+            remaining.Add(new(row, false, [], retainedFiles));
+            var after = Put(JsonSerializer.SerializeToUtf8Bytes(remaining, Json));
+            return new("Endgültig entfernen", [new(ExistingManifest, priorManifest, after)]);
+        }
 
         var removing = action == ExistingAction.Remove;
         var enabling = action == ExistingAction.Restore || action == ExistingAction.Toggle && !row.Enabled;

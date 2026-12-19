@@ -13,6 +13,12 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        if (e.Args.Length == 2 && e.Args[0] == "--self-test-existing")
+        {
+            try { File.WriteAllText(e.Args[1], Test.RunExisting(Path.GetDirectoryName(Path.GetFullPath(e.Args[1]))!)); Shutdown(0); }
+            catch (Exception ex) { File.WriteAllText(e.Args[1], ex.ToString()); Shutdown(1); }
+            return;
+        }
         if (e.Args.Length == 2 && e.Args[0] == "--self-test")
         {
             try { File.WriteAllText(e.Args[1], Test.Run(Path.GetDirectoryName(Path.GetFullPath(e.Args[1]))!)); Shutdown(0); }
@@ -225,6 +231,14 @@ internal static class Test
     }
 
 
+    public static string RunExisting(string output)
+    {
+        var root = Path.Combine(output, "existing-fixture-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        VerifyExistingMods(root);
+        return "Existing mod tests passed.";
+    }
+
     private static void VerifyExistingMods(string root)
     {
         var game = Path.Combine(root, "existing-game");
@@ -299,6 +313,41 @@ internal static class Test
         Check(ManualRow().Removed && !manual.Any(Present), "Manuelle Mod blieb nach der Deinstallation als aktiv vorhanden.");
         engine.Apply(engine.ChangeExisting(key, ExistingAction.Restore));
         Check(ManualRow().Enabled && manual.All(Present), "Manuelle Mod konnte nicht wiederhergestellt werden.");
+
+        void RejectAction(string target, ExistingAction action)
+        {
+            try { engine.ChangeExisting(target, action); }
+            catch (InvalidOperationException) { return; }
+            throw new InvalidOperationException("Nicht zulässige Aktion wurde erlaubt: " + action);
+        }
+        RejectAction(key, ExistingAction.Forget);
+        engine.Apply(engine.ChangeExisting(key, ExistingAction.Remove));
+        var forget = engine.ChangeExisting(key, ExistingAction.Forget);
+        Check(forget.Changes.Length == 1 && Path.GetFileName(forget.Changes[0].Path) == "existing.json" &&
+            ManualRow().Removed, "Endgültiges Entfernen muss nur den Zustand ändern und eine Vorschau erlauben.");
+        var ini = File.ReadAllText(locations.Ini);
+        engine.Apply(forget);
+        Check(!engine.Scan().Mods.Any(m => m.ExistingKey == key) && !manual.Any(Present) &&
+            File.ReadAllText(locations.Ini) == ini, "Manueller Eintrag blieb nach endgültigem Entfernen erhalten.");
+        RejectAction(key, ExistingAction.Restore);
+        foreach (var file in manual)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(Absolute(file))!);
+            File.WriteAllText(Absolute(file), file);
+        }
+        Check(!ManualRow().Removed && ManualRow().CanRemove, "Neu installierte manuelle Mod wurde ausgeblendet.");
+
+        key = ReduxRow().ExistingKey!;
+        engine.Apply(engine.ChangeExisting(key, ExistingAction.Remove));
+        engine.Apply(engine.ChangeExisting(key, ExistingAction.Forget));
+        var rescanned = new Engine(locations, Path.Combine(root, "existing-state")).Scan().Mods;
+        Check(!rescanned.Any(m => m.ExistingKey == key) && protectedPaths.All(Present) &&
+            rescanned.Any(m => m.Name == "Shared menu") && File.ReadAllText(index) == mods,
+            "Redux-Eintrag erschien erneut oder gemeinsame Dateien wurden verändert.");
+        RejectAction(key, ExistingAction.Restore);
+        Directory.CreateDirectory(Path.GetDirectoryName(Absolute(owned[0]))!);
+        File.WriteAllText(Absolute(owned[0]), "reinstalled");
+        Check(!ReduxRow().Removed && ReduxRow().CanRemove, "Neu installierte Redux-Mod wurde ausgeblendet.");
     }
 
     private static void VerifyLanguageSwitch(Locations paths)

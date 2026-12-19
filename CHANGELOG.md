@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.4.7
+
+Deinstallierte Mods können nach Bestätigung endgültig aus der Bibliothek entfernt werden. Bis dahin bleibt die Wiederherstellung möglich. Gemeinsame Dateien und Redux-Verwaltungsdaten werden beim endgültigen Entfernen nicht verändert.
+
 ## 0.4.6
 
 Die Update-Prüfung folgt der installierten Nexus-Datei. Hauptdateien und optionale Varianten wie Path Traced Eye Reflections und Path Traced Skin können unterschiedliche Versionsnummern haben. Auch mehrteilige Downloads werden berücksichtigt.

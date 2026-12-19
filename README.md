@@ -1,6 +1,6 @@
 # The Witcher 3 ModManager²
 
-**[Windows-Version 0.4.6 herunterladen](https://github.com/ODSystem-Code/Witcher3-ModManager2/raw/main/downloads/Witcher3-ModManager2-v0.4.6-Windows.zip)** · [Änderungen](CHANGELOG.md) · [Support](README.txt)
+**[Windows-Version 0.4.7 herunterladen](https://github.com/ODSystem-Code/Witcher3-ModManager2/releases/download/v0.4.7/Witcher3-ModManager2-v0.4.7-Windows.zip)** · [Änderungen](CHANGELOG.md) · [Support](README.txt)
 
 Verwalte Mods für The Witcher 3 auf Windows. Prüfe Archive vor der Installation, ändere die Ladereihenfolge und finde heraus, welche Mod einen Fehler auslöst.
 
@@ -23,7 +23,7 @@ Für die Nexus-Abfrage kannst du optional einen API-Schlüssel hinterlegen. Ein 
 
 ## English
 
-[Download for Windows](https://github.com/ODSystem-Code/Witcher3-ModManager2/raw/main/downloads/Witcher3-ModManager2-v0.4.6-Windows.zip) and extract the entire ZIP. Install the .NET 10 Desktop Runtime for Windows x64 and run **The Witcher3 ModManager².exe**. Check your game path before managing mods. The archive includes German, English and Simplified Chinese guides.
+[Download for Windows](https://github.com/ODSystem-Code/Witcher3-ModManager2/releases/download/v0.4.7/Witcher3-ModManager2-v0.4.7-Windows.zip) and extract the entire ZIP. Install the .NET 10 Desktop Runtime for Windows x64 and run **The Witcher3 ModManager².exe**. Check your game path before managing mods. The archive includes German, English and Simplified Chinese guides.
 
 ## Aus dem Quellcode bauen
 
@@ -35,8 +35,4 @@ dotnet publish WitcherWerkstatt.csproj --configfile NuGet.Config -c Release -o .
 
 Der lokale Build startet über `publish\WitcherWerkstatt.exe`.
 
-SHA-256 des Windows-ZIP für 0.4.6
-
-```text
-7EDE324A76A115E6D9073C1F5DB305F492035CA866C3B2E99CBFD4706AB36E2F
-```
+SHA-256 des Windows-ZIP: siehe [Release v0.4.7](https://github.com/ODSystem-Code/Witcher3-ModManager2/releases/tag/v0.4.7).
