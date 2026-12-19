@@ -1,0 +1,52 @@
+name: Publish 0.4.7
+on:
+  push:
+    branches: [publish-v0.4.7]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.repository == 'ODSystem-Code/Witcher3-ModManager2' && github.event.created
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify tested ZIP and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api 'repos/ODSystem-Code/Witcher3-ModManager2/actions/artifacts/17327758367/zip' > tested.zip
+          echo 'dfcc1048ca6f1d05f3bd7bf855befa82f67880ac79e6b1b1907cfab368084b80  tested.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+          name = 'Witcher3-ModManager2-v0.4.7-Windows.zip'
+          docs = {'README.txt', 'CHANGELOG.md'}
+          with zipfile.ZipFile('tested.zip') as src, zipfile.ZipFile(name, 'w') as dst:
+              assert src.testzip() is None
+              assert docs <= set(src.namelist())
+              for item in src.infolist():
+                  data = Path(item.filename).read_bytes() if item.filename in docs else src.read(item.filename)
+                  dst.writestr(item, data)
+          with zipfile.ZipFile('tested.zip') as src, zipfile.ZipFile(name) as dst:
+              assert dst.testzip() is None
+              assert src.namelist() == dst.namelist()
+              assert all(src.read(n) == dst.read(n) for n in src.namelist() if n not in docs)
+          PY
+          digest=$(sha256sum 'Witcher3-ModManager2-v0.4.7-Windows.zip' | cut -d' ' -f1)
+          cat > release-notes.txt <<EOF
+          Deinstallierte Mods können jetzt nach einer Sicherheitsabfrage endgültig aus der Mod-Bibliothek entfernt werden. Bis dahin steht weiterhin die Wiederherstellung zur Verfügung. Gemeinsame Dateien und Redux-Verwaltungsdaten werden dabei nicht verändert.
+
+          Die Windows-Version wurde automatisiert und in der Praxis getestet. Das ZIP enthält dieselben getesteten Programmdateien wie der Testbuild; nur README und Changelog wurden auf die offizielle Version aktualisiert.
+
+          Das Windows-ZIP vollständig entpacken und **The Witcher3 ModManager².exe** starten. Benötigt die .NET 10 Desktop Runtime für Windows x64.
+
+          [Alle Änderungen](https://github.com/ODSystem-Code/Witcher3-ModManager2/blob/v0.4.7/CHANGELOG.md)
+
+          SHA-256: $digest
+          EOF
+          gh release create v0.4.7 'Witcher3-ModManager2-v0.4.7-Windows.zip' --repo 'ODSystem-Code/Witcher3-ModManager2' --target '0014f1e623beb336d1c15d9c6420d67009cc31c4' --latest --title 'The Witcher 3 ModManager² v0.4.7' --notes-file release-notes.txt
