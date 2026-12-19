@@ -1,6 +1,6 @@
 # Mod-Radar · Prüfkriterien
 
-Eine Regel wird erst veröffentlicht, wenn beide konkreten Mod-Versionen anhand ihrer Originaldateien und des tatsächlichen Funktionsverhaltens geprüft wurden. Ein übereinstimmender Begriff in der Beschreibung, ein identischer Dateiname oder dieselbe Nexus-Kategorie genügen nicht.
+Eine Regel wird erst veröffentlicht, wenn beide konkreten Mod-Versionen anhand ihrer Originaldateien und der nachweisbar implementierten gemeinsamen Funktion geprüft wurden. Abweichende Schutzprüfungen bleiben sichtbar; eine Spiel-Kompatibilitätsprüfung wird nicht behauptet. Ein übereinstimmender Begriff in der Beschreibung, ein identischer Dateiname oder dieselbe Nexus-Kategorie genügen nicht.
 
 Für eine verifizierte Regel sind erforderlich:
 - Beide Nexus-IDs und exakte Versionswerte.
@@ -8,13 +8,13 @@ Für eine verifizierte Regel sind erforderlich:
 - Nachweis der Aktivierung (entweder nachweisbar immer aktiv oder bekannte Konfiguration mit exaktem Fingerabdruck). Fehlen Dateien, stimmen Hashes nicht, ist die Konfiguration unbekannt oder ist ein Mod nicht aktiv, gibt es keinen Hinweis.
 - Dokumentierte tatsächlich übereinstimmende Funktion und Spiel-/Mod-Version; sämtliche optionalen Varianten sind separat zu prüfen.
 
-Für Archive gilt zusätzlich: Ohne nachweislich automatisch aktivierte Funktion darf kein Hinweis auf eine Überschneidung ausgegeben werden. Hinweise beschränken sich auf einzelne gemeinsame Funktionen, nicht auf eine behauptete vollständige Austauschbarkeit.
+Für Archive gilt zusätzlich: Ohne nachweislich automatisch aktivierte Funktion darf kein Hinweis auf eine Überschneidung ausgegeben werden. Ein INI-Nachweis kann abschnitts- und schlüsselgenau erfolgen; fehlende oder doppelte Einträge werden verworfen. Hinweise beschränken sich auf einzelne gemeinsame Funktionen, nicht auf eine behauptete vollständige Austauschbarkeit.
 
-## Erster Recherchekandidat: Almighty Geralt (noch nicht freigegeben)
+## Erster geprüfter Kandidat: Almighty Geralt
 
 - [Almighty Geralt (Nexus 15778)](https://www.nexusmods.com/witcher3/mods/15778): Autor nennt Schnellreise, automatische Beuteaufnahme und optionale weitere Funktionen. Laut Beschreibung sind die Optionen standardmäßig ausgeschaltet.
-- [Fast Travel From Anywhere (Nexus 7157)](https://www.nexusmods.com/witcher3/mods/7157): separat angebotene Schnellreisefunktion, Version 2.2 laut Modseite. Unterschiedliche Varianten für verschiedene Spielversionen.
-- Prüfung offen: exakte Archive und Varianten, identischer Funktionsumfang einschließlich Einschränkungen, effektive Einstellung von Almighty Geralt und Spieltest. Bis dahin KEINE Regel und KEIN Hinweis.
+- [Fast Travel From Anywhere (Nexus 7157)](https://www.nexusmods.com/witcher3/mods/7157): separat angebotene Schnellreisefunktion, Version 2.2 laut Modseite. Unterschiedliche Varianten für verschiedene Spielversionen. Noch nicht freigegeben.
+- Dieser Kandidat bleibt ungeprüft; das ausgewertete Vergleichsarchiv ist stattdessen Fast Travel Anywhere NG (14369).
 
 Recherche dient allein zur Vorauswahl. Es werden keine Mod-Dateien von Dritten mitgeliefert.
 
@@ -33,4 +33,21 @@ SHA-256 der für diese Funktion untersuchten Originaldateien (keine Mod-Dateien 
 | `mods/modAlmightyGeralt/content/scripts/local/ag_world.ws` | `8caeea78125c86969cc330cdeeb4c8ff22043954281fa8abeef5bba3e98d6d37` |
 | `bin/config/r4game/user_config_matrix/pc/AlmightyGeralt.xml` | `9cc808f77abd171963265d977494346ed06cb27b1ed42c2fff23c666f3947b46` |
 
-Offen bleiben der tatsächlich verwendete Konfigurationsdateiname und das genaue Vergleichsarchiv einer einzelnen Schnellreise-Mod einschließlich seiner Einschränkungen. Deshalb wird noch keine produktive Paarregel erzeugt. Insbesondere sind Mods, die Quest-Sperren umgehen, nicht automatisch gleichwertig.
+Die integrierte Hilfe von Almighty Geralt 2.0 nennt für DX12 ausdrücklich den Dokumentenordner und die Datei `dx12user.settings`. Der Radar prüft darin den exakten Abschnitt und Schlüssel auf den aktiven Wert `true` oder `1`. Die Regel meldet nur eine bestätigte gemeinsame Kernfunktion, nicht vollständige Gleichwertigkeit.
+
+### Fast Travel Anywhere NG (Nexus 14369, Version 1.0.2) – bestätigte gemeinsame Kernfunktion
+
+Originalarchiv vom 2026-11-04.
+
+| Originalpfad | SHA-256 |
+| --- | --- |
+| `mods/modFastTravelAnywhereNG/content/scripts/local/fast_travel_anywhere/fta_main.ws` | `3f5c79035b4dc641602e130af939873778ff444558161f7a14d556473c7bf07d` |
+| `mods/modFastTravelAnywhereNG/content/info.json` | `ebd347a624cc98894defb2aa5c87ad6553a767bd9b896bcd44464801880e24e0` |
+
+Die Version 1.0.2 bietet die gemeinsame Kernfunktion der Schnellreise zu entdeckten Wegweisern über die Weltkarte, ohne an einem Wegweiser stehen zu müssen. Sie verändert jedoch den Ablauf beim Benutzen von Kartenmarkern und prüft zusätzlich Kampf, Schwimmen/Tauchen, Aufenthalt in der Luft, Dialoge, Zwischensequenzen, Bildüberblendungen, nahe deaktivierte Wegweiser und Innenräume mit aktiven Questzielen. Diese zusätzlichen Prüfungen sind im Schnellreise-Wrapper von Almighty Geralt 2.0 nicht vorhanden. Die Spiel-eigenen Einschränkungen wirken weiterhin; daraus folgt nicht, dass die beiden Mods sich in jeder Spielsituation gleich verhalten. Das README von Fast Travel Anywhere NG nennt 5.01 als getestete Spielversion. Eine Gleichwertigkeit auf 5.02 ist nicht durch einen Spieltest belegt.
+
+**Entscheidung:** Eine Regel für die eindeutig belegte gemeinsame Schnellreise-Kernfunktion ist freigegeben. Sie erfordert exakt die angegebenen Mod-Versionen, Dateiprüfsummen, einen aktiven Mod-Ordner und den aktiven Schalter von Almighty Geralt in `dx12user.settings`. Die Hinweismeldung benennt ausdrücklich die zusätzlichen Schutzprüfungen und behauptet weder vollständige Austauschbarkeit noch geprüfte Laufzeitkompatibilität. Bei deaktivierter oder unbekannter Einstellung bleibt sie aus.
+
+### AllQuestMarkersOnMapRemaster (Nexus 13087, Version 1.12.0) – geprüft, keine Freigabe
+
+Die Mod besitzt eine optional abschaltbare Schnellreisefunktion mit weiteren Optionen für Reisen im Kampf und zu unentdeckten Wegweisern. Die Implementierung unterscheidet sich von Almighty Geralt und besitzt zusätzliche Funktionen für Questmarker. Keine vollständige Gleichwertigkeit; keine produktive Paarregel. Originalskript `Mods/modAllQuestMarkersOnMapRemaster/content/scripts/local/AllQuestMarkersOnMapRemaster.ws`, SHA-256 `58165e8b9f1af315db56fd75d3358a49b0ea32b143fbc15d7cc226843f6d730b`.

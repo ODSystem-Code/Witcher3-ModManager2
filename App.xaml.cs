@@ -264,12 +264,14 @@ internal static class Test
         File.WriteAllText(config,"on");
         var alpha = new RadarVariant(900001,"1.0",[new(pa,Hash(pa))],new(false,"radar-fixture.ini",Hash("on")));
         var beta = new RadarVariant(900002,"2.0",[new(pb,Hash(pb))],new(true));
-        var rule = new RadarRule(alpha,beta,"Testfunktion","Test feature","测试功能");
+        var rule = new RadarRule(alpha,beta,"Testfunktion","Test feature","测试功能","Testunterschied","Test difference","测试差异");
         var rowA = new ModRow("Alpha","Redux","","1.0","","https://www.nexusmods.com/witcher3/mods/900001",true,null,["modAlpha"],[new("mods/modAlpha","data")]);
         var rowB = new ModRow("Beta","Redux","","2.0","","https://www.nexusmods.com/witcher3/mods/900002",true,null,["modBeta"],[new("mods/modBeta","data")]);
         OrderRow[] order = [new("modAlpha",null,"Spielordner"),new("modBeta",null,"Spielordner")];
         int Count(params ModRow[] rows) => engine.RadarCompare(rows,order,rules:[rule]).Length;
         Check(Count(rowA,rowB)==1,"Verifizierte Mod-Radar-Regel wurde nicht erkannt.");
+        Check(engine.RadarCompare([rowA,rowB],order,rules:[rule]).Single().Description.Contains("Testunterschied"),"Unterschiede fehlen im Hinweis.");
+        Check(Engine.RadarRuleCount == 1,"Erstes verifiziertes Paar fehlt oder ungeprüfte Regeln sind aktiv.");
         Check(Count(rowA with {Version="1.1"},rowB)==0,"Falsche Version erkannt.");
         Check(Count(rowA with {Nexus="https://www.nexusmods.com/witcher3/mods/900003"},rowB)==0,"Falsche Nexus-ID erkannt.");
         Check(Count(rowA with {Enabled=false},rowB)==0 && Count(rowA with {Removed=true},rowB)==0,"Inaktive Mods gemeldet.");

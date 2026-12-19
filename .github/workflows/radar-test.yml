@@ -26,3 +26,22 @@ jobs:
           $proc = Start-Process -FilePath 'publish/WitcherWerkstatt.exe' -ArgumentList @('--self-test-radar', ('"' + $report + '"')) -PassThru -Wait
           if (Test-Path $report) { Get-Content -LiteralPath $report }
           if ($proc.ExitCode -ne 0 -or !(Test-Path $report)) { throw 'Mod Radar test failed' }
+      - name: Test existing mod removal (regression)
+        shell: pwsh
+        run: |
+          $report = Join-Path $PWD 'existing-mod-test.txt'
+          $proc = Start-Process -FilePath 'publish/WitcherWerkstatt.exe' -ArgumentList @('--self-test-existing', ('"' + $report + '"')) -PassThru -Wait
+          if (Test-Path $report) { Get-Content -LiteralPath $report }
+          if ($proc.ExitCode -ne 0 -or !(Test-Path $report)) { throw 'Existing mod test failed' }
+      - name: Prepare Windows package
+        shell: pwsh
+        run: |
+          Rename-Item -LiteralPath 'publish/WitcherWerkstatt.exe' -NewName 'The Witcher3 ModManager².exe'
+          Copy-Item -LiteralPath README.txt,SharpCompress-LICENSE.txt,CHANGELOG.md -Destination publish
+      - name: Upload Windows test ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Witcher3-ModManager2-v0.4.8-Windows
+          path: publish/
+          retention-days: 30
+          if-no-files-found: error

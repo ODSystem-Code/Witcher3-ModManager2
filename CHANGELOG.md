@@ -1,8 +1,8 @@
 # Änderungen
 
-## In Vorbereitung (0.4.8)
+## 0.4.8 (Testversion)
 
-Mod-Radar: Grundlage für versions-, datei- und aktivierungsgeprüfte Funktionsüberschneidungen in Systemprüfung und Installationsvorschau. Noch keine produktive Vergleichsregel freigegeben.
+Mod-Radar: Grundlage für versions-, datei- und aktivierungsgeprüfte Funktionsüberschneidungen in Systemprüfung und Installationsvorschau. Erste Regel: bestätigte Schnellreise-Kernfunktion von Almighty Geralt 2.0 und Fast Travel Anywhere NG 1.0.2 bei aktivem Schnellreise-Schalter. Zusätzliche Schutzprüfungen werden ausdrücklich genannt.
 
 ## 0.4.7
 
