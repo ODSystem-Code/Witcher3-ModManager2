@@ -1,6 +1,6 @@
 # Änderungen
 
-## Unveröffentlicht
+## 0.4.7
 
 Deinstallierte Mods können nach Bestätigung endgültig aus der Bibliothek entfernt werden. Bis dahin bleibt die Wiederherstellung möglich. Gemeinsame Dateien und Redux-Verwaltungsdaten werden beim endgültigen Entfernen nicht verändert.
 
