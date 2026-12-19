@@ -249,7 +249,9 @@ public partial class MainWindow : Window
         FilesButton.Visibility = NexusButton.Visibility = NexusAddress(mod) is not null ? Visibility.Visible : Visibility.Collapsed;
         UpdateNexusCard(mod);
         UpdateButton.Visibility = owned ? Visibility.Visible : Visibility.Collapsed;
-        RemoveButton.Visibility = owned || mod?.CanRemove == true ? Visibility.Visible : Visibility.Collapsed;
+        RemoveButton.Content = T(mod?.Removed == true ? "Endgültig entfernen" : "Deinstallieren");
+        RemoveButton.Visibility = owned || mod?.CanRemove == true || mod is { Removed: true, ExistingKey: not null }
+            ? Visibility.Visible : Visibility.Collapsed;
         PriorityBox.Text = (mod?.Priority ?? row?.Priority)?.ToString() ?? "";
         PriorityBox.IsEnabled = PriorityButton.IsEnabled = mod is { Removed: false } &&
             mod.Folders.Any(n => !n.StartsWith('~')) || row?.Origin == "Spielordner";
@@ -354,7 +356,10 @@ public partial class MainWindow : Window
 
     private void RemoveMod(object sender, RoutedEventArgs e)
     {
-        if (Selection.Mod?.Receipt is { } id) _ = PlanAndApply(() => engine.ChangePackage(id, true));
+        if (Selection.Mod is { Removed: true, ExistingKey: { } forgotten })
+            _ = PlanAndApply(() => engine.ChangeExisting(forgotten, ExistingAction.Forget),
+                "Eintrag endgültig entfernen? Die Wiederherstellung ist danach nicht mehr möglich.", "Endgültig entfernen");
+        else if (Selection.Mod?.Receipt is { } id) _ = PlanAndApply(() => engine.ChangePackage(id, true));
         else if (Selection.Mod is { CanRemove: true, ExistingKey: { } key })
             _ = PlanAndApply(() => engine.ChangeExisting(key, ExistingAction.Remove));
     }
@@ -482,6 +487,8 @@ public partial class MainWindow : Window
                 : UpdateFileSummary(plan.Changes.Where(change => plan.UpdateBackupFolder is null ||
                     !change.Path.StartsWith(plan.UpdateBackupFolder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)).ToArray())
         };
+        if (plan.Title == "Endgültig entfernen")
+            preview.Text = T("Nur der Wiederherstellungseintrag wird entfernt. Dateien im Spielordner und gemeinsame Dateien bleiben unverändert.");
         if (plan.Protected is { Length: > 0 })
             preview.Text += Environment.NewLine + Environment.NewLine + T("Geschützte Bestandteile") + Environment.NewLine +
                 string.Join(Environment.NewLine, plan.Protected);
