@@ -267,6 +267,7 @@ internal static class Test
         try
         {
             VerifyCarbonForgeResources(window);
+            VerifyRadarPresentation(window);
             var appVersion = typeof(App).Assembly.GetName().Version!;
             Check(App.DisplayVersion.StartsWith(appVersion.ToString(3) + "-test.", StringComparison.Ordinal),
                 "Falsche technische oder sichtbare Testversion.");
@@ -276,6 +277,48 @@ internal static class Test
             window.Close();
             Application.Current.ShutdownMode = oldShutdownMode;
         }
+    }
+
+    private static void VerifyRadarPresentation(MainWindow window)
+    {
+        const string urlA="https://www.nexusmods.com/witcher3/mods/900001";
+        const string urlB="https://www.nexusmods.com/witcher3/mods/900002";
+        var first=new RadarOverlap("Alpha (1.0)","Beta (2.0)","Feature one",urlA,urlB,"Note one");
+        var second=new RadarOverlap("Beta (2.0)","Alpha (1.0)","Feature two",urlB,urlA,"Note two");
+        var other=first with { Right="Beta (2.1)",Feature="Feature three" };
+        var groups=RadarGroup.Group([first,second,other]);
+        Check(groups.Length==2 && groups[0].Overlaps.Length==2 && groups[1].Overlaps.Length==1,
+            "Radar-Gruppierung muss Paarreihenfolge ignorieren, Versionen aber trennen.");
+        Check(groups[0].Sources.Length==2 && groups[0].Description.Split(urlA,StringSplitOptions.None).Length==2 &&
+            groups[0].Description.Split(urlB,StringSplitOptions.None).Length==2 &&
+            groups[0].Description.Contains("Note one") && groups[0].Description.Contains("Note two"),
+            "Gruppierter Bericht muss beide Hinweise und jede Quelle genau einmal enthalten.");
+        Check(RadarGroup.Group([]).Length==0,"Leere Radar-Ergebnisse erzeugen eine Gruppe.");
+        var incoming=RadarGroup.Group([first with { InstalledProvider="Alpha (1.0)" },
+            second with { InstalledProvider="Alpha (1.0)" }]);
+        Check(incoming.Length==1 && incoming[0].Description.Contains("Bereits vorhanden in: Alpha (1.0)"),
+            "Gruppierte Installationsvorschau verliert den vorhandenen Anbieter.");
+        var panel=window.RadarGroupView(groups);
+        panel.Measure(new Size(450,double.PositiveInfinity));
+        panel.Arrange(new Rect(0,0,450,panel.DesiredSize.Height));
+        Check(panel.Children.Count==2,"Systemprüfung zeigt nicht genau eine Karte pro Mod-Paar.");
+        var body=(StackPanel)((Border)panel.Children[0]).Child;
+        Check(body.Children[0] is TextBlock heading && heading.FontWeight==FontWeights.SemiBold &&
+            heading.Text==groups[0].Title && heading.TextWrapping==TextWrapping.Wrap,
+            "Radar-Paarüberschrift fehlt oder ist nicht hervorgehoben.");
+        var rows=body.Children.OfType<DockPanel>().ToArray();
+        Check(rows.Length==2 && rows.All(r=>((StackPanel)r.Children[1]).Children[0] is TextBlock label &&
+            label.FontWeight==FontWeights.SemiBold && label.TextWrapping==TextWrapping.Wrap),
+            "Nicht alle gemeinsamen Funktionen sind hervorgehoben und umbrechbar.");
+        Check(body.Children.OfType<TextBlock>().SelectMany(t=>t.Inlines.OfType<System.Windows.Documents.Hyperlink>()).Count()==2,
+            "Systemprüfung zeigt Quellen nicht genau einmal pro Paar.");
+        var preview=window.RadarPreview(incoming,"Intro","Datei A");
+        var text=new System.Windows.Documents.TextRange(preview.Document.ContentStart,preview.Document.ContentEnd).Text;
+        Check(preview.IsReadOnly && text.Contains("Alpha (1.0)") && text.Contains("Feature one") &&
+            text.Contains("Feature two") && text.Contains("Note two") && text.Contains("Datei A"),
+            "Gruppierte Installationsvorschau verliert Informationen oder ist editierbar.");
+        Check(preview.Document.Blocks.OfType<System.Windows.Documents.Paragraph>().SelectMany(p=>p.Inlines.OfType<System.Windows.Documents.Hyperlink>()).Count()==2,
+            "Installationsvorschau zeigt Quellen nicht einmal pro Paar.");
     }
 
     public static string RunRadar(string output)

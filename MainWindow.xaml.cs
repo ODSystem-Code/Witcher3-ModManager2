@@ -516,13 +516,12 @@ public partial class MainWindow : Window
                 Environment.NewLine + Environment.NewLine + string.Join(Environment.NewLine, shared) +
                 Environment.NewLine + Environment.NewLine + preview.Text;
         if (plan.RadarOverlaps is { Length: > 0 } overlaps)
-            preview.Text = L("Mod-Radar · Bestätigte gemeinsame Funktionen","Mod Radar · Confirmed shared features","模组雷达 · 已确认的共同功能") +
-                Environment.NewLine + L("Die aufgeführten Funktionen sind bereits vorhanden – unabhängig von ihrer Aktivierung. Andere Funktionen können unterschiedlich sein. Die Installation bleibt deine Entscheidung.",
+            layout.Children.Add(RadarPreview(RadarGroup.Group(overlaps),
+                L("Die aufgeführten Funktionen sind bereits vorhanden – unabhängig von ihrer Aktivierung. Andere Funktionen können unterschiedlich sein. Die Installation bleibt deine Entscheidung.",
                     "The listed features are already available, regardless of activation. Other features may differ. You decide whether to install.",
-                    "下列功能已经存在，无论是否启用。其他功能可能不同。是否安装由你决定。") +
-                Environment.NewLine + Environment.NewLine + string.Join(Environment.NewLine + Environment.NewLine,overlaps.Select(o=>o.Description)) +
-                Environment.NewLine + Environment.NewLine + preview.Text;
-        layout.Children.Add(preview);
+                    "下列功能已经存在，无论是否启用。其他功能可能不同。是否安装由你决定。"),preview.Text));
+        else
+            layout.Children.Add(preview);
         window.Content = layout;
         return window.ShowDialog() == true ? selectedPlan : null;
     }
