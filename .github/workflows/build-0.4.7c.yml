@@ -1,0 +1,55 @@
+name: Build Windows 0.4.7c
+on:
+  push:
+    branches:
+      - build/0.4.7c-windows
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out approved Carbon Forge source
+        uses: actions/checkout@v4
+        with:
+          ref: 0ed2780d48424eacfc4ebc942d1563d579a6ef10
+          persist-credentials: false
+      - name: Set up .NET 10 SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Publish for Windows x64
+        shell: pwsh
+        run: |
+          dotnet publish WitcherWerkstatt.csproj --configfile NuGet.Config -c Release -r win-x64 --self-contained false -o publish
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $info = [System.Diagnostics.FileVersionInfo]::GetVersionInfo((Resolve-Path publish/WitcherWerkstatt.dll).Path)
+          Write-Host "ProductVersion: $($info.ProductVersion); FileVersion: $($info.FileVersion)"
+          if ($info.ProductVersion -ne '0.4.7c') { throw 'Incorrect product version' }
+      - name: Run existing-mod fixture tests
+        shell: pwsh
+        run: |
+          $report = Join-Path $env:RUNNER_TEMP 'modmanager-tests.txt'
+          $exe = (Resolve-Path publish/WitcherWerkstatt.exe).Path
+          $test = Start-Process -FilePath $exe -ArgumentList @('--self-test-existing', ('"' + $report + '"')) -PassThru -Wait
+          if (Test-Path $report) { Get-Content $report }
+          if ($test.ExitCode -ne 0) { throw "Self-test failed: $($test.ExitCode)" }
+          if (!(Test-Path $report) -or ((Get-Content $report -Raw).Trim() -ne 'Existing mod tests passed.')) { throw 'Missing or unexpected fixture test report' }
+      - name: Prepare distributable folder
+        shell: pwsh
+        run: |
+          Rename-Item publish/WitcherWerkstatt.exe 'The Witcher3 ModManager².exe'
+          Copy-Item README.txt, SharpCompress-LICENSE.txt, CHANGELOG.md -Destination publish
+          Remove-Item publish/*.pdb -ErrorAction SilentlyContinue
+          foreach ($item in @('The Witcher3 ModManager².exe','WitcherWerkstatt.dll','WitcherWerkstatt.deps.json','WitcherWerkstatt.runtimeconfig.json','SharpCompress.dll','README.txt','SharpCompress-LICENSE.txt')) {
+            if (!(Test-Path (Join-Path 'publish' $item))) { throw "Missing $item" }
+          }
+          Get-ChildItem publish | Format-Table Name, Length
+      - name: Upload Windows ZIP package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Witcher3-ModManager2-v0.4.7c-Windows
+          path: publish/
+          if-no-files-found: error
+          retention-days: 7
