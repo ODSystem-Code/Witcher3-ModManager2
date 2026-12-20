@@ -314,7 +314,7 @@ internal static class Test
         Check(engine.RadarCompare([rowA,rowB],rules:[rule]).Single().Description.Contains("Testunterschied"),"Unterschiede fehlen im Hinweis.");
         var secondRule = rule with { German="Zweite Testfunktion", English="Second test feature", Chinese="第二项测试功能" };
         Check(engine.RadarCompare([rowA,rowB],rules:[rule,secondRule]).Length==2,"Mehrere gemeinsame Funktionen wurden nicht getrennt erkannt.");
-        Check(Engine.RadarRuleCount == 47,"Verifizierte Paarregeln fehlen oder ungeprüfte Regeln sind aktiv.");
+        Check(Engine.RadarRuleCount == 58,"Verifizierte Paarregeln fehlen oder ungeprüfte Regeln sind aktiv.");
         Check(Count(rowA with {Version="1.1"},rowB)==0,"Falsche Version erkannt.");
         Check(Count(rowA with {Nexus="https://www.nexusmods.com/witcher3/mods/900003"},rowB)==0,"Falsche Nexus-ID erkannt.");
         Check(Count(rowA with {Removed=true},rowB)==0,"Deinstallierte Mod wurde als vorhanden angezeigt.");
@@ -356,6 +356,19 @@ internal static class Test
         Check(engine.RadarCompare([rowA],fullArchive,[rule,modularRule]).Length==2,"Modulares Archiv verliert bestätigte Teilfunktionen.");
         File.Delete(PathFor(extraFile));
         Check(engine.RadarCompare([rowA,rowB],rules:[rule,modularRule]).Length==1,"Frühere Dateiprüfung wurde nach Änderung wiederverwendet.");
+        // Compiled evidence is treated like any other exact file signature.
+        const string blobFile = "mods/modBeta/content/precompiled.rsblob";
+        var compiledBeta = beta with { Files=[new(blobFile,Hash("fixture bytecode"))] };
+        var compiledRule = rule with { Right=compiledBeta };
+        Check(engine.RadarCompare([rowA,rowB],rules:[compiledRule]).Length==0,"Fehlender Bytecode wurde ignoriert.");
+        File.WriteAllText(PathFor(blobFile),"fixture bytecode");
+        Check(engine.RadarCompare([rowA,rowB],rules:[compiledRule]).Length==1,"Exakter Bytecode wurde nicht erkannt.");
+        var compiledArchive = incoming with { Files=[new(blobFile,Hash("fixture bytecode"))] };
+        Check(engine.RadarCompare([rowA],compiledArchive,[compiledRule]).Length==1,"Archiv mit exaktem Bytecode wurde nicht erkannt.");
+        Check(engine.RadarCompare([rowA],compiledArchive with { Files=[new(blobFile,Hash("changed"))] },[compiledRule]).Length==0,"Veränderter Archiv-Bytecode wurde erkannt.");
+        File.WriteAllText(PathFor(blobFile),"changed");
+        Check(engine.RadarCompare([rowA,rowB],rules:[compiledRule]).Length==0,"Veränderter Bytecode wurde erkannt.");
+        File.Delete(PathFor(blobFile));
         // Archives sometimes start directly at a mod folder rather than mods/.
         var folderArchive = Path.Combine(root,"fixture-standalone.zip");
         Archive(folderArchive,("modStashFromGlossary/content/scripts/local/example.ws","fixture"));

@@ -128,4 +128,21 @@ Originalarchive: Seamless AutoLoot Remastered (13081, 1.1.1), Auto Loot Herbs Re
 
 25 neue Paarregeln, nun 47 insgesamt für 19 gemeinsame Teilfunktionen und 13 geprüfte Mod-Versionen. Die Schutz-, Filter-, Reichweiten- und Bedienungsunterschiede bleiben pro Regel sichtbar. Witcher's QoL hat bei Traggewicht eine feste Grenze von 99.999 und darf nicht als unbegrenzt bezeichnet werden; nur das Laufen bei Lasten unter dieser erhöhten Grenze ist als gemeinsame Funktion belegt. Der Schaden durch hohe Toxizität ist von der Toxizitätszunahme zu unterscheiden.
 
-Auto Take All – Remastered (8921, 5.0.2) wurde untersucht, aber nicht freigegeben: Das bereitgestellte Archiv enthält vorkompilierte Skripte und ein Menü, keine überprüfbaren Skriptquellen. Die Menüoptionen allein genügen nicht. Vollständige Gleichwertigkeit, garantierte Questsicherheit und Laufzeitkompatibilität werden nicht behauptet. Die Fingerabdrücke stehen in `ModRadar.cs`; Originaldateien werden nicht veröffentlicht.
+Auto Take All – Remastered (8921, 5.0.2) wurde in Test 6 untersucht, aber noch nicht freigegeben (siehe Test 7): Das bereitgestellte Archiv enthält vorkompilierte Skripte und ein Menü, keine überprüfbaren Skriptquellen. Die Menüoptionen allein genügen nicht. Vollständige Gleichwertigkeit, garantierte Questsicherheit und Laufzeitkompatibilität werden nicht behauptet. Die Fingerabdrücke stehen in `ModRadar.cs`; Originaldateien werden nicht veröffentlicht.
+
+
+## Test 7 – Auto Take All: verifizierter Bytecode
+
+Auto Take All – Remastered (Nexus 8921, 5.0.2) wird nun anhand der originalen vorkompilierten Datei, Metadaten und Menüdatei erkannt. Die Analyse erfolgte lokal und ausschließlich lesend mit einem eigenen Parser nach der MIT-lizenzierten Parser-Logik von [W3ModWorkbench](https://github.com/Faen668/W3ModWorkbench/tree/252c60dc7d6e557681b31e44eaeedf530955927bb) (PackedInt, ScriptBlob, Bytecode). Alle 95 Funktionskörper wurden dekodiert; Endpositionen und berechnete Instruktionsgrößen stimmen mit den gespeicherten Werten überein, ohne unbekannte Opcodes.
+
+Die Aufrufketten belegen die Initialisierung des automatischen Sammlers, die Auswahl gewöhnlicher Behälter, Leichen und Kräuter, die Bereichssuche mit Modus- und Schutzprüfungen, die Direktaufnahme bei Interaktion sowie die manuelle Sammelaktion per Hotkey. Der Beutepfad überträgt Gegenstände tatsächlich ins Inventar; die Prüfung beruht daher nicht nur auf Menüoptionen oder Namen.
+
+| Gemeinsame Teilfunktion | Vergleich mit | Neue Paarregeln |
+| --- | --- | --- |
+| Automatische Leichenbeute | AG, Seamless | 2 |
+| Automatische Behälterbeute | AG, Seamless | 2 |
+| Automatisches Kräutersammeln | AG, Seamless, Auto Loot Herbs | 3 |
+| Direktaufnahme bei manueller Öffnung | AG, Seamless | 2 |
+| Nahe Beute per Aktion | AG, Seamless | 2 |
+
+Insgesamt 58 Regeln, 19 gemeinsame Teilfunktionen, 14 geprüfte Mod-Versionen. Unterschiede in Filtern, Reichweite, Bedienung und Schutzregeln bleiben bestehen; Nester und Pferdelager sind nicht als gemeinsame Funktion freigegeben. Auto Take All benötigt laut Installationsanleitung Shared Utils (Nexus 12997); dessen Installation wird vom Radar nicht geprüft und der Hinweis nennt diese Voraussetzung. Kein Spiel- oder Kompatibilitätstest. Geänderte oder fehlende Prüfdateien erzeugen keinen Hinweis. Es werden nur eigene Belegzusammenfassungen und SHA-256-Fingerabdrücke veröffentlicht, keine fremden Originaldateien oder dekodierten Skripte.

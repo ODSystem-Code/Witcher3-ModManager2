@@ -41,7 +41,7 @@ jobs:
       - name: Upload Windows test ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: Witcher3-ModManager2-v0.4.8-Test6-Windows
+          name: Witcher3-ModManager2-v0.4.8-Test7-Windows
           path: publish/
           retention-days: 30
           if-no-files-found: error
