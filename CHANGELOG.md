@@ -1,6 +1,6 @@
 # Änderungen
 
-## 0.4.8 (Test 14)
+## 0.4.8 (Test 15)
 
 Mod-Radar: versions- und dateigeprüfte gemeinsame Funktionen in Systemprüfung und Installationsvorschau. Erste Regel: bestätigte Schnellreise-Kernfunktion von Almighty Geralt 2.0 und Fast Travel Anywhere NG 1.0.2 unabhängig vom aktuellen Schnellreise-Schalter. Zusätzliche Schutzprüfungen werden ausdrücklich genannt. Die Installationsvorschau zeigt, in welcher vorhandenen Mod die Funktion bereits enthalten ist.
 
@@ -27,6 +27,8 @@ Test 12: Installationsvorschau zeigt auch bei leerem Mod-Radar-Ergebnis eine ein
 Test 13: Leveling Gear 1.0.29, No Level Requirements 1.0.1, Durability Control 5.1 und Unbreakable Weapons and Armor 1.3 nach Originalarchiv-Prüfung ergänzt. Neun neue Paarregeln, insgesamt 100 für 42 Teilfunktionen und 22 Mod-Versionen. Normale Verschleißvermeidung getrennt von Reparatur; God Mode und Almighty Geralt nicht als Schutz vor normalem Verschleiß eingestuft. Carbon Forge und Vorschau unverändert.
 
 Test 14: Installationsvorschau beschriftet die Bestätigung eindeutig mit „Installieren“ bzw. „Trotzdem installieren“ bei bestätigten gemeinsamen Funktionen. Deutsch, Englisch und vereinfachtes Chinesisch. Bestehende Aktionen, 100 Radar-Regeln und Carbon Forge bleiben unverändert.
+
+Test 15: 26 neue verifizierte Paarregeln für Kampf, Hexerzeichen und Meditation. Ergänzt Signs Tweaks Remaster 1.10.0, Combat Tweaks Remaster 1.7.0 und zwei Keep Buffs Through Meditation-Varianten (3.2 und 2.0). Insgesamt 126 Regeln, 64 gemeinsame Teilfunktionen und 26 konkrete Mod-Versionen. Unterschiede der Wirkung sind dokumentiert; keine Aussage über vollständige Austauschbarkeit oder Spielkompatibilität.
 
 ## 0.4.7c – Carbon Forge (Color)
 

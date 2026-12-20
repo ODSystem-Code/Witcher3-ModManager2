@@ -208,3 +208,14 @@ Vier Originalarchive, neun zusätzliche Paarregeln, insgesamt 100 für 42 Teilfu
 ## Test 14 – eindeutige Installationsschaltflächen
 
 Bei bestätigten gemeinsamen Funktionen heißt die Schaltfläche „Trotzdem installieren“, sonst „Installieren“. Das Radar bleibt ein freiwilliger Hinweis. Updates, Reparaturen, Deinstallationen und andere Aktionen behalten ihre bisherigen Beschriftungen. 100 Vergleichsregeln bleiben unverändert. Deutsch, Englisch und vereinfachtes Chinesisch.
+
+
+## Test 15 – Kampf, Hexerzeichen und Meditation
+
+26 zusätzliche Paarregeln; insgesamt 126 Regeln, 64 gemeinsame Teilfunktionen und 26 konkrete Mod-Versionen. Grundlage sind die exakten SHA-256-Fingerabdrücke der geprüften Originaldateien und deren Funktionspfade. Keine Spieltests, keine Aussage über vollständige Austauschbarkeit oder Konfliktfreiheit.
+
+- **Meditation:** Keep Buffs Through Meditation Remastered 3.2 (8811) und Keep Buffs Through Meditation V2.0 All-In-One 2.0 (13010) bewahren wie Almighty Geralt 2.0 zeitbegrenzte positive Effekte während der Meditation (drei Paarregeln). Die V2.0-Variante benötigt den entsprechenden Modus. Negative Effekte und Sonderfälle werden unterschiedlich behandelt; Almighty Geralt entfernt negative Effekte weiterhin.
+- **Hexerzeichen:** Signs Tweaks Remaster 1.10.0 (13638) und Almighty Geralt: Zeichenintensität, Axii-Dialoge ohne erlernte Täuschung, verringerte Wirkungsresistenz bei wiederholtem Aard und Igni, normaler Yrden-Radius und -Dauer, alternative Yrden-Ladungen, Quen-Dauer, direkte Aard- und Igni-Schäden, Schaden der alternativen Yrden-Falle und automatische Quen-Erneuerung im Kampf (11 Regeln; Aard/Igni-Resistenz ist eine gemeinsame Regel). Zwei zusätzliche Regeln vergleichen die Quen-Dauer mit God Mode. Schilddauer bedeutet nicht Unzerbrechlichkeit.
+- **Kampf:** Combat Tweaks Remaster 1.7.0 (13527) und Almighty Geralt: Schaden durch gewöhnliche Schwerthiebe, Faustschläge, Bolzen, direkte Bombentreffer, ausgewählte zeitbasierte Schadensarten, kritische Treffer, eingehender Schaden durch Menschen und Monster, Finisher- und Zerteilungswahrscheinlichkeit (10 Regeln). Die jeweiligen Filter, Rechenwege und Grenzfälle bleiben unterschiedlich.
+
+Nicht als gleich eingestuft: Meditation an beliebigen Orten, unzerbrechliches Quen, unendliches Adrenalin gegenüber sofortigem Adrenalingewinn, garantierte Effekte gegenüber veränderten Wahrscheinlichkeiten. Jede Regel bleibt auf die tatsächlich nachgewiesene Teilfunktion begrenzt. Die Installation bleibt eine freie Entscheidung; die Warnungen setzen keinen aktivierten Ingame-Schalter voraus.

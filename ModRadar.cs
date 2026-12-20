@@ -421,6 +421,107 @@ internal sealed partial class Engine
         new("mods/modWitchersQualityOfLife/content/scripts/local/qol_unbreakable.ws","ada3d479d595bdb8fdc4413b95c22e3bd53b6ca0596b56fd0d5de79fd33762d8")
     ],"Witcher's Quality of Life");
 
+    private static readonly RadarVariant AgCombat15 = AgTravel with
+    {
+        Files = [..AgTravel.Files,
+            new("mods/modAlmightyGeralt/content/scripts/local/ag_combat.ws","4f00489e497200fd8bf556d70249cc79183a5686a0d8b85a0c1f2450b1ddcc04")]
+    };
+    private static readonly RadarVariant AgSignIntensity = AgTravel with
+    {
+        Files = [..AgTravel.Files,
+            new("mods/modAlmightyGeralt/content/scripts/local/ag_signs.ws","0e26ca65758a4a110b5a705693a3de8b52720c95580b309c138a96c73c2cf4c9")]
+    };
+    private static readonly RadarVariant AgSignPower15 = AgTravel with
+    {
+        Files = [..AgTravel.Files,
+            new("mods/modAlmightyGeralt/content/scripts/local/qol/signPower.ws","2f7383a5f396204fa9f8d7fab88111bed6b7015da5445a11aa6baac3a0bbe266")]
+    };
+    private static readonly RadarVariant AgAutoQuen = AgTravel with
+    {
+        Files = [..AgTravel.Files,
+            new("mods/modAlmightyGeralt/content/scripts/local/qol/autoSigns.ws","ff752e7a22e9a8455affbe243acf1e4c9174f5b220ffca3ef1699ef13ec47a2d"),
+            new("mods/modAlmightyGeralt/content/scripts/local/qol/smartOils.ws","049c60a2940462f9c543805580fe0675cfd775a8adb52d0eeab23a284ee35491")]
+    };
+    private static readonly RadarVariant GodQuenDuration = new(7249,"V54",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+        new("mods/modGodMode/content/scripts/game/gameplay/items/spells/quenEntity.ws","76ae9e37a68dda5ae0384d10a7475d0252d104b5667dec70adf23bee431b09e1")
+    ],"God Mode – Play How You Want To");
+    private static readonly RadarVariant KeepBuffs8811 = new(8811,"3.2",
+    [
+        new("mods/modKeepBuffsThroughMeditationRemastered/content/scripts/local/KeepBuffsThroughMeditation_Anno.ws","285ee3a48a2d4e0bb57e215f9f674a11dcea89729226a60df8e34bd09cf20d77")
+    ],"Keep Buffs Through Meditation Remastered");
+    private static readonly RadarVariant KeepBuffs13010 = new(13010,"2.0",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/modKeepBuffsThroughMeditation.xml","d1ec657c566210356a75fa9545236b9cb455c3a52db43c43a52b1e30cb361189"),
+        new("mods/modKeepBuffsThroughMeditation/content/scripts/local/KeepBuffsThroughMeditation.ws","a9b9a749b6073f07a457a116da252b2cbb86d7fb0551e6c8837b25117a9c3b4f")
+    ],"Keep Buffs Through Meditation V2 (All-In-One)");
+    private static readonly RadarVariant StrData = new(13638,"1.10.0",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/SignsTweaksRemaster.xml","d47368c98734a279f258655084c4003bafe08b9069721b6ae54d77a45df74c60"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/SignsTweaksRemaster.ws","ec8a1edb6482fdc0652eb15870d4d198eed56dc7186f08344286a596b37fe0cc"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/STR_Tick.ws","126b6942bd50e41b07d9c856bc487b0239d0f0f30a8c533d3369a2c54ad2d023"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/STR_Data.ws","6b5c792ae7cf631c89aac05ba621e738f0155679e485363ea69b1613aa80deeb")
+    ],"Signs Tweaks Remaster");
+    private static readonly RadarVariant StrYrden = new(13638,"1.10.0",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/SignsTweaksRemaster.xml","d47368c98734a279f258655084c4003bafe08b9069721b6ae54d77a45df74c60"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/SignsTweaksRemaster.ws","ec8a1edb6482fdc0652eb15870d4d198eed56dc7186f08344286a596b37fe0cc"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/STR_Tick.ws","126b6942bd50e41b07d9c856bc487b0239d0f0f30a8c533d3369a2c54ad2d023"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/STR_Data.ws","6b5c792ae7cf631c89aac05ba621e738f0155679e485363ea69b1613aa80deeb"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/STR_Yrden.ws","72e2fbc29bd0565f56d244d0f2967ee7c6f6bcfe71849a24ba44f6f55e103bea")
+    ],"Signs Tweaks Remaster");
+    private static readonly RadarVariant StrAxii = new(13638,"1.10.0",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/SignsTweaksRemaster.xml","d47368c98734a279f258655084c4003bafe08b9069721b6ae54d77a45df74c60"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/SignsTweaksRemaster.ws","ec8a1edb6482fdc0652eb15870d4d198eed56dc7186f08344286a596b37fe0cc"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/STR_Tick.ws","126b6942bd50e41b07d9c856bc487b0239d0f0f30a8c533d3369a2c54ad2d023"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/STR_Axii.ws","8cbd07c137f7f2c18e7b5de8fbf66da2ff1e6f6abd4f2f270ce0cc226831e979")
+    ],"Signs Tweaks Remaster");
+    private static readonly RadarVariant StrDiminish = new(13638,"1.10.0",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/SignsTweaksRemaster.xml","d47368c98734a279f258655084c4003bafe08b9069721b6ae54d77a45df74c60"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/SignsTweaksRemaster.ws","ec8a1edb6482fdc0652eb15870d4d198eed56dc7186f08344286a596b37fe0cc"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/STR_Tick.ws","126b6942bd50e41b07d9c856bc487b0239d0f0f30a8c533d3369a2c54ad2d023"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/STR_Diminish.ws","1905428e1835beba59e037da661563e83b14c07341dda63e34b34d83885e7365")
+    ],"Signs Tweaks Remaster");
+    private static readonly RadarVariant StrAard = new(13638,"1.10.0",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/SignsTweaksRemaster.xml","d47368c98734a279f258655084c4003bafe08b9069721b6ae54d77a45df74c60"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/SignsTweaksRemaster.ws","ec8a1edb6482fdc0652eb15870d4d198eed56dc7186f08344286a596b37fe0cc"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/STR_Tick.ws","126b6942bd50e41b07d9c856bc487b0239d0f0f30a8c533d3369a2c54ad2d023"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/STR_Aard.ws","81afb9f93fa2dca37875280a12c6883cdf01ed5fdd3b7d5d640d7cfc1ab22d65")
+    ],"Signs Tweaks Remaster");
+    private static readonly RadarVariant StrAutoQuen = new(13638,"1.10.0",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/SignsTweaksRemaster.xml","d47368c98734a279f258655084c4003bafe08b9069721b6ae54d77a45df74c60"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/SignsTweaksRemaster.ws","ec8a1edb6482fdc0652eb15870d4d198eed56dc7186f08344286a596b37fe0cc"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/STR_Tick.ws","126b6942bd50e41b07d9c856bc487b0239d0f0f30a8c533d3369a2c54ad2d023"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/STR_Quen.ws","d502c2d0ec91e410794adbddf397e68b8d9d87ab63c08d5ec3ab2fdd2eb9de74"),
+        new("Mods/modSignsTweaksRemaster/content/scripts/local/STR_Data.ws","6b5c792ae7cf631c89aac05ba621e738f0155679e485363ea69b1613aa80deeb")
+    ],"Signs Tweaks Remaster");
+    private static readonly RadarVariant CtrDamage = new(13527,"1.7.0",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/CombatTweaksRemaster.xml","606fc3fe64cda8e25f73530cf72b3c65fc0e0d6538d75c6d44a7ad16ec1ab14a"),
+        new("Mods/modCombatTweaksRemaster/content/scripts/local/CombatTweaksRemaster.ws","7f4945ba9fd9246861e94e12a7f551867b36636abdc70da34a690859b337dc2d"),
+        new("Mods/modCombatTweaksRemaster/content/scripts/local/CTR_Damage.ws","738128f89338b702f535643c8dd77d89303aa994b6668ddec102acdc43cc7dff"),
+        new("Mods/modCombatTweaksRemaster/content/scripts/local/CTR_Block.ws","570995d8e58bdc17632f8e0432eb1d72cf4c7cea132c8bca36c8801de87030b9"),
+        new("Mods/modCombatTweaksRemaster/content/scripts/local/CTR_Stamina.ws","a79f6bd7dc41e715cf2bd176700a6eb1a9edd6371230eefcc105a29dc4b3d0cf")
+    ],"Combat Tweaks Remaster");
+    private static readonly RadarVariant CtrFinisher = new(13527,"1.7.0",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/CombatTweaksRemaster.xml","606fc3fe64cda8e25f73530cf72b3c65fc0e0d6538d75c6d44a7ad16ec1ab14a"),
+        new("Mods/modCombatTweaksRemaster/content/scripts/local/CombatTweaksRemaster.ws","7f4945ba9fd9246861e94e12a7f551867b36636abdc70da34a690859b337dc2d"),
+        new("Mods/modCombatTweaksRemaster/content/scripts/local/CTR_Finishers.ws","a7579c5107604505701fd803c5c0c30b101fe55587a247a03faa1cb9352c931f")
+    ],"Combat Tweaks Remaster");
+    private static readonly RadarVariant CtrDismember = new(13527,"1.7.0",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/CombatTweaksRemaster.xml","606fc3fe64cda8e25f73530cf72b3c65fc0e0d6538d75c6d44a7ad16ec1ab14a"),
+        new("Mods/modCombatTweaksRemaster/content/scripts/local/CombatTweaksRemaster.ws","7f4945ba9fd9246861e94e12a7f551867b36636abdc70da34a690859b337dc2d"),
+        new("Mods/modCombatTweaksRemaster/content/scripts/local/CTR_Dismember.ws","6ed3c4d3659a720f4ca7e2b2118bbc5bc9c99828d88e5f56b5f15b528c555449")
+    ],"Combat Tweaks Remaster");
+
     private static readonly RadarRule[] VerifiedRadarRules =
     [
         new(AgTravel, FastTravelNg,
@@ -1122,7 +1223,189 @@ internal sealed partial class Engine
             "防止杰洛特已装备武器和护甲在战斗中的常规耐久度损耗。",
             "Unbreakable Weapons and Armor überspringt den normalen Verschleißpfad; Durability Control verhindert Verlust bei 0 % und repariert zusätzlich regelmäßig. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
             "Unbreakable Weapons and Armor skips the normal wear path; Durability Control prevents loss at 0% and also repairs periodically. Shared partial feature, not a full replacement or game test.",
-            "Unbreakable Weapons and Armor 跳过常规损耗流程；Durability Control 在损耗为 0% 时防止损耗并定时修复。仅为共同的部分功能，不代表完全替代或游戏测试。")
+            "Unbreakable Weapons and Armor 跳过常规损耗流程；Durability Control 在损耗为 0% 时防止损耗并定时修复。仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCharacter, KeepBuffs8811,
+            "Positive zeitbegrenzte Trank- und Nahrungseffekte bei der Meditation ohne Abzug der Meditationszeit behalten.",
+            "Keep positive timed potion and food effects through meditation without subtracting meditation time.",
+            "冥想时保留限时的正面药水和食物效果，不扣减冥想时间。",
+            "Almighty Geralt entfernt negative Effekte weiterhin; der Vergleich gilt nur für positive Effekte. Die Runenwort-Sonderbehandlung kann abweichen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Almighty Geralt still removes negative effects; overlap is limited to positive effects. Runeword handling can differ. Shared partial feature, not a full replacement or game test.",
+            "Almighty Geralt 仍移除负面效果；仅正面效果重合。符文之语的特殊处理可能不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCharacter, KeepBuffs13010,
+            "Positive zeitbegrenzte Trank- und Nahrungseffekte bei der Meditation ohne Abzug der Meditationszeit behalten.",
+            "Keep positive timed potion and food effects through meditation without subtracting meditation time.",
+            "冥想时保留限时的正面药水和食物效果，不扣减冥想时间。",
+            "Bei Keep Buffs V2 gilt dies für „alle Buffs behalten“ ohne Zeitabzug. AG entfernt negative Effekte; V2 kann sie behalten und bietet weitere Zeit-/Heiloptionen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "In Keep Buffs V2 this applies to keep-all mode without time deduction. AG removes negative effects; V2 can retain them and offers additional duration/healing options. Shared partial feature, not a full replacement or game test.",
+            "Keep Buffs V2 在保留所有效果且不扣减时间的模式下重合。AG 移除负面效果；V2 可保留它们并提供其他时长及治疗选项。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(KeepBuffs8811, KeepBuffs13010,
+            "Positive zeitbegrenzte Trank- und Nahrungseffekte bei der Meditation ohne Abzug der Meditationszeit behalten.",
+            "Keep positive timed potion and food effects through meditation without subtracting meditation time.",
+            "冥想时保留限时的正面药水和食物效果，不扣减冥想时间。",
+            "8811 lässt die Zeitsimulation aus; V2 bietet den entsprechenden Modus neben weiteren Zeit- und Heiloptionen sowie einer Runenwort-Sonderbehandlung. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "8811 skips buff-time simulation; V2 provides the matching mode alongside other duration/healing options and special runeword handling. Shared partial feature, not a full replacement or game test.",
+            "8811 跳过效果时间模拟；V2 提供相应模式，同时具有其他时长、治疗及符文之语特殊处理选项。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgSignIntensity, StrData,
+            "Die Intensität von Hexerzeichen erhöhen.",
+            "Increase Witcher sign intensity.",
+            "提高法印强度。",
+            "AG erhöht die Gesamtzeichenintensität; Signs Tweaks stellt positive Boni pro Zeichen bereit. Nicht dieselbe Einstellung. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG raises total sign intensity; Signs Tweaks provides positive bonuses per sign. The controls differ. Shared partial feature, not a full replacement or game test.",
+            "AG 提高总法印强度；Signs Tweaks 为每种法印提供正向加成。设置方式不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgMarker, StrAxii,
+            "Axii-Dialogoptionen ohne erlernte Täuschung-Fähigkeit freischalten.",
+            "Unlock Axii dialogue choices without learning Delusion.",
+            "无需学习迷惑技能即可解锁亚克西对话选项。",
+            "AG gibt Axii-Stufe 4 zurück; Signs Tweaks hebt in seinem Immer-Modus die Dialogprüfung auf. Andere Dialogbedingungen können abweichen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG returns Axii level 4; Signs Tweaks bypasses the dialogue check in its always-available mode. Other dialogue conditions may differ. Shared partial feature, not a full replacement or game test.",
+            "AG 返回亚克西等级 4；Signs Tweaks 在始终可用模式下绕过对话检查。其他对话条件可能不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgSignPower15, StrDiminish,
+            "Keine abgeschwächte Wirkung durch wiederholtes Aard und Igni beim normalen Kampf.",
+            "Remove diminishing returns from repeated Aard and Igni in normal combat.",
+            "取消普通战斗中重复使用阿尔德和伊格尼的效果递减。",
+            "Beide setzen die Registrierungsstufe für wiederholte Zeichen auf 1. Signs Tweaks greift zusätzlich beim Abruf der Aard-Stufe ein. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both set the repeated-sign registration tier to 1. Signs Tweaks also hooks the Aard-tier query. Shared partial feature, not a full replacement or game test.",
+            "两者均将重复法印登记等级设为 1；Signs Tweaks 还拦截阿尔德等级查询。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgSignPower15, StrYrden,
+            "Wirkungsradius des normalen Yrden-Kreises vergrößern.",
+            "Increase the radius of the normal Yrden circle.",
+            "扩大普通亚登法阵的作用半径。",
+            "AG ändert Zeichenwerte mit Multiplikatoren, Signs Tweaks mit eigenen Zeichenreglern. Wertebereiche, Zusatzoptionen und Berechnungswege unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG modifies sign values with multipliers; Signs Tweaks uses individual sign controls. Ranges, extra options and calculation paths differ. Shared partial feature, not a full replacement or game test.",
+            "AG 使用倍率调整法印属性，Signs Tweaks 提供独立法印设置；范围、额外选项及计算路径不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgSignPower15, StrData,
+            "Wirkungsdauer von Yrden verlängern.",
+            "Extend Yrden duration.",
+            "延长亚登持续时间。",
+            "AG ändert Zeichenwerte mit Multiplikatoren, Signs Tweaks mit eigenen Zeichenreglern. Wertebereiche, Zusatzoptionen und Berechnungswege unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG modifies sign values with multipliers; Signs Tweaks uses individual sign controls. Ranges, extra options and calculation paths differ. Shared partial feature, not a full replacement or game test.",
+            "AG 使用倍率调整法印属性，Signs Tweaks 提供独立法印设置；范围、额外选项及计算路径不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgSignPower15, StrData,
+            "Anzahl der Ladungen der alternativen Yrden-Falle erhöhen.",
+            "Increase the number of charges of the alternate Yrden trap.",
+            "增加替代亚登陷阱的充能次数。",
+            "AG ändert Zeichenwerte mit Multiplikatoren, Signs Tweaks mit eigenen Zeichenreglern. Wertebereiche, Zusatzoptionen und Berechnungswege unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG modifies sign values with multipliers; Signs Tweaks uses individual sign controls. Ranges, extra options and calculation paths differ. Shared partial feature, not a full replacement or game test.",
+            "AG 使用倍率调整法印属性，Signs Tweaks 提供独立法印设置；范围、额外选项及计算路径不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCombat15, StrData,
+            "Verlängerbare Dauer des normalen Quen-Schildes.",
+            "Extend the duration of the normal Quen shield.",
+            "延长普通昆恩护盾的持续时间。",
+            "AG ändert Zeichenwerte mit Multiplikatoren, Signs Tweaks mit eigenen Zeichenreglern. Wertebereiche, Zusatzoptionen und Berechnungswege unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG modifies sign values with multipliers; Signs Tweaks uses individual sign controls. Ranges, extra options and calculation paths differ. Shared partial feature, not a full replacement or game test.",
+            "AG 使用倍率调整法印属性，Signs Tweaks 提供独立法印设置；范围、额外选项及计算路径不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCombat15, GodQuenDuration,
+            "Verlängerbare Dauer des normalen Quen-Schildes.",
+            "Extend the duration of the normal Quen shield.",
+            "延长普通昆恩护盾的持续时间。",
+            "God Mode setzt die Dauer in Sekunden direkt; die andere Mod bietet einen eigenen Zeitregler. Kein Versprechen eines unzerstörbaren Schilds. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "God Mode sets duration directly in seconds; the other mod has its own duration control. This does not imply an unbreakable shield. Shared partial feature, not a full replacement or game test.",
+            "God Mode 直接设置秒数，另一模组有自己的时长设置。不代表护盾不会破裂。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(StrData, GodQuenDuration,
+            "Verlängerbare Dauer des normalen Quen-Schildes.",
+            "Extend the duration of the normal Quen shield.",
+            "延长普通昆恩护盾的持续时间。",
+            "God Mode setzt die Dauer in Sekunden direkt; die andere Mod bietet einen eigenen Zeitregler. Kein Versprechen eines unzerstörbaren Schilds. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "God Mode sets duration directly in seconds; the other mod has its own duration control. This does not imply an unbreakable shield. Shared partial feature, not a full replacement or game test.",
+            "God Mode 直接设置秒数，另一模组有自己的时长设置。不代表护盾不会破裂。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCombat15, StrAard,
+            "Einstellbarer direkter Aard-Schaden.",
+            "Adjustable direct Aard damage.",
+            "可调节阿尔德直接伤害。",
+            "AG skaliert den berechneten Schaden, Signs Tweaks verwendet zeichenabhängige Schadensregler. Die Schadensformeln und Sonderfälle können abweichen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG scales calculated damage; Signs Tweaks uses sign-specific damage controls. Damage formulas and special cases may differ. Shared partial feature, not a full replacement or game test.",
+            "AG 缩放计算后的伤害；Signs Tweaks 使用每种法印的伤害设置。公式和特殊情况可能不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCombat15, StrData,
+            "Einstellbarer direkter Igni-Schaden.",
+            "Adjustable direct Igni damage.",
+            "可调节伊格尼直接伤害。",
+            "AG skaliert den berechneten Schaden, Signs Tweaks verwendet zeichenabhängige Schadensregler. Die Schadensformeln und Sonderfälle können abweichen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG scales calculated damage; Signs Tweaks uses sign-specific damage controls. Damage formulas and special cases may differ. Shared partial feature, not a full replacement or game test.",
+            "AG 缩放计算后的伤害；Signs Tweaks 使用每种法印的伤害设置。公式和特殊情况可能不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCombat15, StrData,
+            "Einstellbarer Schaden der alternativen Yrden-Falle.",
+            "Adjustable damage of the alternate Yrden trap.",
+            "可调节替代亚登陷阱伤害。",
+            "AG skaliert den berechneten Schaden, Signs Tweaks verwendet zeichenabhängige Schadensregler. Die Schadensformeln und Sonderfälle können abweichen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG scales calculated damage; Signs Tweaks uses sign-specific damage controls. Damage formulas and special cases may differ. Shared partial feature, not a full replacement or game test.",
+            "AG 缩放计算后的伤害；Signs Tweaks 使用每种法印的伤害设置。公式和特殊情况可能不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgAutoQuen, StrAutoQuen,
+            "Quen automatisch im Kampf erneuern, wenn kein Schild aktiv ist.",
+            "Automatically renew Quen in combat when no shield is active.",
+            "战斗中无护盾时自动重新施放昆恩。",
+            "AG erzeugt das Zeichen direkt, Signs Tweaks bietet normale Zeichenanwendung oder Schildwiederherstellung. Wartezeiten, Kosten und Sicherheitsbedingungen unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG creates the sign directly; Signs Tweaks offers a normal cast or shield restoration. Timing, cost and safety checks differ. Shared partial feature, not a full replacement or game test.",
+            "AG 直接创建法印，Signs Tweaks 提供普通施法或护盾恢复。等待时间、费用及安全检查不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCombat15, CtrDamage,
+            "Einstellbarer Schaden gewöhnlicher Schwerttreffer.",
+            "Adjustable damage of ordinary sword hits.",
+            "可调节普通剑击伤害。",
+            "Beide skalieren berechneten Schaden. AG teilt nach Quelle und Zielkategorie auf, Combat Tweaks nutzt eigene Kombinationen aus Trefferart und Gegnergruppe; Sonderfälle und Wertebereiche unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both scale calculated damage. AG separates source and target categories; Combat Tweaks uses its own combinations of hit type and enemy group. Special cases and ranges differ. Shared partial feature, not a full replacement or game test.",
+            "两者均缩放计算后的伤害；AG 区分来源与目标类型，Combat Tweaks 使用自己的命中类型和敌人分组组合。特殊情况及范围不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCombat15, CtrDamage,
+            "Einstellbarer Schaden gewöhnlicher Fausttreffer.",
+            "Adjustable damage of ordinary fist hits.",
+            "可调节普通拳击伤害。",
+            "Beide skalieren berechneten Schaden. AG teilt nach Quelle und Zielkategorie auf, Combat Tweaks nutzt eigene Kombinationen aus Trefferart und Gegnergruppe; Sonderfälle und Wertebereiche unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both scale calculated damage. AG separates source and target categories; Combat Tweaks uses its own combinations of hit type and enemy group. Special cases and ranges differ. Shared partial feature, not a full replacement or game test.",
+            "两者均缩放计算后的伤害；AG 区分来源与目标类型，Combat Tweaks 使用自己的命中类型和敌人分组组合。特殊情况及范围不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCombat15, CtrDamage,
+            "Einstellbarer Schaden von Armbrustbolzen.",
+            "Adjustable crossbow bolt damage.",
+            "可调节弩箭伤害。",
+            "Beide skalieren berechneten Schaden. AG teilt nach Quelle und Zielkategorie auf, Combat Tweaks nutzt eigene Kombinationen aus Trefferart und Gegnergruppe; Sonderfälle und Wertebereiche unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both scale calculated damage. AG separates source and target categories; Combat Tweaks uses its own combinations of hit type and enemy group. Special cases and ranges differ. Shared partial feature, not a full replacement or game test.",
+            "两者均缩放计算后的伤害；AG 区分来源与目标类型，Combat Tweaks 使用自己的命中类型和敌人分组组合。特殊情况及范围不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCombat15, CtrDamage,
+            "Einstellbarer direkter Bombenschaden.",
+            "Adjustable direct bomb damage.",
+            "可调节炸弹直接伤害。",
+            "Beide skalieren berechneten Schaden. AG teilt nach Quelle und Zielkategorie auf, Combat Tweaks nutzt eigene Kombinationen aus Trefferart und Gegnergruppe; Sonderfälle und Wertebereiche unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both scale calculated damage. AG separates source and target categories; Combat Tweaks uses its own combinations of hit type and enemy group. Special cases and ranges differ. Shared partial feature, not a full replacement or game test.",
+            "两者均缩放计算后的伤害；AG 区分来源与目标类型，Combat Tweaks 使用自己的命中类型和敌人分组组合。特殊情况及范围不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCombat15, CtrDamage,
+            "Einstellbarer Schaden über Zeit durch gewöhnliches Brennen, Gift und Blutung (außer Zeichen-Sonderfällen).",
+            "Adjustable damage over time from ordinary burning, poison and bleeding (excluding sign-specific cases).",
+            "可调节普通燃烧、中毒及流血的持续伤害（法印特殊情况除外）。",
+            "Beide skalieren berechneten Schaden. AG teilt nach Quelle und Zielkategorie auf, Combat Tweaks nutzt eigene Kombinationen aus Trefferart und Gegnergruppe; Sonderfälle und Wertebereiche unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both scale calculated damage. AG separates source and target categories; Combat Tweaks uses its own combinations of hit type and enemy group. Special cases and ranges differ. Shared partial feature, not a full replacement or game test.",
+            "两者均缩放计算后的伤害；AG 区分来源与目标类型，Combat Tweaks 使用自己的命中类型和敌人分组组合。特殊情况及范围不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCombat15, CtrDamage,
+            "Einstellbarer Schaden kritischer gewöhnlicher Treffer.",
+            "Adjustable damage of ordinary critical hits.",
+            "可调节普通暴击伤害。",
+            "Beide skalieren berechneten Schaden. AG teilt nach Quelle und Zielkategorie auf, Combat Tweaks nutzt eigene Kombinationen aus Trefferart und Gegnergruppe; Sonderfälle und Wertebereiche unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both scale calculated damage. AG separates source and target categories; Combat Tweaks uses its own combinations of hit type and enemy group. Special cases and ranges differ. Shared partial feature, not a full replacement or game test.",
+            "两者均缩放计算后的伤害；AG 区分来源与目标类型，Combat Tweaks 使用自己的命中类型和敌人分组组合。特殊情况及范围不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCombat15, CtrDamage,
+            "Einstellbarer Schaden, den Geralt durch Angriffe menschlicher Gegner erleidet.",
+            "Adjustable damage Geralt takes from attacks by human enemies.",
+            "可调节人类敌人攻击杰洛特造成的伤害。",
+            "Beide skalieren berechneten Schaden. AG teilt nach Quelle und Zielkategorie auf, Combat Tweaks nutzt eigene Kombinationen aus Trefferart und Gegnergruppe; Sonderfälle und Wertebereiche unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both scale calculated damage. AG separates source and target categories; Combat Tweaks uses its own combinations of hit type and enemy group. Special cases and ranges differ. Shared partial feature, not a full replacement or game test.",
+            "两者均缩放计算后的伤害；AG 区分来源与目标类型，Combat Tweaks 使用自己的命中类型和敌人分组组合。特殊情况及范围不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCombat15, CtrDamage,
+            "Einstellbarer Schaden, den Geralt durch Angriffe gewöhnlicher Monster erleidet.",
+            "Adjustable damage Geralt takes from ordinary monster attacks.",
+            "可调节普通怪物攻击杰洛特造成的伤害。",
+            "Beide skalieren berechneten Schaden. AG teilt nach Quelle und Zielkategorie auf, Combat Tweaks nutzt eigene Kombinationen aus Trefferart und Gegnergruppe; Sonderfälle und Wertebereiche unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both scale calculated damage. AG separates source and target categories; Combat Tweaks uses its own combinations of hit type and enemy group. Special cases and ranges differ. Shared partial feature, not a full replacement or game test.",
+            "两者均缩放计算后的伤害；AG 区分来源与目标类型，Combat Tweaks 使用自己的命中类型和敌人分组组合。特殊情况及范围不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCombat15, CtrFinisher,
+            "Chance für Finisher-Animationen bei geeigneten menschlichen Gegnern erhöhen.",
+            "Increase the chance of finisher animations on eligible human enemies.",
+            "提高符合条件的人类敌人终结动画的触发概率。",
+            "Beide verwenden den Finisher-Prüfpfad mit erzwungenem Treffer der Zufallsprüfung. Kampf-, Animations- und Sonderbedingungen unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both use the finisher check with a forced successful probability roll. Combat, animation and special conditions differ. Shared partial feature, not a full replacement or game test.",
+            "两者均通过强制成功的概率判定进入终结检查；战斗、动画及特殊条件不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCombat15, CtrDismember,
+            "Chance für Zerteilungsanimationen bei geeigneten tödlichen Schwerttreffern einstellen.",
+            "Adjust the chance of dismemberment animations on eligible lethal sword hits.",
+            "调整符合条件的致命剑击触发肢解动画的概率。",
+            "Beide setzen die erzwungene Chance im Reaktions-/Prüfpfad. Combat Tweaks hat zusätzliche Gegnerfilter und Ausnahmen für kritische Treffer. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both set the forced chance in reaction/check paths. Combat Tweaks has additional enemy filters and critical-hit exceptions. Shared partial feature, not a full replacement or game test.",
+            "两者均在反应或检查流程中设置强制概率；Combat Tweaks 另有敌人筛选和暴击例外。 仅为共同的部分功能，不代表完全替代或游戏测试。")
     ];
     internal static int RadarRuleCount => VerifiedRadarRules.Length;
 
