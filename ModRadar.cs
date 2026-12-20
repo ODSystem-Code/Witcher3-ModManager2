@@ -522,6 +522,53 @@ internal sealed partial class Engine
         new("Mods/modCombatTweaksRemaster/content/scripts/local/CTR_Dismember.ws","6ed3c4d3659a720f4ca7e2b2118bbc5bc9c99828d88e5f56b5f15b528c555449")
     ],"Combat Tweaks Remaster");
 
+    private static readonly RadarVariant AlwaysFullExp = new(820,"5.02",
+    [
+        new("mods/modAlwaysFullExp/content/scripts/game/r4Game.ws","f1a181e4a351b0b29e80feb22f398d677eec0c3fd0ddc7c2df5b490e46015c6c")
+    ],"Always Full Exp (Remastered)");
+    private static readonly RadarVariant SetXp = new(967,"3.0",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/SetXpMultiplierMenu.xml","1bcabcada1a89e89cbe2e51bfd202ea80f666045ca10b0a10c85102dae5d1144"),
+        new("mods/modSXPM/content/scripts/local/SetXPMultiplier.ws","897c3869865ea1dd0ddee4b6c443848e538a1d1ce1411fac59f32c9272c19a5d")
+    ],"Set XP Multiplier");
+    private static readonly RadarVariant SetSkillPoints = new(981,"3.0",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/SetSkillPointsPerLevelMenu.xml","febade92535214dedac3b4ce6a618ad2e8762a4156b605a9bd3bd4ebc4d1a9d0"),
+        new("mods/modSSPPL/content/scripts/local/SetSkillPointsPerLevel.ws","e1cc335b40b2c59cd4ad1e517d45b96e72e2e1196e7a8e85ff9ad3cdf02c0fa6")
+    ],"Set Skill Points Per Level");
+    private static readonly RadarVariant PerksGeneral = new(13026,"5.02",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/PerksAlwaysActive.xml","5fd5fb3fa914477ab4c66a2c93f74f7dad74b39090b50679b436018490841b11"),
+        new("mods/modPerksAlwaysActive/content/scripts/local/PerksAlwaysActive_Effects.ws","884ebf86307b692b2a2ba8baed2861f53d70d324a69133d82f44a553a5f84853"),
+        new("mods/modPerksAlwaysActive/content/scripts/local/PerksAlwaysActive_Main.ws","4e5f2cd6189924e50601b61205f0aaf236e88ea17c8a93b64f6c74f283c1834a"),
+        new("mods/modPerksAlwaysActive/content/scripts/local/PerksAlwaysActive_Menu.ws","7ea8c706f5ead5ccee32d945670929e518feb036a33e7031b495c4675172af65"),
+        new("mods/modPerksAlwaysActive/content/scripts/local/PerksAlwaysActive_Perk.ws","219fcd9d44e0e41a5ea267b4b44587d2213665e39cdd08fc15c60096658666c6")
+    ],"Perks Always Active (General skills)");
+    private static readonly RadarVariant GodQuestXP = new(7249,"V54",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+        new("mods/modGodMode/content/scripts/game/r4Game.ws","e24a7f07efd419eb59443bc326d9b596e70745a1e5b39a2ed21b15da898a66e1")
+    ],"God Mode – Play How You Want To");
+    private static readonly RadarVariant GodKillXP = new(7249,"V54",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+        new("mods/modGodMode/content/scripts/game/npc/npc.ws","8746d3e5dfeb6c85ff6dde1ce99497d4c4a3acc12d3e4e43842c68bf1f1a134c")
+    ],"God Mode – Play How You Want To");
+    private static readonly RadarVariant GodSkillPoints = new(7249,"V54",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+        new("mods/modGodMode/content/scripts/game/gameplay/leveling/levelManager.ws","36c0cfa63e1ff25724ee5f1536077ad08d3c1a5402cbd80fb0508a78fad32d14")
+    ],"God Mode – Play How You Want To");
+    private static readonly RadarVariant GodSkillCost = new(7249,"V54",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+        new("mods/modGodMode/content/scripts/game/gameplay/ability/PlayerAbilityManager.ws","9c55a0384b2c801694b5868f77716f6093e5147e6d659e0935a6037613c07540")
+    ],"God Mode – Play How You Want To");
+
     private static readonly RadarRule[] VerifiedRadarRules =
     [
         new(AgTravel, FastTravelNg,
@@ -1405,7 +1452,105 @@ internal sealed partial class Engine
             "调整符合条件的致命剑击触发肢解动画的概率。",
             "Beide setzen die erzwungene Chance im Reaktions-/Prüfpfad. Combat Tweaks hat zusätzliche Gegnerfilter und Ausnahmen für kritische Treffer. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
             "Both set the forced chance in reaction/check paths. Combat Tweaks has additional enemy filters and critical-hit exceptions. Shared partial feature, not a full replacement or game test.",
-            "两者均在反应或检查流程中设置强制概率；Combat Tweaks 另有敌人筛选和暴击例外。 仅为共同的部分功能，不代表完全替代或游戏测试。")
+            "两者均在反应或检查流程中设置强制概率；Combat Tweaks 另有敌人筛选和暴击例外。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgMarker, AlwaysFullExp,
+            "Quest-Erfahrung ohne Stufenabzug bei gewöhnlichen Quests (vor Spielende).",
+            "Quest experience without level-difference penalties for ordinary quests (before game completion).",
+            "普通任务经验不受等级差惩罚（通关前）。",
+            "AG setzt die Belohnungsstufe auf 0; Always Full Exp setzt den XP-Faktor auf 1.0, auch in weiteren Situationen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG sets reward level to 0; Always Full Exp sets the XP factor to 1.0, including in additional situations. Shared partial feature, not a full replacement or game test.",
+            "AG 将奖励等级设为 0；Always Full Exp 将经验系数设为 1.0，且覆盖更多情况。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgMarker, GodQuestXP,
+            "Quest-Erfahrung ohne Stufenabzug bei gewöhnlichen Quests (vor Spielende).",
+            "Quest experience without level-difference penalties for ordinary quests (before game completion).",
+            "普通任务经验不受等级差惩罚（通关前）。",
+            "AG setzt die Belohnungsstufe auf 0; God Mode bietet einen Voll-XP-Modus mit zusätzlicher DLC- und Schwierigkeitslogik. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG sets reward level to 0; God Mode has a full-XP mode with additional DLC and difficulty logic. Shared partial feature, not a full replacement or game test.",
+            "AG 将奖励等级设为 0；God Mode 提供完整经验模式及额外 DLC 和难度逻辑。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AlwaysFullExp, GodQuestXP,
+            "Quest-Erfahrung ohne Stufenabzug bei gewöhnlichen Quests (vor Spielende).",
+            "Quest experience without level-difference penalties for ordinary quests (before game completion).",
+            "普通任务经验不受等级差惩罚（通关前）。",
+            "Always Full Exp setzt den XP-Faktor auf 1.0; God Mode bietet mehrere Modi und zusätzliche DLC-Faktoren. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Always Full Exp sets the XP factor to 1.0; God Mode offers multiple modes and additional DLC factors. Shared partial feature, not a full replacement or game test.",
+            "Always Full Exp 将经验系数设为 1.0；God Mode 提供多种模式及额外 DLC 系数。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgMarker, SetXp,
+            "Einstellbarer Multiplikator für Quest-Erfahrungspunkte.",
+            "Adjustable multiplier for quest experience points.",
+            "可调节任务经验倍率。",
+            "AG skaliert die Questbelohnung vor der Spielberechnung; Set XP Multiplier skaliert die vergebenen XP danach und betrifft auch andere XP-Quellen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG scales quest rewards before game calculations; Set XP Multiplier scales the granted XP afterwards and also affects other sources. Shared partial feature, not a full replacement or game test.",
+            "AG 在游戏计算前缩放任务奖励；Set XP Multiplier 在发放时缩放经验，也影响其他来源。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgMarker, GodQuestXP,
+            "Einstellbarer Multiplikator für Quest-Erfahrungspunkte.",
+            "Adjustable multiplier for quest experience points.",
+            "可调节任务经验倍率。",
+            "AG skaliert die Questbelohnung; God Mode skaliert den XP-Faktor. Rundung und Sonderfälle unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG scales the quest reward; God Mode scales the XP factor. Rounding and exceptions differ. Shared partial feature, not a full replacement or game test.",
+            "AG 缩放任务奖励；God Mode 缩放经验系数。舍入和例外不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(SetXp, GodQuestXP,
+            "Einstellbarer Multiplikator für Quest-Erfahrungspunkte.",
+            "Adjustable multiplier for quest experience points.",
+            "可调节任务经验倍率。",
+            "Set XP Multiplier skaliert alle vergebenen XP; God Mode verwendet einen eigenen Quest-XP-Faktor. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Set XP Multiplier scales all granted XP; God Mode uses a separate quest XP factor. Shared partial feature, not a full replacement or game test.",
+            "Set XP Multiplier 缩放所有发放的经验；God Mode 使用独立任务经验系数。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgMarker, SetXp,
+            "Einstellbarer Multiplikator für Erfahrungspunkte aus Gegnerbesiegen.",
+            "Adjustable multiplier for XP earned from defeating enemies.",
+            "可调节击败敌人获得的经验倍率。",
+            "AG skaliert den globalen Kampf-XP-Faktor; Set XP Multiplier skaliert bereits berechnete XP. Rundung und Grenzfälle unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG scales the global combat XP factor; Set XP Multiplier scales already calculated XP. Rounding and edge cases differ. Shared partial feature, not a full replacement or game test.",
+            "AG 缩放全局战斗经验系数；Set XP Multiplier 缩放已计算经验。舍入和边界情况不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgMarker, GodKillXP,
+            "Einstellbarer Multiplikator für Erfahrungspunkte aus Gegnerbesiegen.",
+            "Adjustable multiplier for XP earned from defeating enemies.",
+            "可调节击败敌人获得的经验倍率。",
+            "AG skaliert den globalen Kampf-XP-Faktor; God Mode skaliert die eigene Gegner-XP-Berechnung. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG scales the global combat XP factor; God Mode scales its own enemy XP calculation. Shared partial feature, not a full replacement or game test.",
+            "AG 缩放全局战斗经验系数；God Mode 缩放自身的敌人经验计算。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(SetXp, GodKillXP,
+            "Einstellbarer Multiplikator für Erfahrungspunkte aus Gegnerbesiegen.",
+            "Adjustable multiplier for XP earned from defeating enemies.",
+            "可调节击败敌人获得的经验倍率。",
+            "Set XP Multiplier skaliert die vergebenen XP allgemein; God Mode skaliert die Gegner-XP separat. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Set XP Multiplier scales granted XP generally; God Mode scales enemy XP separately. Shared partial feature, not a full replacement or game test.",
+            "Set XP Multiplier 全局缩放发放的经验；God Mode 单独缩放敌人经验。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgMarker, SetSkillPoints,
+            "Anzahl der Fähigkeitspunkte bei regulärem Stufenaufstieg erhöhen.",
+            "Increase the number of skill points awarded at normal level-up.",
+            "增加正常升级时获得的技能点。",
+            "AG vergibt Zusatzpunkte zur regulären Belohnung; Set Skill Points Per Level ersetzt die Anzahl und erlaubt auch 0. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG adds extra points to the normal award; Set Skill Points Per Level replaces the amount and also allows zero. Shared partial feature, not a full replacement or game test.",
+            "AG 在正常奖励之外增加点数；Set Skill Points Per Level 替换数量并允许设为零。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgMarker, GodSkillPoints,
+            "Anzahl der Fähigkeitspunkte bei regulärem Stufenaufstieg erhöhen.",
+            "Increase the number of skill points awarded at normal level-up.",
+            "增加正常升级时获得的技能点。",
+            "AG vergibt Zusatzpunkte; God Mode bietet Zusatzpunkte oder einen festen Gesamtwert. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG adds bonus points; God Mode offers bonus points or a fixed total. Shared partial feature, not a full replacement or game test.",
+            "AG 增加额外点数；God Mode 提供额外点数或固定总数。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(SetSkillPoints, GodSkillPoints,
+            "Anzahl der Fähigkeitspunkte bei regulärem Stufenaufstieg erhöhen.",
+            "Increase the number of skill points awarded at normal level-up.",
+            "增加正常升级时获得的技能点。",
+            "Set Skill Points Per Level ersetzt die reguläre Anzahl; God Mode bietet feste Gesamtwerte oder Zusatzpunkte. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Set Skill Points Per Level replaces the normal amount; God Mode offers fixed totals or bonus points. Shared partial feature, not a full replacement or game test.",
+            "Set Skill Points Per Level 替换正常数量；God Mode 提供固定总数或额外点数。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgMarker, PerksGeneral,
+            "Erlernte, nicht gesperrte allgemeine Fähigkeiten ohne belegten Fertigkeitsplatz aktivieren (z. B. Schultechniken).",
+            "Activate learned, unblocked general skills without occupying a skill slot (e.g. school techniques).",
+            "无需占用技能槽即可激活已学且未被锁定的通用技能（例如学派技巧）。",
+            "AG aktiviert virtuell auch weitere Kategorien und erlaubt ein Limit; die geprüfte General-skills-Variante verwendet eine feste Liste allgemeiner Fähigkeiten. Speicherstand- und Effektverwaltung unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG also virtually activates other categories and allows a limit; the verified General-skills variant uses a fixed list of general skills. Save and effect handling differ. Shared partial feature, not a full replacement or game test.",
+            "AG 也可虚拟激活其他类别并设定上限；已验证的 General skills 版本使用固定通用技能列表。存档和效果管理不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgMarker, GodSkillCost,
+            "Beim regulären Erlernen oder Aufwerten von Fähigkeiten keine Fähigkeitspunkte verbrauchen.",
+            "Prevent spending skill points when normally learning or upgrading skills.",
+            "正常学习或升级技能时不消耗技能点。",
+            "AG unterbindet das Ausgeben von Fähigkeitspunkten generell und zeigt mindestens 99 freie Punkte; God Mode überspringt den Abzug im Lernpfad. Andere Voraussetzungen und Mutationen werden nicht gleichgesetzt. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG prevents skill-point spending generally and displays at least 99 free points; God Mode skips the deduction in the learning path. Other requirements and mutations are not equated. Shared partial feature, not a full replacement or game test.",
+            "AG 通常阻止消耗技能点并显示至少 99 个可用点；God Mode 在学习流程中跳过扣除。其他要求和突变不视为等同。 仅为共同的部分功能，不代表完全替代或游戏测试。")
     ];
     internal static int RadarRuleCount => VerifiedRadarRules.Length;
 

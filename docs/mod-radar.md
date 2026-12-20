@@ -219,3 +219,16 @@ Bei bestätigten gemeinsamen Funktionen heißt die Schaltfläche „Trotzdem ins
 - **Kampf:** Combat Tweaks Remaster 1.7.0 (13527) und Almighty Geralt: Schaden durch gewöhnliche Schwerthiebe, Faustschläge, Bolzen, direkte Bombentreffer, ausgewählte zeitbasierte Schadensarten, kritische Treffer, eingehender Schaden durch Menschen und Monster, Finisher- und Zerteilungswahrscheinlichkeit (10 Regeln). Die jeweiligen Filter, Rechenwege und Grenzfälle bleiben unterschiedlich.
 
 Nicht als gleich eingestuft: Meditation an beliebigen Orten, unzerbrechliches Quen, unendliches Adrenalin gegenüber sofortigem Adrenalingewinn, garantierte Effekte gegenüber veränderten Wahrscheinlichkeiten. Jede Regel bleibt auf die tatsächlich nachgewiesene Teilfunktion begrenzt. Die Installation bleibt eine freie Entscheidung; die Warnungen setzen keinen aktivierten Ingame-Schalter voraus.
+
+
+## Test 16 – Erfahrung und Fähigkeiten
+
+14 neue Paarregeln, insgesamt 140 Regeln für 70 gemeinsame Teilfunktionen in 30 konkreten Mod-Versionen. Alle vier zusätzlichen Originalarchive wurden anhand ihrer ausführbaren Skripte und erforderlichen Einstellungsdateien geprüft. Das zweite Set Skill Points Per Level-Archiv war byteidentisch und wird nicht separat gezählt.
+
+- **Always Full Exp (Remastered) 5.02 (820):** Stufenabzug bei gewöhnlichen Quests vor Spielende entfernen, auch in Almighty Geralt und God Mode vorhanden (drei Paarregeln). Die Mod setzt den XP-Faktor pauschal auf 1.0; AG setzt die Belohnungsstufe auf 0, God Mode hat separate Modi und DLC-Faktoren. Kein Gleichsetzen aller Schwierigkeits- oder Endspielregeln.
+- **Set XP Multiplier 3.0 (967):** multipliziert gewährte XP in W3LevelManager.AddPoints. Quest- und Gegner-XP-Multiplikatoren sind jeweils auch in Almighty Geralt und God Mode vorhanden (sechs Paarregeln). Die Eingriffspunkte, Rundungen, Sonderfälle und einstellbaren Bereiche unterscheiden sich; kein allgemeiner Stopp sämtlicher XP bei AG unterstellt.
+- **Set Skill Points Per Level 3.0 (981):** ersetzt in W3LevelManager.GainLevel die reguläre Belohnung. AGs OnLevelGained ergänzt Punkte, God Mode kann ergänzen oder einen festen Gesamtwert setzen. Gemeinsame Teilfunktion: Anzahl der Fähigkeitspunkte bei regulärem Stufenaufstieg erhöhen (drei Paarregeln).
+- **Perks Always Active (General skills) 5.02 (13026):** festgelegte Gruppe gelernter, nicht gesperrter allgemeiner Fähigkeiten kann ohne belegten Fertigkeitsplatz wirken. AG synchronisiert virtuelle Fähigkeiten für mehrere Kategorien mit optionalem Limit. Unterschiede in der Speicherstand- und Effektverwaltung bleiben bestehen (eine Paarregel). Nur diese Archivvariante mit exakten Skriptfingerabdrücken; All skills nicht geprüft.
+- **AG / God Mode:** beim gewöhnlichen Lernen und Aufwerten keine Fähigkeitspunkte verbrauchen (eine Paarregel). AG verhindert deren Ausgabe im Levelmanager, God Mode überspringt den Abzug im Lernpfad. Keine Gleichsetzung von Mutationskosten oder sonstigen Voraussetzungen.
+
+Skill Point Progression und die All-skills-Variante von Perks Always Active lagen nicht vor und sind nicht aufgenommen. Keine Aussage über Spielkompatibilität, sichere Deinstallation oder vollständige Austauschbarkeit. Keine Originalskripte werden verteilt.
