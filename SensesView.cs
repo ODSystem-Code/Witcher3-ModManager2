@@ -44,6 +44,7 @@ public partial class MainWindow
         var items = h?.Mods ?? engine.Candidates();
         var root = new DockPanel { Background = (Brush)Resources["Ground"], LastChildFill = true };
         var copper = (Brush)Resources["Copper"];
+        var yellow = (Brush)Resources["Yellow"];
         var soft = (Brush)Resources["Soft"];
         var green = (Brush)Resources["Green"];
         var ink = (Brush)Resources["Ink"];
@@ -64,8 +65,8 @@ public partial class MainWindow
         }
         var header=new DockPanel();
         var hero=Card(header,new Thickness(22,20,22,12));
-        hero.Background=new LinearGradientBrush(Color.FromRgb(62,43,30),Color.FromRgb(32,29,25),0);
-        hero.BorderBrush=Paint("#61472F");
+        hero.Background=new LinearGradientBrush(Color.FromRgb(36,32,28),Color.FromRgb(25,26,27),0);
+        hero.BorderBrush=Paint("#735039");
         Dock(root,hero);
         var eye=new Grid { Width=98,Height=88,Margin=new Thickness(0,0,20,0) };
         var emblem=new Canvas { Width=96,Height=86 };
@@ -73,12 +74,12 @@ public partial class MainWindow
         {
             emblem.Children.Add(new System.Windows.Shapes.Path { Data=Geometry.Parse(d),Stroke=Paint(stroke),StrokeThickness=width,Fill=fill==null?null:Paint(fill) });
         }
-        Line("M48,4 A39,39 0 1 1 47.99,4 M48,10 A33,33 0 1 1 47.99,10","#91623C");
-        Line("M48,0 L52,7 48,14 44,7 Z M48,86 L52,79 48,72 44,79 Z M0,43 H12 M84,43 H96","#E5B57D",1,"#E5B57D");
-        Line("M10,43 Q48,5 86,43 Q48,81 10,43 Z","#EEBC84",1.8,"#211912");
-        Line("M48,26 A17,17 0 1 1 47.99,26","#FFDB91",1,"#D78D38");
-        Line("M48,26 Q37,43 48,60 Q59,43 48,26 Z","#26180E",1,"#180F09");
-        Line("M39,36 L42,33","#FFF3D2",3);
+        Line("M48,4 A39,39 0 1 1 47.99,4 M48,10 A33,33 0 1 1 47.99,10","#B97950");
+        Line("M48,0 L52,7 48,14 44,7 Z M48,86 L52,79 48,72 44,79 Z M0,43 H12 M84,43 H96","#B97950",1,"#B97950");
+        Line("M10,43 Q48,5 86,43 Q48,81 10,43 Z","#F4C542",1.8,"#1A160D");
+        Line("M48,26 A17,17 0 1 1 47.99,26","#F4C542",1,"#B97950");
+        Line("M48,26 Q37,43 48,60 Q59,43 48,26 Z","#1A160D",1,"#101011");
+        Line("M39,36 L42,33","#F4F1EB",3);
         eye.Children.Add(emblem); Dock(header,eye,System.Windows.Controls.Dock.Left);
         var badge=new StackPanel { VerticalAlignment=VerticalAlignment.Center, Margin=new Thickness(20,0,8,0) };
         var number=Text((h?.Pool.Length??items.Length).ToString(),31,copper,true);
@@ -139,10 +140,10 @@ public partial class MainWindow
         var choices=new List<(HuntMod Mod,CheckBox Box,TextBox Group)>();
         if(h!=null && !h.Outside)
         {
-            var meter=new Grid{Height=5,Margin=new Thickness(0,2,0,12),Background=Paint("#44392C")};
+            var meter=new Grid{Height=5,Margin=new Thickness(0,2,0,12),Background=Paint("#343231")};
             meter.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(h.Pool.Length,GridUnitType.Star)});
             meter.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(items.Length-h.Pool.Length,GridUnitType.Star)});
-            meter.Children.Add(new Border{Background=copper,CornerRadius=new CornerRadius(2)});
+            meter.Children.Add(new Border{Background=yellow,CornerRadius=new CornerRadius(2)});
             Dock(left,Text(L("Noch im Fokus   ","Still in focus   ","仍在排查   ")+h.Pool.Length+" / "+items.Length,12,soft));
             Dock(left,meter);
         }
@@ -178,7 +179,7 @@ public partial class MainWindow
         {
             var m=items[i];
             if(done) continue;
-            var line=new DockPanel { Background= i%2==0?Paint("#24221E"):Paint("#1C1B18"), Margin=new Thickness(0,2,2,0), MinHeight=41, ToolTip=string.Join("\n",m.Folders) };
+            var line=new DockPanel { Background= i%2==0?Paint("#202122"):Paint("#18191A"), Margin=new Thickness(0,2,2,0), MinHeight=41, ToolTip=string.Join("\n",m.Folders) };
             if(setup)
             {
                 var box=new CheckBox { Style=(Style)Resources["ModStatusCheckBox"], IsChecked=true,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(9,0,10,0) };

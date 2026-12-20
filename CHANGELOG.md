@@ -1,12 +1,18 @@
 # Änderungen
 
-## 0.4.8 (Test 4)
+## 0.4.8 (Test 5)
 
 Mod-Radar: versions- und dateigeprüfte gemeinsame Funktionen in Systemprüfung und Installationsvorschau. Erste Regel: bestätigte Schnellreise-Kernfunktion von Almighty Geralt 2.0 und Fast Travel Anywhere NG 1.0.2 unabhängig vom aktuellen Schnellreise-Schalter. Zusätzliche Schutzprüfungen werden ausdrücklich genannt. Die Installationsvorschau zeigt, in welcher vorhandenen Mod die Funktion bereits enthalten ist.
 
 Test 3: All Quest Markers on Map Remaster 1.12.0 ergänzt. Fünf verifizierte Paarregeln für drei gemeinsame Funktionen: Schnellreise, echte Kartensymbole und Teleport zu eigenen Markierungen. Hinweise bleiben freiwillig und benennen Unterschiede.
 
 Test 4: Fünf weitere Remastered-Mods geprüft. 17 neue Paarregeln zu Fallschaden, Ausdauer, Pferdeausdauer, Vitalität, Regeneration, Toxizität und Luftverbrauch beim Tauchen. Modulare Funktionsdateien werden unabhängig geprüft; insgesamt 22 Paarregeln für zehn gemeinsame Teilfunktionen.
+
+Test 5: Carbon Forge aus 0.4.7c vollständig übernommen; alle 22 Radar-Regeln bleiben unverändert. Die sichtbare Testversion lautet 0.4.8-test.5. Die Farbpalette und Seitenbereiche werden im Windows-Selbsttest geprüft.
+
+## 0.4.7c – Carbon Forge (Color)
+
+Reine Designanpassung: Schwarz, Signalgelb und Kupfer; vorhandene Typografie, Anordnung und Wolfsmedaillon bleiben erhalten. Die linke Spalte ist bis 260 px, die rechte bis 380 px breit (bei schmaleren Fenstern bleiben die bisherigen Mindestbreiten erhalten). Das Vorschaubild ist 150 px hoch. Hexersinne, Systemprüfung und Fensterrahmen nutzen dieselbe Farbpalette. Die Funktionen und die numerische Assembly-Version 0.4.7 bleiben unverändert; die sichtbare Produktversion trägt das Suffix c für Color.
 
 ## 0.4.7
 

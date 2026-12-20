@@ -1,5 +1,6 @@
 using System.IO;
 using System.IO.Compression;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Interop;
@@ -10,6 +11,10 @@ namespace WitcherWerkstatt;
 
 public partial class App : Application
 {
+    internal static string DisplayVersion { get; } =
+        typeof(App).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+        ?? typeof(App).Assembly.GetName().Version!.ToString(3);
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
@@ -73,7 +78,7 @@ internal static class PreviewBackground
     public static void BackgroundIfTransparent(this FrameworkElement element)
     {
         if (element is System.Windows.Controls.Panel panel)
-            panel.Background ??= new SolidColorBrush(Color.FromRgb(20, 20, 18));
+            panel.Background ??= new SolidColorBrush(Color.FromRgb(16, 16, 17));
     }
 }
 
@@ -238,10 +243,47 @@ internal static class Test
     }
 
 
+    private static void VerifyCarbonForgeResources(MainWindow window)
+    {
+        Check(window.Resources["Ground"] is SolidColorBrush ground && ground.Color == Color.FromRgb(16, 16, 17),
+            "Carbon Forge: Grundfarbe fehlt.");
+        Check(window.Resources["Yellow"] is SolidColorBrush yellow && yellow.Color == Color.FromRgb(244, 197, 66),
+            "Carbon Forge: Signalfarbe fehlt.");
+        Check(window.Resources["Copper"] is SolidColorBrush copper && copper.Color == Color.FromRgb(185, 121, 80),
+            "Carbon Forge: Kupferfarbe fehlt.");
+        Check(window.FindName("NavigationColumn") is ColumnDefinition { MinWidth: 236, MaxWidth: 260 } &&
+            window.FindName("DetailsColumn") is ColumnDefinition { MinWidth: 324, MaxWidth: 380 } &&
+            window.FindName("NexusImageFrame") is Border { Height: 150 },
+            "Carbon Forge: Seitenbereiche oder Vorschaubild haben nicht die vorgesehenen Maße.");
+        Check(window.FindName("VersionCredit") is TextBlock version && version.Text.StartsWith("v" + App.DisplayVersion + " ·"),
+            "Die sichtbare Versionsnummer stimmt nicht mit dem Build überein.");
+    }
+
+    private static void VerifyCarbonForge(string root)
+    {
+        var oldShutdownMode = Application.Current.ShutdownMode;
+        Application.Current.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        var window = new MainWindow(new Locations(Path.Combine(root,"game"),Path.Combine(root,"settings"),"",""));
+        try
+        {
+            VerifyCarbonForgeResources(window);
+            var appVersion = typeof(App).Assembly.GetName().Version!;
+            Check(App.DisplayVersion.StartsWith(appVersion.ToString(3) + "-test.", StringComparison.Ordinal),
+                "Falsche technische oder sichtbare Testversion.");
+        }
+        finally
+        {
+            window.Close();
+            Application.Current.ShutdownMode = oldShutdownMode;
+        }
+    }
+
     public static string RunRadar(string output)
     {
-        VerifyRadar(Path.Combine(output,"radar-fixture-"+Guid.NewGuid().ToString("N")));
-        return "Mod Radar tests passed.";
+        var root = Path.Combine(output,"radar-fixture-"+Guid.NewGuid().ToString("N"));
+        VerifyRadar(root);
+        VerifyCarbonForge(root);
+        return "Mod Radar and Carbon Forge design tests passed.";
     }
 
     private static void VerifyRadar(string root)
@@ -446,7 +488,8 @@ internal static class Test
         var image = (System.Windows.Controls.Image)window.FindName("WolfMedallion");
         Check(image.Source is BitmapSource { PixelWidth: 365, PixelHeight: 360 }, "Das Wolfsmedaillon wurde nicht als App-Ressource geladen.");
         Check(window.Icon is BitmapSource { PixelWidth: > 0 }, "Das Fenster-Icon wurde nicht als App-Ressource geladen.");
-        var version = typeof(App).Assembly.GetName().Version!.ToString(3);
+        var version = App.DisplayVersion;
+        VerifyCarbonForgeResources(window);
         var originalSelection = (library.SelectedItem as ModRow)?.Name;
         foreach (var (code, nav, source, status, author) in new[]
         {

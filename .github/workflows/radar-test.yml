@@ -19,7 +19,7 @@ jobs:
         run: |
           dotnet publish WitcherWerkstatt.csproj --configfile NuGet.Config -c Release -r win-x64 --self-contained false -o publish
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Verify strict radar detection and negative cases
+      - name: Verify strict radar detection, negative cases and Carbon Forge UI
         shell: pwsh
         run: |
           $report = Join-Path $PWD 'mod-radar-fixture.txt'
@@ -41,7 +41,7 @@ jobs:
       - name: Upload Windows test ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: Witcher3-ModManager2-v0.4.8-Test4-Windows
+          name: Witcher3-ModManager2-v0.4.8-Test5-Windows
           path: publish/
           retention-days: 30
           if-no-files-found: error

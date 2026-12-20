@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.IO;
-using System.Reflection;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -96,7 +95,7 @@ public partial class MainWindow : Window
         GermanButton.IsChecked = code == "de";
         EnglishButton.IsChecked = code == "en";
         ChineseButton.IsChecked = code == "zh-CN";
-        var version = Assembly.GetExecutingAssembly().GetName().Version!.ToString(3);
+        var version = App.DisplayVersion;
         VersionCredit.Text = $"v{version} · {T("von ODSystem")}";
         HuntLabel();
         HealthNav.Content = HealthTitle;
@@ -681,7 +680,7 @@ public partial class MainWindow : Window
         buttons.Children.Add(close);
         close.Click += (_, _) => dialog.Close();
 
-        var version = Assembly.GetExecutingAssembly().GetName().Version!.ToString(3);
+        var version = App.DisplayVersion;
         var lines = new List<string> { $"ModManager² {version}" };
         if (GameVersion.Text.Length > 0) lines.Add(GameVersion.Text);
         if (GameVersion.ToolTip is string build) lines.Add(build);

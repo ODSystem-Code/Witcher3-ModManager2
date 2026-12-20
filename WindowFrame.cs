@@ -12,10 +12,10 @@ internal static class WindowFrame
     private const int CaptionText = 36;
 
     // DWM takes COLORREF values (red in the low byte).
-    private const int DarkCaption = 0x181B1C;
-    private const int LightText = 0xDCE9F3;
-    private const int InactiveBorder = 0x2C3439;
-    private const int ActiveBorder = 0x345166;
+    private const int DarkCaption = 0x111010;
+    private const int LightText = 0xEBF1F4;
+    private const int InactiveBorder = 0x313234;
+    private const int ActiveBorder = 0x5079B9;
 
     internal static void Attach(Window window)
     {

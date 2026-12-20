@@ -29,7 +29,7 @@ public partial class MainWindow
         var started=DateTime.UtcNow;
         using var request=new HttpRequestMessage(HttpMethod.Get,$"https://api.nexusmods.com/v1/games/witcher3/mods/{id}/files.json");
         request.Headers.Add("apikey",key);
-        request.Headers.UserAgent.ParseAdd($"WitcherWerkstatt/{typeof(MainWindow).Assembly.GetName().Version!.ToString(3)}");
+        request.Headers.UserAgent.ParseAdd($"WitcherWerkstatt/{App.DisplayVersion}");
         using var response=await client.SendAsync(request,token);
         response.EnsureSuccessStatusCode();
         using var doc=JsonDocument.Parse(await response.Content.ReadAsStringAsync(token));
