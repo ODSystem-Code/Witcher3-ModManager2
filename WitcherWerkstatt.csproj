@@ -8,7 +8,7 @@
     <AssemblyName>WitcherWerkstatt</AssemblyName>
     <RootNamespace>WitcherWerkstatt</RootNamespace>
     <Version>0.4.8</Version>
-    <InformationalVersion>0.4.8-test.12</InformationalVersion>
+    <InformationalVersion>0.4.8-test.13</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <ApplicationIcon>Assets\WolfMedallion.ico</ApplicationIcon>
     <Authors>ODSystem</Authors>

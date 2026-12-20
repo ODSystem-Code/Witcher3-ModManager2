@@ -1,6 +1,6 @@
 # Änderungen
 
-## 0.4.8 (Test 12)
+## 0.4.8 (Test 13)
 
 Mod-Radar: versions- und dateigeprüfte gemeinsame Funktionen in Systemprüfung und Installationsvorschau. Erste Regel: bestätigte Schnellreise-Kernfunktion von Almighty Geralt 2.0 und Fast Travel Anywhere NG 1.0.2 unabhängig vom aktuellen Schnellreise-Schalter. Zusätzliche Schutzprüfungen werden ausdrücklich genannt. Die Installationsvorschau zeigt, in welcher vorhandenen Mod die Funktion bereits enthalten ist.
 
@@ -23,6 +23,8 @@ Test 10: Sechs neue Regeln für Händlergeld, Preisfaktoren, Rückgabe von Runen
 Test 11: Vier Originalarchive ergänzt: Customizable Merchant Prices 1.3, Moderately Rich Merchants 1.52, Totally Free Merchant Services 1.0 und Auto Sell Junk Remastered 2.0.1 (Bytecode geprüft). 13 zusätzliche Regeln, insgesamt 91 für 38 Teilfunktionen und 18 Mod-Versionen. Sammelreparatur-Preisregel ausschließlich AG/Free Merchant Services, nicht God Mode. Carbon Forge bleibt unverändert.
 
 Test 12: Installationsvorschau zeigt auch bei leerem Mod-Radar-Ergebnis eine eindeutige Statusmeldung. Nicht abgeschlossene Prüfungen werden separat gekennzeichnet; keine Konfliktfreiheit versprochen. Die 91 Regeln bleiben unverändert. Deutsch, Englisch und vereinfachtes Chinesisch.
+
+Test 13: Leveling Gear 1.0.29, No Level Requirements 1.0.1, Durability Control 5.1 und Unbreakable Weapons and Armor 1.3 nach Originalarchiv-Prüfung ergänzt. Neun neue Paarregeln, insgesamt 100 für 42 Teilfunktionen und 22 Mod-Versionen. Normale Verschleißvermeidung getrennt von Reparatur; God Mode und Almighty Geralt nicht als Schutz vor normalem Verschleiß eingestuft. Carbon Forge und Vorschau unverändert.
 
 ## 0.4.7c – Carbon Forge (Color)
 

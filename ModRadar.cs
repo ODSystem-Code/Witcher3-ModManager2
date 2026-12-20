@@ -386,6 +386,41 @@ internal sealed partial class Engine
             new("mods/modGodMode/content/scripts/game/components/inventoryComponent.ws","93aeb608934790fff7dbc1c22f5159fe57c6a768d8d405c45b6d9fff605e44d3")]
     };
 
+    private static readonly RadarVariant AgAutoLevel = AgItems with
+    {
+        Files = [..AgItems.Files,
+            new("mods/modAlmightyGeralt/content/scripts/local/qol/autoLevelGear.ws","a905fde77ac5a9207e07ae75805bae3fbd3a1c778319f70e9a65e7de19c9830b")]
+    };
+    private static readonly RadarVariant LevelingGear = new(13046,"1.0.29",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/modLevelingGear.xml","3484adc232986f3f1ade7e9334ec58748ff8a44cc5e590537c186e044c56f7a8"),
+        new("mods/modLevelingGear/content/scripts/local/modLevelingGearConfig.ws","2b647e78fe46d83ea78deb23cabd3558e1a195a89e772a9fa30c697de6ab95b4"),
+        new("mods/modLevelingGear/content/scripts/local/modLevelingGearHooks.ws","015f4ec8d50732f23b7c29732984461d7eaff49d3d1bb77b8946088065a93980"),
+        new("mods/modLevelingGear/content/scripts/local/modLevelingGearManager.ws","4e508fba13b0d7e489cd88e37adec44300b31b123711b3312fa5d1d9ca6346de"),
+        new("mods/modLevelingGear/content/scripts/local/modLevelingGearLocalization.ws","35204bd659fd88d84902b64ee04c0ba4aaae0d1ad537e22c889d5e43174d3287")
+    ],"Leveling Gear");
+    private static readonly RadarVariant NoLevelRequirements = new(13138,"1.0.1",
+    [
+        new("mods/modNoLevelRequirements/content/scripts/game/player/r4Player.ws","3ff9d7e66da25106cf83934f9cbfa9c3a163e82f32b20cb91e9b960ede777385"),
+        new("mods/modNoLevelRequirements/content/scripts/game/gui/_old/components/guiBaseInventoryComponent.ws","0b06a4565ff26a0c6bacce5c6a401fbcf73f442ef55c739978823f943f66164e")
+    ],"No Level Requirements – Remastered");
+    private static readonly RadarVariant DurabilityControl = new(13824,"5.1",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/modDurabilityControl.xml","2081aa82d35302135bcb12e4b36f27f603037253f21b5235f1af23dae4ee46f8"),
+        new("Mods/modDurabilityControl/content/scripts/local/durabilityControl/durabilityControl.ws","a6c25d147c0ca2d6ab4b798c375ac0cbc06f476737e73746037c1e26155aa7b3")
+    ],"Durability Control");
+    private static readonly RadarVariant UnbreakableGear = new(13200,"1.3",
+    [
+        new("mods/modUnbreakableWeaponsAndArmors/content/scripts/game/components/inventoryComponent.ws","dad3bce5f670fc14a5c7f3a5825b2f8bc826adb516e7d190d79783d1a1eb003d"),
+        new("mods/modUnbreakableWeaponsAndArmors/content/scripts/game/player/r4Player.ws","fe5779d736dfbaafee5deb4b9086543e2d172bccf9d765af0aaefe5f8c407dc4")
+    ],"Unbreakable Weapons and Armor for Remastered");
+    private static readonly RadarVariant QolUnbreakable = new(13987,"1",
+    [
+        new("mods/modWitchersQualityOfLife/content/scripts/local/qol_settings.ws","532e7c0ae73ae306e1b1c7a76d330ba6b17337993382febb34d52b7a61d31c9b"),
+        new("bin/config/r4game/user_config_matrix/pc/modWitchersQualityOfLife.xml","bff2a98a2e38b6684af9322aa85ca1f0044cf4fab0aded62fb92afb90a6c616c"),
+        new("mods/modWitchersQualityOfLife/content/scripts/local/qol_unbreakable.ws","ada3d479d595bdb8fdc4413b95c22e3bd53b6ca0596b56fd0d5de79fd33762d8")
+    ],"Witcher's Quality of Life");
+
     private static readonly RadarRule[] VerifiedRadarRules =
     [
         new(AgTravel, FastTravelNg,
@@ -1024,7 +1059,70 @@ internal sealed partial class Engine
             "将铁匠处已装备可修理物品的批量修理总费用设为零。",
             "AG nullt die Abfrage der Gesamtgebühr; Free Merchant Services ersetzt zusätzlich die tatsächliche Sammelreparatur und setzt deren Preisfaktor auf null. God Mode wird bewusst nicht gemeldet, weil er die Gebühr erneut berechnet. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
             "AG zeros the total-fee query; Free Merchant Services also replaces the actual bulk repair and zeros its price factor. God Mode is deliberately excluded because it recalculates the fee. Shared partial feature, not a full replacement or game test.",
-            "AG 将总费用查询归零；Free Merchant Services 还替换实际批量修理并将价格倍率归零。God Mode 会重新计算费用，故不纳入。 仅为共同的部分功能，不代表完全替代或游戏测试。")
+            "AG 将总费用查询归零；Free Merchant Services 还替换实际批量修理并将价格倍率归零。God Mode 会重新计算费用，故不纳入。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgItems, NoLevelRequirements,
+            "Geralts Ausrüstung ohne die normale Gegenstandsstufen-Anforderung anlegen.",
+            "Equip Geralt's gear without the normal item-level requirement.",
+            "杰洛特可无视通常的物品等级要求装备物品。",
+            "No Level Requirements gibt bei der Stufenprüfung immer true zurück. Anzeige und Sonderprüfungen können sich unterscheiden. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "No Level Requirements always returns true for the level check. Display and special checks may differ. Shared partial feature, not a full replacement or game test.",
+            "No Level Requirements 的等级检查始终返回 true。界面及特殊检查可能不同。仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(GodEquip, NoLevelRequirements,
+            "Geralts Ausrüstung ohne die normale Gegenstandsstufen-Anforderung anlegen.",
+            "Equip Geralt's gear without the normal item-level requirement.",
+            "杰洛特可无视通常的物品等级要求装备物品。",
+            "No Level Requirements gibt bei der Stufenprüfung immer true zurück. Anzeige und Sonderprüfungen können sich unterscheiden. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "No Level Requirements always returns true for the level check. Display and special checks may differ. Shared partial feature, not a full replacement or game test.",
+            "No Level Requirements 的等级检查始终返回 true。界面及特殊检查可能不同。仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(QolEquip, NoLevelRequirements,
+            "Geralts Ausrüstung ohne die normale Gegenstandsstufen-Anforderung anlegen.",
+            "Equip Geralt's gear without the normal item-level requirement.",
+            "杰洛特可无视通常的物品等级要求装备物品。",
+            "No Level Requirements gibt bei der Stufenprüfung immer true zurück. Anzeige und Sonderprüfungen können sich unterscheiden. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "No Level Requirements always returns true for the level check. Display and special checks may differ. Shared partial feature, not a full replacement or game test.",
+            "No Level Requirements 的等级检查始终返回 true。界面及特殊检查可能不同。仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgAutoLevel, LevelingGear,
+            "Automatisch zu niedrigstufige ausgerüstete Schwerter und Rüstung beim Stufenaufstieg an Geralts Stufe anpassen.",
+            "Automatically scale underleveled equipped swords and armor up to Geralt's level on level-up.",
+            "杰洛特升级时自动将等级偏低的已装备剑和护甲提升至其等级。",
+            "Almighty Geralt wertet kostenlos bis zum Ziellevel (einstellbarer Abstand) auf; Leveling Gear bietet zusätzliche Filter, Kosten- und Abwertungsoptionen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Almighty Geralt upgrades for free to a target level (adjustable offset); Leveling Gear offers additional filters, costs and downscaling options. Shared partial feature, not a full replacement or game test.",
+            "Almighty Geralt 免费提升至目标等级（可设等级差）；Leveling Gear 另有筛选、费用及降级选项。仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgAutoLevel, LevelingGear,
+            "Automatisch zu niedrigstufige Schwerter und Rüstung beim Anlegen an Geralts Stufe anpassen.",
+            "Automatically scale underleveled swords and armor up to Geralt's level when equipped.",
+            "装备等级偏低的剑和护甲时自动提升至杰洛特等级。",
+            "Almighty Geralt wertet kostenlos bis zum Ziellevel (einstellbarer Abstand) auf; Leveling Gear bietet zusätzliche Filter, Kosten- und Abwertungsoptionen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Almighty Geralt upgrades for free to a target level (adjustable offset); Leveling Gear offers additional filters, costs and downscaling options. Shared partial feature, not a full replacement or game test.",
+            "Almighty Geralt 免费提升至目标等级（可设等级差）；Leveling Gear 另有筛选、费用及降级选项。仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgAutoLevel, LevelingGear,
+            "Automatisch zu niedrigstufige Schwerter und Rüstung in normalen Beutebehältern an Geralts Stufe anpassen.",
+            "Automatically scale underleveled swords and armor in ordinary loot containers up to Geralt's level.",
+            "自动将普通战利品容器中等级偏低的剑和护甲提升至杰洛特等级。",
+            "Almighty Geralt wertet kostenlos bis zum Ziellevel (einstellbarer Abstand) auf; Leveling Gear bietet zusätzliche Filter, Kosten- und Abwertungsoptionen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Almighty Geralt upgrades for free to a target level (adjustable offset); Leveling Gear offers additional filters, costs and downscaling options. Shared partial feature, not a full replacement or game test.",
+            "Almighty Geralt 免费提升至目标等级（可设等级差）；Leveling Gear 另有筛选、费用及降级选项。仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(QolUnbreakable, DurabilityControl,
+            "Normalen Haltbarkeitsverlust an Geralts ausgerüsteten Waffen und Rüstung im Kampf verhindern.",
+            "Prevent normal combat wear on Geralt's equipped weapons and armor.",
+            "防止杰洛特已装备武器和护甲在战斗中的常规耐久度损耗。",
+            "Witcher's Quality of Life setzt bei einer Verringerung die Haltbarkeit auf Maximum. Durability Control erreicht dies bei 0 % Verlust und repariert zusätzlich regelmäßig. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Witcher's Quality of Life restores maximum durability when wear is requested. Durability Control does so at 0% loss and also repairs periodically. Shared partial feature, not a full replacement or game test.",
+            "Witcher's Quality of Life 在耐久度降低时恢复至最大值。Durability Control 在损耗为 0% 时达到相同效果并定时修复。仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(QolUnbreakable, UnbreakableGear,
+            "Normalen Haltbarkeitsverlust an Geralts ausgerüsteten Waffen und Rüstung im Kampf verhindern.",
+            "Prevent normal combat wear on Geralt's equipped weapons and armor.",
+            "防止杰洛特已装备武器和护甲在战斗中的常规耐久度损耗。",
+            "Unbreakable Weapons and Armor überspringt den normalen Verschleißpfad; Witcher's Quality of Life setzt bei einer Verringerung die Haltbarkeit auf Maximum. Keine Gleichsetzung mit automatischer Reparatur bereits beschädigter Ausrüstung. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Unbreakable Weapons and Armor skips the normal wear path; Witcher's Quality of Life restores maximum durability when wear is requested. This is not equivalent to automatic repair of already damaged gear. Shared partial feature, not a full replacement or game test.",
+            "Unbreakable Weapons and Armor 跳过常规损耗流程；Witcher's Quality of Life 在耐久度降低时恢复至最大值。不等于自动修复已损坏装备。仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(DurabilityControl, UnbreakableGear,
+            "Normalen Haltbarkeitsverlust an Geralts ausgerüsteten Waffen und Rüstung im Kampf verhindern.",
+            "Prevent normal combat wear on Geralt's equipped weapons and armor.",
+            "防止杰洛特已装备武器和护甲在战斗中的常规耐久度损耗。",
+            "Unbreakable Weapons and Armor überspringt den normalen Verschleißpfad; Durability Control verhindert Verlust bei 0 % und repariert zusätzlich regelmäßig. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Unbreakable Weapons and Armor skips the normal wear path; Durability Control prevents loss at 0% and also repairs periodically. Shared partial feature, not a full replacement or game test.",
+            "Unbreakable Weapons and Armor 跳过常规损耗流程；Durability Control 在损耗为 0% 时防止损耗并定时修复。仅为共同的部分功能，不代表完全替代或游戏测试。")
     ];
     internal static int RadarRuleCount => VerifiedRadarRules.Length;
 
