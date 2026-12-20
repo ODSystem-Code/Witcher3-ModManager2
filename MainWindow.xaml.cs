@@ -440,6 +440,16 @@ public partial class MainWindow : Window
                 "模组雷达：未发现已确认的共同功能。并非所有模组和功能均已收录，仍可能存在冲突。");
     }
 
+    internal string ConfirmActionLabel(Plan plan, string? question = null, string? action = null)
+    {
+        if (plan.RemoveShared is not null) return T("Gemeinsame Dateien behalten");
+        if (question is not null) return T(action!);
+        if (plan.Overwrite) return T("Überschreiben");
+        if (plan.Title == "Paket installieren")
+            return T(plan.RadarOverlaps is { Length: > 0 } ? "Trotzdem installieren" : "Installieren");
+        return T("Anwenden");
+    }
+
     private Plan? Confirm(Plan plan, string? question = null, string? action = null, string? selection = null, Window? owner = null)
     {
         var window = Dialog(question ?? plan.Title, plan.RemoveShared is null ? 770 : 820, 490);
@@ -472,8 +482,7 @@ public partial class MainWindow : Window
         var selectedPlan = plan;
         var commit = new Button
         {
-            Content = T(plan.RemoveShared is not null ? "Gemeinsame Dateien behalten" :
-                question is not null ? action! : plan.Overwrite ? "Überschreiben" : "Anwenden"),
+            Content = ConfirmActionLabel(plan, question, action),
             Style = (Style)Resources["Primary"]
         };
         commit.Click += (_, _) => window.DialogResult = true;

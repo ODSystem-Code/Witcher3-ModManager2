@@ -320,11 +320,11 @@ internal static class Test
         Check(preview.Document.Blocks.OfType<System.Windows.Documents.Paragraph>().SelectMany(p=>p.Inlines.OfType<System.Windows.Documents.Hyperlink>()).Count()==2,
             "Installationsvorschau zeigt Quellen nicht einmal pro Paar.");
         var noMatch = new Plan("Paket installieren", [], RadarOverlaps: [], RadarCheckAttempted: true);
-        foreach (var (language, empty, unavailable) in new[]
+        foreach (var (language, empty, unavailable, install, anyway, apply, overwrite, keepShared) in new[]
         {
-            ("de", "Keine bestätigten gemeinsamen Funktionen gefunden", "Prüfung nicht abgeschlossen"),
-            ("en", "No confirmed shared features found", "Check could not be completed"),
-            ("zh-CN", "未发现已确认的共同功能", "未能完成检查")
+            ("de", "Keine bestätigten gemeinsamen Funktionen gefunden", "Prüfung nicht abgeschlossen", "Installieren", "Trotzdem installieren", "Anwenden", "Überschreiben", "Gemeinsame Dateien behalten"),
+            ("en", "No confirmed shared features found", "Check could not be completed", "Install", "Install anyway", "Apply", "Overwrite", "Keep shared files"),
+            ("zh-CN", "未发现已确认的共同功能", "未能完成检查", "安装", "仍然安装", "应用", "覆盖", "保留共享文件")
         })
         {
             window.SetLanguage(language, false);
@@ -336,6 +336,16 @@ internal static class Test
                 "Zusätzliche Statusmeldung trotz bestätigter Funktionen.");
             Check(window.RadarImportStatus(new Plan("Paket deinstallieren", [])) is null,
                 "Radar-Meldung bei Aktion ohne Prüfung.");
+            Check(window.ConfirmActionLabel(noMatch)==install &&
+                window.ConfirmActionLabel(noMatch with { RadarOverlaps = null })==install,
+                "Installationsschaltfläche ohne Treffer fehlt oder ist nicht übersetzt.");
+            Check(window.ConfirmActionLabel(noMatch with { RadarOverlaps = [first] })==anyway,
+                "Installationsschaltfläche bei bestätigten Funktionen fehlt oder ist nicht übersetzt.");
+            Check(window.ConfirmActionLabel(new Plan("Paket aktualisieren", [], Overwrite: true))==overwrite &&
+                window.ConfirmActionLabel(new Plan("Paket deinstallieren", []))==apply &&
+                window.ConfirmActionLabel(new Plan("Paket deinstallieren", [], RemoveShared: noMatch))==keepShared &&
+                window.ConfirmActionLabel(noMatch, "Frage", "Anwenden")==apply,
+                "Beschriftung einer bestehenden Aktion wurde verändert.");
         }
         window.SetLanguage("de", false);
     }

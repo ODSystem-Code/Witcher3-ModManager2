@@ -1,5 +1,5 @@
 THE WITCHER 3 MODMANAGER²
-Version 0.4.8 (Test 13 · Carbon Forge) · ODSystem
+Version 0.4.8 (Test 14 · Carbon Forge) · ODSystem
 For The Witcher 3: Wild Hunt – Remastered on Windows
 
 
@@ -23,13 +23,13 @@ START
 3. If necessary, select the game folder under "Paths and Import" and the
    Document folder from The Witcher 3.
 4. Open ZIP, RAR, or 7z mod archives via "Add archive" or
-   Drag them into the window. Check the preview before applying.
+   Drag them into the window. Check the preview before installing (Install / Install anyway).
 
 The ModManager² is an independent tool from ODSystem.
 
 
 THE WITCHER 3 MODMANAGER²
-Version 0.4.8 (Test 13 · Carbon Forge) · ODSystem
+Version 0.4.8 (Test 14 · Carbon Forge) · ODSystem
 Für The Witcher 3: Wild Hunt – Remastered unter Windows
 
 
@@ -53,6 +53,6 @@ STARTEN
 3. Wähle bei Bedarf unter „Pfade und Import“ den Spielordner und den
    Dokumentenordner von The Witcher 3.
 4. Öffne ZIP-, RAR- oder 7z-Modarchive über „Archiv hinzufügen“ oder
-   ziehe sie in das Fenster. Prüfe die Vorschau vor dem Anwenden.
+   ziehe sie in das Fenster. Prüfe die Vorschau vor der Installation (Installieren / Trotzdem installieren).
 
 Der ModManager² ist ein unabhängiges Werkzeug von ODSystem.

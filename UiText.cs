@@ -146,6 +146,8 @@ public sealed class UiText : INotifyPropertyChanged
         ["{0} · {1} Dateiänderungen"] = ("{0} · {1} file changes", "{0} · {1} 项文件更改"),
         ["Abbrechen"] = ("Cancel", "取消"),
         ["Anwenden"] = ("Apply", "应用"),
+        ["Installieren"] = ("Install", "安装"),
+        ["Trotzdem installieren"] = ("Install anyway", "仍然安装"),
         ["Anlegen"] = ("Create", "创建"),
         ["Ändern"] = ("Change", "修改"),
         ["Auswählen"] = ("Browse", "浏览"),
