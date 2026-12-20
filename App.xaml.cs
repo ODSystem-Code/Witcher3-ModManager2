@@ -314,7 +314,7 @@ internal static class Test
         Check(engine.RadarCompare([rowA,rowB],rules:[rule]).Single().Description.Contains("Testunterschied"),"Unterschiede fehlen im Hinweis.");
         var secondRule = rule with { German="Zweite Testfunktion", English="Second test feature", Chinese="第二项测试功能" };
         Check(engine.RadarCompare([rowA,rowB],rules:[rule,secondRule]).Length==2,"Mehrere gemeinsame Funktionen wurden nicht getrennt erkannt.");
-        Check(Engine.RadarRuleCount == 22,"Verifizierte Paarregeln fehlen oder ungeprüfte Regeln sind aktiv.");
+        Check(Engine.RadarRuleCount == 47,"Verifizierte Paarregeln fehlen oder ungeprüfte Regeln sind aktiv.");
         Check(Count(rowA with {Version="1.1"},rowB)==0,"Falsche Version erkannt.");
         Check(Count(rowA with {Nexus="https://www.nexusmods.com/witcher3/mods/900003"},rowB)==0,"Falsche Nexus-ID erkannt.");
         Check(Count(rowA with {Removed=true},rowB)==0,"Deinstallierte Mod wurde als vorhanden angezeigt.");
@@ -356,6 +356,12 @@ internal static class Test
         Check(engine.RadarCompare([rowA],fullArchive,[rule,modularRule]).Length==2,"Modulares Archiv verliert bestätigte Teilfunktionen.");
         File.Delete(PathFor(extraFile));
         Check(engine.RadarCompare([rowA,rowB],rules:[rule,modularRule]).Length==1,"Frühere Dateiprüfung wurde nach Änderung wiederverwendet.");
+        // Archives sometimes start directly at a mod folder rather than mods/.
+        var folderArchive = Path.Combine(root,"fixture-standalone.zip");
+        Archive(folderArchive,("modStashFromGlossary/content/scripts/local/example.ws","fixture"));
+        using (var z = ZipFile.OpenRead(folderArchive))
+            Check(Engine.MapArchive(z).Single().Destination == "mods/modStashFromGlossary/content/scripts/local/example.ws",
+                "Mod-Ordner ohne mods-Präfix wurde falsch zugeordnet.");
         Check(engine.RadarCompare([rowA,rowB]).Length==0,"Testregel wurde als öffentliche Regel ausgeliefert.");
     }
 

@@ -106,3 +106,26 @@ AG = Almighty Geralt 2.0. Insgesamt 17 neue Paarregeln, 22 mit den bisherigen Ka
 - God Mode verwendet zur Pferdeausdauer einen HUD-Pfad; die Unabhängigkeit von der Anzeige ist nicht belegt. Daher noch keine Regel dafür. Die deklarierte Regenerationsvariable allein belegt keine implementierte automatische Lebensregeneration. Geralt Cheats besitzt eine Luftabzug-Funktion, deren Abdeckung beim Tauchen noch nicht hinreichend belegt ist. Deshalb keine Luftregel dafür.
 - Die weiteren Funktionen von God Mode sowie die Gegenstandsoptionen von Geralt Cheats bleiben bis zum gezielten Skriptvergleich offen.
 - Exakte Signaturen stehen in `ModRadar.cs`; DNA der Originaldateien wird nur als SHA-256 und Pfad veröffentlicht, keine fremden Originalskripte. Die Prüfung belegt Funktionalität im Skript, keinen Spieltest.
+
+
+## Test 6 – Beute, Traggewicht und Inventar
+
+Originalarchive: Seamless AutoLoot Remastered (13081, 1.1.1), Auto Loot Herbs Remastered (13228, 1.4.0), No Inventory Weight Limit (14287, 1), Quick Access Stash (14825, 1) und Witcher's Quality of Life (13987, 1). Zusätzlich wurden die bereits vorliegenden AG-2.0- und God-Mode-V54-Dateien für die betroffenen Teilfunktionen geprüft.
+
+| Teilfunktion | Verglichene Implementierungen | Neue Paarregeln |
+| --- | --- | --- |
+| Automatisches Plündern gewöhnlicher Leichen | AG, Seamless | 1 |
+| Automatische Beuteaufnahme aus gewöhnlichen Behältern | AG, Seamless | 1 |
+| Automatische Kräuteraufnahme | AG, Seamless, Auto Loot Herbs | 3 |
+| Beute bei manueller Öffnung ohne Beutefenster übernehmen | AG, Seamless (bei geleertem Behälter) | 1 |
+| Nahe Beute per Aktion einsammeln | AG, Seamless | 1 |
+| Lagertruhe von unterwegs öffnen | AG, Quick Access Stash | 1 |
+| Laufen/Sprinten bei übernormaler Last | AG, No Inventory Weight Limit, Witcher's QoL | 3 |
+| Stufenanforderung beim Anlegen von Ausrüstung umgehen | AG, God Mode, Witcher's QoL | 3 |
+| Gewöhnlichen Fallschaden unterbinden | Witcher's QoL gegenüber AG, PERFECT No Fall Damage und God Mode | 3 |
+| Schnellreise-Kernfunktion | Witcher's QoL gegenüber AG/FTA/AQM, God Mode gegenüber AG/FTA/AQM/QoL | 7 |
+| Schaden hoher Toxizität unterbinden | AG, Witcher's QoL | 1 |
+
+25 neue Paarregeln, nun 47 insgesamt für 19 gemeinsame Teilfunktionen und 13 geprüfte Mod-Versionen. Die Schutz-, Filter-, Reichweiten- und Bedienungsunterschiede bleiben pro Regel sichtbar. Witcher's QoL hat bei Traggewicht eine feste Grenze von 99.999 und darf nicht als unbegrenzt bezeichnet werden; nur das Laufen bei Lasten unter dieser erhöhten Grenze ist als gemeinsame Funktion belegt. Der Schaden durch hohe Toxizität ist von der Toxizitätszunahme zu unterscheiden.
+
+Auto Take All – Remastered (8921, 5.0.2) wurde untersucht, aber nicht freigegeben: Das bereitgestellte Archiv enthält vorkompilierte Skripte und ein Menü, keine überprüfbaren Skriptquellen. Die Menüoptionen allein genügen nicht. Vollständige Gleichwertigkeit, garantierte Questsicherheit und Laufzeitkompatibilität werden nicht behauptet. Die Fingerabdrücke stehen in `ModRadar.cs`; Originaldateien werden nicht veröffentlicht.
