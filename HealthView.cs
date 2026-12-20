@@ -63,7 +63,7 @@ public partial class MainWindow
         footer.Children.Add(Btn(L("Erneut prüfen","Check again","重新检查"),()=>CheckHealth(window),true));
         footer.Children.Add(Btn(L("Bericht speichern","Save report","保存报告"),()=>{
             var picker=new SaveFileDialog{FileName="ModManager2-"+DateTime.Now.ToString("yyyy-MM-dd-HHmm")+".txt",Filter="Text (*.txt)|*.txt"};
-            if(picker.ShowDialog(window)==true)File.WriteAllLines(picker.FileName,new[]{HealthTitle+" · "+DateTime.Now.ToString("g"),""}.Concat(findings.SelectMany(f=>new[]{(f.Warning?"! ":"")+f.Title+" · "+f.Summary}.Concat(f.Notes.Select(n=>"  "+n)).Append(""))));
+            if(picker.ShowDialog(window)==true)File.WriteAllLines(picker.FileName,new[]{HealthTitle+" · "+DateTime.Now.ToString("g"),""}.Concat(findings.SelectMany(f=>new[]{(f.Warning?"! ":"")+f.Title+" · "+f.Summary}.Concat(f.ReportNotes.Select(n=>"  "+n)).Append(""))));
         }));
         var stack=new StackPanel{Margin=new Thickness(24,0,20,0)};
         var viewport=new ScrollViewer{Content=stack,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};
@@ -139,7 +139,7 @@ public partial class MainWindow
             var body=new StackPanel();card.Child=body;
             var inner=new StackPanel{Margin=new Thickness(39,0,16,14),Visibility=Visibility.Collapsed};
             var row=new DockPanel{LastChildFill=true};
-            bool expandable=f.Notes.Length>0||f.Fix!=null;
+            bool expandable=f.Notes.Length>0||f.Fix!=null||f.RadarGroups is { Length: > 0 };
             var marker=Text(f.Warning?"!":"·",f.Warning?yellow:soft,17);marker.Width=24;
             row.Children.Add(marker);
             var arrow=Text(expandable?"＋":"",soft);arrow.Width=22;DockPanel.SetDock(arrow,System.Windows.Controls.Dock.Right);row.Children.Add(arrow);
@@ -152,6 +152,7 @@ public partial class MainWindow
             button.IsHitTestVisible=button.Focusable=expandable;
             body.Children.Add(button);body.Children.Add(inner);
             foreach(var note in f.Notes){var line=Text(note,soft);line.Margin=new Thickness(0,2,0,4);inner.Children.Add(line);}
+            if(f.RadarGroups is { Length: > 0 } groups)inner.Children.Add(RadarGroupView(groups));
             if(f.Restore is Plan restore)
             {
                 var preview=Btn(L("Reparaturvorschau","Preview changes","预览修复"),()=>{

@@ -18,6 +18,12 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        if (e.Args.Length == 2 && e.Args[0] == "--self-test-radar")
+        {
+            try { File.WriteAllText(e.Args[1], Test.RunRadar(Path.GetDirectoryName(Path.GetFullPath(e.Args[1]))!)); Shutdown(0); }
+            catch (Exception ex) { File.WriteAllText(e.Args[1], ex.ToString()); Shutdown(1); }
+            return;
+        }
         if (e.Args.Length == 2 && e.Args[0] == "--self-test-existing")
         {
             try { File.WriteAllText(e.Args[1], Test.RunExisting(Path.GetDirectoryName(Path.GetFullPath(e.Args[1]))!)); Shutdown(0); }
@@ -202,6 +208,7 @@ internal static class Test
         engine.Recover();
         Check(!File.Exists(journal) && engine.Scan().Order.Single().Priority is null, "Wiederherstellung fehlgeschlagen.");
         VerifyExistingMods(root);
+        VerifyRadar(root);
         Check(actual.Mods.Any(m => m.Name == "modSpokenPages" && m.CanToggle && m.CanRemove) &&
             actual.Mods.Any(m => m.Name == "CWSO 1.6.1" && m.CanToggle && m.CanRemove),
             "Die Aktionen für vorhandene Mods fehlen.");
@@ -235,6 +242,219 @@ internal static class Test
         }
     }
 
+
+    private static void VerifyCarbonForgeResources(MainWindow window)
+    {
+        Check(window.Resources["Ground"] is SolidColorBrush ground && ground.Color == Color.FromRgb(16, 16, 17),
+            "Carbon Forge: Grundfarbe fehlt.");
+        Check(window.Resources["Yellow"] is SolidColorBrush yellow && yellow.Color == Color.FromRgb(244, 197, 66),
+            "Carbon Forge: Signalfarbe fehlt.");
+        Check(window.Resources["Copper"] is SolidColorBrush copper && copper.Color == Color.FromRgb(185, 121, 80),
+            "Carbon Forge: Kupferfarbe fehlt.");
+        Check(window.FindName("NavigationColumn") is ColumnDefinition { MinWidth: 236, MaxWidth: 260 } &&
+            window.FindName("DetailsColumn") is ColumnDefinition { MinWidth: 324, MaxWidth: 380 } &&
+            window.FindName("NexusImageFrame") is Border { Height: 150 },
+            "Carbon Forge: Seitenbereiche oder Vorschaubild haben nicht die vorgesehenen Maße.");
+        Check(window.FindName("VersionCredit") is TextBlock version && version.Text.StartsWith("v" + App.DisplayVersion + " ·"),
+            "Die sichtbare Versionsnummer stimmt nicht mit dem Build überein.");
+    }
+
+    private static void VerifyCarbonForge(string root)
+    {
+        var oldShutdownMode = Application.Current.ShutdownMode;
+        Application.Current.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        var window = new MainWindow(new Locations(Path.Combine(root,"game"),Path.Combine(root,"settings"),"",""));
+        try
+        {
+            VerifyCarbonForgeResources(window);
+            VerifyRadarPresentation(window);
+            var appVersion = typeof(App).Assembly.GetName().Version!;
+            Check(App.DisplayVersion.StartsWith(appVersion.ToString(3) + "-test.", StringComparison.Ordinal),
+                "Falsche technische oder sichtbare Testversion.");
+        }
+        finally
+        {
+            window.Close();
+            Application.Current.ShutdownMode = oldShutdownMode;
+        }
+    }
+
+    private static void VerifyRadarPresentation(MainWindow window)
+    {
+        const string urlA="https://www.nexusmods.com/witcher3/mods/900001";
+        const string urlB="https://www.nexusmods.com/witcher3/mods/900002";
+        var first=new RadarOverlap("Alpha (1.0)","Beta (2.0)","Feature one",urlA,urlB,"Note one");
+        var second=new RadarOverlap("Beta (2.0)","Alpha (1.0)","Feature two",urlB,urlA,"Note two");
+        var other=first with { Right="Beta (2.1)",Feature="Feature three" };
+        var groups=RadarGroup.Group([first,second,other]);
+        Check(groups.Length==2 && groups[0].Overlaps.Length==2 && groups[1].Overlaps.Length==1,
+            "Radar-Gruppierung muss Paarreihenfolge ignorieren, Versionen aber trennen.");
+        Check(groups[0].Sources.Length==2 && groups[0].Description.Split(urlA,StringSplitOptions.None).Length==2 &&
+            groups[0].Description.Split(urlB,StringSplitOptions.None).Length==2 &&
+            groups[0].Description.Contains("Note one") && groups[0].Description.Contains("Note two"),
+            "Gruppierter Bericht muss beide Hinweise und jede Quelle genau einmal enthalten.");
+        Check(RadarGroup.Group([]).Length==0,"Leere Radar-Ergebnisse erzeugen eine Gruppe.");
+        var incoming=RadarGroup.Group([first with { InstalledProvider="Alpha (1.0)" },
+            second with { InstalledProvider="Alpha (1.0)" }]);
+        Check(incoming.Length==1 && incoming[0].Description.Contains("Bereits vorhanden in: Alpha (1.0)"),
+            "Gruppierte Installationsvorschau verliert den vorhandenen Anbieter.");
+        var panel=window.RadarGroupView(groups);
+        panel.Measure(new Size(450,double.PositiveInfinity));
+        panel.Arrange(new Rect(0,0,450,panel.DesiredSize.Height));
+        Check(panel.Children.Count==2,"Systemprüfung zeigt nicht genau eine Karte pro Mod-Paar.");
+        var body=(StackPanel)((Border)panel.Children[0]).Child;
+        Check(body.Children[0] is TextBlock heading && heading.FontWeight==FontWeights.SemiBold &&
+            heading.Text==groups[0].Title && heading.TextWrapping==TextWrapping.Wrap,
+            "Radar-Paarüberschrift fehlt oder ist nicht hervorgehoben.");
+        var rows=body.Children.OfType<DockPanel>().ToArray();
+        Check(rows.Length==2 && rows.All(r=>((StackPanel)r.Children[1]).Children[0] is TextBlock label &&
+            label.FontWeight==FontWeights.SemiBold && label.TextWrapping==TextWrapping.Wrap),
+            "Nicht alle gemeinsamen Funktionen sind hervorgehoben und umbrechbar.");
+        Check(body.Children.OfType<TextBlock>().SelectMany(t=>t.Inlines.OfType<System.Windows.Documents.Hyperlink>()).Count()==2,
+            "Systemprüfung zeigt Quellen nicht genau einmal pro Paar.");
+        var preview=window.RadarPreview(incoming,"Intro","Datei A");
+        var text=new System.Windows.Documents.TextRange(preview.Document.ContentStart,preview.Document.ContentEnd).Text;
+        Check(preview.IsReadOnly && text.Contains("Alpha (1.0)") && text.Contains("Feature one") &&
+            text.Contains("Feature two") && text.Contains("Note two") && text.Contains("Datei A"),
+            "Gruppierte Installationsvorschau verliert Informationen oder ist editierbar.");
+        Check(preview.Document.Blocks.OfType<System.Windows.Documents.Paragraph>().SelectMany(p=>p.Inlines.OfType<System.Windows.Documents.Hyperlink>()).Count()==2,
+            "Installationsvorschau zeigt Quellen nicht einmal pro Paar.");
+        var noMatch = new Plan("Paket installieren", [], RadarOverlaps: [], RadarCheckAttempted: true);
+        foreach (var (language, empty, unavailable, install, anyway, apply, overwrite, keepShared) in new[]
+        {
+            ("de", "Keine bestätigten gemeinsamen Funktionen gefunden", "Prüfung nicht abgeschlossen", "Installieren", "Trotzdem installieren", "Anwenden", "Überschreiben", "Gemeinsame Dateien behalten"),
+            ("en", "No confirmed shared features found", "Check could not be completed", "Install", "Install anyway", "Apply", "Overwrite", "Keep shared files"),
+            ("zh-CN", "未发现已确认的共同功能", "未能完成检查", "安装", "仍然安装", "应用", "覆盖", "保留共享文件")
+        })
+        {
+            window.SetLanguage(language, false);
+            Check(window.RadarImportStatus(noMatch)?.Contains(empty)==true,
+                "Leeres Radar-Ergebnis fehlt oder ist nicht übersetzt.");
+            Check(window.RadarImportStatus(noMatch with { RadarOverlaps = null })?.Contains(unavailable)==true,
+                "Nicht abgeschlossene Radar-Prüfung wurde als leerer Treffer gemeldet.");
+            Check(window.RadarImportStatus(noMatch with { RadarOverlaps = [first] }) is null,
+                "Zusätzliche Statusmeldung trotz bestätigter Funktionen.");
+            Check(window.RadarImportStatus(new Plan("Paket deinstallieren", [])) is null,
+                "Radar-Meldung bei Aktion ohne Prüfung.");
+            Check(window.ConfirmActionLabel(noMatch)==install &&
+                window.ConfirmActionLabel(noMatch with { RadarOverlaps = null })==install,
+                "Installationsschaltfläche ohne Treffer fehlt oder ist nicht übersetzt.");
+            Check(window.ConfirmActionLabel(noMatch with { RadarOverlaps = [first] })==anyway,
+                "Installationsschaltfläche bei bestätigten Funktionen fehlt oder ist nicht übersetzt.");
+            Check(window.ConfirmActionLabel(new Plan("Paket aktualisieren", [], Overwrite: true))==overwrite &&
+                window.ConfirmActionLabel(new Plan("Paket deinstallieren", []))==apply &&
+                window.ConfirmActionLabel(new Plan("Paket deinstallieren", [], RemoveShared: noMatch))==keepShared &&
+                window.ConfirmActionLabel(noMatch, "Frage", "Anwenden")==apply,
+                "Beschriftung einer bestehenden Aktion wurde verändert.");
+        }
+        window.SetLanguage("de", false);
+    }
+
+    public static string RunRadar(string output)
+    {
+        var root = Path.Combine(output,"radar-fixture-"+Guid.NewGuid().ToString("N"));
+        VerifyRadar(root);
+        VerifyCarbonForge(root);
+        return "Mod Radar and Carbon Forge design tests passed.";
+    }
+
+    private static void VerifyRadar(string root)
+    {
+        var loc = new Locations(Path.Combine(root,"game"),Path.Combine(root,"settings"),"","");
+        Directory.CreateDirectory(Path.GetDirectoryName(loc.Exe)!);
+        File.WriteAllText(loc.Exe,"fixture");
+        Directory.CreateDirectory(loc.Settings);
+        var engine = new Engine(loc,Path.Combine(root,"state"));
+        string Hash(string value) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(value)));
+        string PathFor(string relative) => Path.Combine(loc.Game,relative);
+        const string pa = "mods/modAlpha/content/scripts/a.ws";
+        const string pb = "mods/modBeta/content/scripts/b.ws";
+        const string menu = "bin/config/r4game/user_config_matrix/pc/Alpha.xml";
+        var config = Path.Combine(loc.Settings,"dx12user.settings");
+        foreach (var path in new[]{pa,pb,menu})
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(PathFor(path))!);
+            File.WriteAllText(PathFor(path),path);
+        }
+        var alpha = new RadarVariant(900001,"1.0",[new(pa,Hash(pa)),new(menu,Hash(menu))],"Alpha");
+        var beta = new RadarVariant(900002,"2.0",[new(pb,Hash(pb))],"Beta");
+        var rule = new RadarRule(alpha,beta,"Testfunktion","Test feature","测试功能","Testunterschied","Test difference","测试差异");
+        var rowA = new ModRow("Alpha","Redux","","1.0","","https://www.nexusmods.com/witcher3/mods/900001",true,null,["modAlpha"],[new("mods/modAlpha","data")]);
+        var rowB = new ModRow("Beta","Redux","","2.0","","https://www.nexusmods.com/witcher3/mods/900002",true,null,["modBeta"],[new("mods/modBeta","data")]);
+        int Count(params ModRow[] rows) => engine.RadarCompare(rows,rules:[rule]).Length;
+        Check(Count(rowA,rowB)==1,"Gemeinsame Skriptfunktion wurde nicht erkannt.");
+        Check(engine.RadarCompare([rowA,rowB],rules:[rule]).Single().Description.Contains("Testunterschied"),"Unterschiede fehlen im Hinweis.");
+        var secondRule = rule with { German="Zweite Testfunktion", English="Second test feature", Chinese="第二项测试功能" };
+        Check(engine.RadarCompare([rowA,rowB],rules:[rule,secondRule]).Length==2,"Mehrere gemeinsame Funktionen wurden nicht getrennt erkannt.");
+        Check(Engine.RadarRuleCount == 140,"Verifizierte Paarregeln fehlen oder ungeprüfte Regeln sind aktiv.");
+        Check(Count(rowA with {Version="1.1"},rowB)==0,"Falsche Version erkannt.");
+        Check(Count(rowA with {Nexus="https://www.nexusmods.com/witcher3/mods/900003"},rowB)==0,"Falsche Nexus-ID erkannt.");
+        Check(Count(rowA with {Removed=true},rowB)==0,"Deinstallierte Mod wurde als vorhanden angezeigt.");
+        Check(Count(rowA with {Enabled=false},rowB)==1,"Vorhandene Dateien einer deaktivierten Mod wurden ignoriert.");
+        Check(Count(rowA,rowA,rowB)==0,"Mehrdeutige Zuordnung gemeldet.");
+        Check(Count(rowA with {Folders=["modAndere"]},rowB)==0,"Unpassender Mod-Ordner erkannt.");
+        var manual = rowA with {Name="modAlpha", Origin="Spielordner", Nexus="", Version=""};
+        Check(Count(manual,rowB)==1,"Exakte Dateisignatur einer manuellen Mod wurde nicht erkannt.");
+        Check(engine.RadarCompare([manual,rowB],rules:[rule]).Single().Description.Contains("Dateien entsprechen Version"),
+            "Die Referenzversion darf bei fehlenden Metadaten nicht als installierte Version ausgegeben werden.");
+        File.WriteAllText(config,"[AG_Freedom]\r\nfastTravelAnywhere=true");
+        Check(Count(rowA,rowB)==1,"Eingeschaltete Funktion nicht erkannt.");
+        File.WriteAllText(config,"[AG_Freedom]\r\nfastTravelAnywhere=false");
+        Check(Count(rowA,rowB)==1,"Ausgeschaltete Funktion ist weiterhin vorhanden.");
+        File.Delete(config);
+        Check(Count(rowA,rowB)==1,"Fehlende Funktionskonfiguration darf einen vorhandenen Funktionsumfang nicht ausblenden.");
+        File.WriteAllText(PathFor(pa),"changed");
+        Check(Count(rowA,rowB)==0 && Count(manual,rowB)==0,"Veränderte Datei als verifiziert behandelt.");
+        File.WriteAllText(PathFor(pa),pa);
+        File.Delete(PathFor(menu));
+        Check(Count(rowA,rowB)==0,"Fehlende Prüfdatei wurde ignoriert.");
+        File.WriteAllText(PathFor(menu),menu);
+        var incoming = new Receipt("fixture","Beta",true,[new(pb,Hash(pb))],rowB.Nexus,rowB.Version);
+        var preview = engine.RadarCompare([rowA],incoming,[rule]).Single();
+        Check(engine.RadarCompare([rowA],incoming,[rule,secondRule]).Length==2,"Installationsvorschau verliert weitere gemeinsame Funktionen.");
+        Check(preview.InstalledProvider=="Alpha (1.0)" && preview.Description.Contains("Bereits vorhanden in:"),"Installationshinweis nennt die vorhandene Mod nicht.");
+        Check(engine.RadarCompare([rowA],incoming with {Version="2.1"},[rule]).Length==0,"Unbekannte Archivversion gemeldet.");
+        Check(engine.RadarCompare([rowB],new Receipt("fixture","Alpha",true,[new(pa,Hash(pa)),new(menu,Hash(menu))],rowA.Nexus,rowA.Version),[rule]).Length==1,
+            "Gemeinsame optionale Archivfunktion wurde nicht erkannt.");
+        // A modular archive can omit one feature file without hiding the other.
+        const string extraFile = "mods/modBeta/content/scripts/extra.ws";
+        var betaExtra = beta with { Files=[new(extraFile,Hash(extraFile))] };
+        var modularRule = secondRule with { Right=betaExtra };
+        Check(engine.RadarCompare([rowA,rowB],rules:[rule,modularRule]).Length==1,"Fehlendes optionales Skript erzeugt einen Hinweis.");
+        Check(engine.RadarCompare([rowA],incoming,[rule,modularRule]).Length==1,"Fehlende optionale Archivfunktion wurde gemeldet.");
+        File.WriteAllText(PathFor(extraFile),extraFile);
+        Check(engine.RadarCompare([rowA,rowB],rules:[rule,modularRule]).Length==2,"Zusätzliches Funktionsskript wurde nicht erkannt.");
+        var fullArchive = incoming with { Files=[new(pb,Hash(pb)),new(extraFile,Hash(extraFile))] };
+        Check(engine.RadarCompare([rowA],fullArchive,[rule,modularRule]).Length==2,"Modulares Archiv verliert bestätigte Teilfunktionen.");
+        File.Delete(PathFor(extraFile));
+        Check(engine.RadarCompare([rowA,rowB],rules:[rule,modularRule]).Length==1,"Frühere Dateiprüfung wurde nach Änderung wiederverwendet.");
+        // Compiled evidence is treated like any other exact file signature.
+        const string blobFile = "mods/modBeta/content/precompiled.rsblob";
+        var compiledBeta = beta with { Files=[new(blobFile,Hash("fixture bytecode"))] };
+        var compiledRule = rule with { Right=compiledBeta };
+        Check(engine.RadarCompare([rowA,rowB],rules:[compiledRule]).Length==0,"Fehlender Bytecode wurde ignoriert.");
+        File.WriteAllText(PathFor(blobFile),"fixture bytecode");
+        Check(engine.RadarCompare([rowA,rowB],rules:[compiledRule]).Length==1,"Exakter Bytecode wurde nicht erkannt.");
+        var compiledArchive = incoming with { Files=[new(blobFile,Hash("fixture bytecode"))] };
+        Check(engine.RadarCompare([rowA],compiledArchive,[compiledRule]).Length==1,"Archiv mit exaktem Bytecode wurde nicht erkannt.");
+        Check(engine.RadarCompare([rowA],compiledArchive with { Files=[new(blobFile,Hash("changed"))] },[compiledRule]).Length==0,"Veränderter Archiv-Bytecode wurde erkannt.");
+        File.WriteAllText(PathFor(blobFile),"changed");
+        Check(engine.RadarCompare([rowA,rowB],rules:[compiledRule]).Length==0,"Veränderter Bytecode wurde erkannt.");
+        File.Delete(PathFor(blobFile));
+        // Archives sometimes start directly at a mod folder rather than mods/.
+        var folderArchive = Path.Combine(root,"fixture-standalone.zip");
+        Archive(folderArchive,("modStashFromGlossary/content/scripts/local/example.ws","fixture"));
+        using (var z = ZipFile.OpenRead(folderArchive))
+            Check(Engine.MapArchive(z).Single().Destination == "mods/modStashFromGlossary/content/scripts/local/example.ws",
+                "Mod-Ordner ohne mods-Präfix wurde falsch zugeordnet.");
+        Check(engine.RadarCompare([rowA,rowB]).Length==0,"Testregel wurde als öffentliche Regel ausgeliefert.");
+        var unknown = Path.Combine(root,"Radar-fixture-unknown.zip");
+        Archive(unknown, ("mods/modRadarUnknown/content/scripts/local/unknown.ws", "fixture"));
+        var installPlan = engine.ImportArchive(unknown);
+        Check(installPlan.RadarCheckAttempted && installPlan.RadarOverlaps is { Length: 0 },
+            "Installationsplan ohne bekannte Funktionen trägt kein abgeschlossenes leeres Radar-Ergebnis.");
+        Check(!Directory.Exists(PathFor("mods/modRadarUnknown")), "Radar-Vorschau installiert Dateien.");
+    }
 
     public static string RunExisting(string output)
     {
@@ -366,16 +586,7 @@ internal static class Test
         Check(image.Source is BitmapSource { PixelWidth: 365, PixelHeight: 360 }, "Das Wolfsmedaillon wurde nicht als App-Ressource geladen.");
         Check(window.Icon is BitmapSource { PixelWidth: > 0 }, "Das Fenster-Icon wurde nicht als App-Ressource geladen.");
         var version = App.DisplayVersion;
-        Check(window.Resources["Ground"] is SolidColorBrush ground && ground.Color == Color.FromRgb(16, 16, 17),
-            "Carbon Forge: Grundfarbe fehlt.");
-        Check(window.Resources["Yellow"] is SolidColorBrush yellow && yellow.Color == Color.FromRgb(244, 197, 66),
-            "Carbon Forge: Signalfarbe fehlt.");
-        Check(window.Resources["Copper"] is SolidColorBrush copper && copper.Color == Color.FromRgb(185, 121, 80),
-            "Carbon Forge: Kupferfarbe fehlt.");
-        Check(window.FindName("NavigationColumn") is ColumnDefinition { MinWidth: 236, MaxWidth: 260 } &&
-            window.FindName("DetailsColumn") is ColumnDefinition { MinWidth: 324, MaxWidth: 380 } &&
-            window.FindName("NexusImageFrame") is Border { Height: 150 },
-            "Carbon Forge: Seitenbereiche oder Vorschaubild haben nicht die vorgesehenen Maße.");
+        VerifyCarbonForgeResources(window);
         var originalSelection = (library.SelectedItem as ModRow)?.Name;
         foreach (var (code, nav, source, status, author) in new[]
         {

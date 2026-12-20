@@ -7,9 +7,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>WitcherWerkstatt</AssemblyName>
     <RootNamespace>WitcherWerkstatt</RootNamespace>
-    <Version>0.4.7</Version>
-    <!-- Color-only revision: remove the informational override for the next functional release. -->
-    <InformationalVersion>$(Version)c</InformationalVersion>
+    <Version>0.4.8</Version>
+    <InformationalVersion>0.4.8-test.16</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <ApplicationIcon>Assets\WolfMedallion.ico</ApplicationIcon>
     <Authors>ODSystem</Authors>

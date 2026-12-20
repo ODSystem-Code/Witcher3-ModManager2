@@ -9,7 +9,10 @@ using static WitcherWerkstatt.MainWindow;
 namespace WitcherWerkstatt;
 
 internal record Repair(string File,string Hash,byte[] Bytes,string[] Differences);
-internal record Finding(string Title,string Summary,string[] Notes,bool Warning=false,Repair? Fix=null,Plan? Restore=null);
+internal record Finding(string Title,string Summary,string[] Notes,bool Warning=false,Repair? Fix=null,Plan? Restore=null,RadarGroup[]? RadarGroups=null)
+{
+    internal IEnumerable<string> ReportNotes => Notes.Concat((RadarGroups ?? []).Select(g=>g.Description));
+}
 internal sealed partial class Engine
 {
     internal Finding[] Inspect()
@@ -33,6 +36,13 @@ internal sealed partial class Engine
         var folders=order.Where(r=>r.Origin=="Spielordner").Select(r=>r.Name).ToHashSet(IgnoreCase);
         var active=rows.Where(r=>r.Enabled && !r.Removed).ToArray();
         Check("mods.settings",()=>SettingsCheck(ok));
+        Check("Mod-Radar",()=>{
+            var overlaps = RadarCompare(rows);
+            var summary = overlaps.Length > 0 ? overlaps.Length + (overlaps.Length==1 ? L(" gemeinsame Funktion"," shared feature"," 项共同功能") : L(" gemeinsame Funktionen"," shared features"," 项共同功能")) :
+                RadarRuleCount == 0 ? L("Noch keine verifizierten Regeln","No verified rules yet","尚无已验证规则") :
+                L("Keine bestätigten Überschneidungen","No confirmed overlaps","无已确认重叠");
+            return new("",summary,overlaps.Length==0?[]:[L("Vergleicht vorhandene Funktionen unabhängig von ihrem aktuellen Schalterzustand.","Compares provided features regardless of their current toggle state.","比较已提供的功能，不受当前开关状态影响。")],overlaps.Length>0,RadarGroups:RadarGroup.Group(overlaps));
+        });
         Check(L("Dateivollständigkeit","File completeness","文件完整性"),()=>FileCheck());
         Check(L("Mod-Ordner","Mod folders","模组目录"),()=>{
             var missing=active.Where(r=>r.Receipt==null).SelectMany(r=>r.Folders).Where(f=>!f.StartsWith('~') && !Directory.Exists(SafePath(locations.Game,"mods/"+f))).Distinct(IgnoreCase).ToArray();
