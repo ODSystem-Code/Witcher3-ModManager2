@@ -57,6 +57,75 @@ internal sealed partial class Engine
         new("bin/config/r4game/user_config_matrix/pc/AllQuestMarkersOnMapRemaster.xml","9ecc522436921bb3860e5a47990cbe1985f720cc7d7d924f2efeefb5b1deee28")
     ],"All Quest Markers on Map Remaster");
 
+    private static readonly RadarVariant AgCharacter = AgTravel with
+    {
+        Files = [..AgTravel.Files,
+            new("mods/modAlmightyGeralt/content/scripts/local/ag_character.ws","1698d91e385736ddaf2ab543ffcb108021823dd54866db59f793f4758913f2e2")]
+    };
+    private static readonly RadarVariant NoFall = new(8621,"2.1.1",
+    [
+        new("mods/modno_fall_damage/content/scripts/annotation/noFallDamage.ws","8fe80c6847dcbc7db42ca9842b54cab6ac5296df3f8347f2883bb258ec15f12f"),
+        new("mods/modno_fall_damage/content/info.json","8701616f82a50ba59b8e6a4809aff4f0af5458925709c0201bcbe6936a1cd069")
+    ],"PERFECT No Fall Damage");
+    private static readonly RadarVariant CheatHealth = new(13153,"1.1",
+    [
+        new("mods/modGeraltCheats/content/scripts/local/cheatHealth.ws","3092035c04a32eca56eb2a1b7fde4fa315efb9a71e999578497a71d94ecfa4e5")
+    ],"Geralt Cheats");
+    private static readonly RadarVariant CheatStamina = new(13153,"1.1",
+    [
+        new("mods/modGeraltCheats/content/scripts/local/cheatStamina.ws","0eb6b828c053f570e009e0ba2c6c247244eb8ab0abccc53e6ebdcf1bbdaa7b4f")
+    ],"Geralt Cheats");
+    private static readonly RadarVariant CheatToxicity = new(13153,"1.1",
+    [
+        new("mods/modGeraltCheats/content/scripts/local/cheatToxicity.ws","0f6b7e2d46ac5d1a5cdf0d42ba72ee82de9f21a852b895086ad20ab31e99d63e")
+    ],"Geralt Cheats");
+    private static readonly RadarVariant HealthRegen = new(15637,"1",
+    [
+        new("Mods/modHealthRegen/content/scripts/local/modHealthRegen.ws","6410dfe9c3393803d6db20f904553618c187ebe836e7f4f3be7b414ef70a8a12"),
+        new("bin/config/r4game/user_config_matrix/pc/modHealthRegen.xml","c9b8485b06d64ad6c2e9507146f07389450b7de02ac18730901f77956ab00d73")
+    ],"Custom Health Regenaration");
+    private static readonly RadarVariant HorseStamina = new(13303,"1.1.0",
+    [
+        new("mods/modInfiniteHorseStamina/content/scripts/local/modInfiniteHorseStamina.ws","2fd0b86d561cee79eb3670b1d486a95fa78324296c6eb43c6d379b0099f44bea"),
+        new("bin/config/r4game/user_config_matrix/pc/modInfiniteHorseStamina.xml","d2fab8b764ad888da555265a26507fa7c468a3721c2540011c18380734ecbf0f"),
+        new("bin/config/base/modInfiniteHorseStamina.ini","1a24d3fd6086c487ee4cd82695c37174092be8deb6c16e912798a5568d9683a2")
+    ],"Infinite Horse Stamina");
+    private static readonly RadarVariant GodFall = new(7249,"V54",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+        new("mods/modGodMode/content/scripts/game/explorations/exploration_movement_system/exploration_substates/explorationStateLand.ws","7d46e9d52169621c3dc5958c9b4035dcb013473f28108ca550ea4f069382f6cd")
+    ],"God Mode – Play How You Want To");
+    private static readonly RadarVariant GodStamina = new(7249,"V54",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+        new("mods/modGodMode/content/scripts/game/gameplay/ability/PlayerAbilityManager.ws","9c55a0384b2c801694b5868f77716f6093e5147e6d659e0935a6037613c07540")
+    ],"God Mode – Play How You Want To");
+    private static readonly RadarVariant GodHealth = new(7249,"V54",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+        new("mods/modGodMode/content/scripts/game/gameplay/ability/PlayerAbilityManager.ws","9c55a0384b2c801694b5868f77716f6093e5147e6d659e0935a6037613c07540"),
+        new("mods/modGodMode/content/scripts/game/gameplay/damage/damageManagerProcessor.ws","edd4bf81e321a352e05f9ea08ade709b24a52ed4b67998ad3e58975d41477c1b"),
+        new("mods/modGodMode/content/scripts/game/player/player.ws","1ec71984cc4293d3e12606b38655a87e94a2abcf2384061eb77b0fb9431620de")
+    ],"God Mode – Play How You Want To");
+    private static readonly RadarVariant GodToxicity = new(7249,"V54",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+        new("mods/modGodMode/content/scripts/game/gameplay/ability/PlayerAbilityManager.ws","9c55a0384b2c801694b5868f77716f6093e5147e6d659e0935a6037613c07540"),
+        new("mods/modGodMode/content/scripts/game/gameplay/effects/effects/drain/toxicity.ws","b8276efe440770e9dbae2c7c52d3e904ac30ce0ccf7a403c0be62f260334355e"),
+        new("mods/modGodMode/content/scripts/game/player/playerWitcher.ws","da587c3ba8207a0c081ebb11735a5d76cfca87db110521d770e861dcdc3617b3")
+    ],"God Mode – Play How You Want To");
+    private static readonly RadarVariant GodAir = new(7249,"V54",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+        new("mods/modGodMode/content/scripts/game/gameplay/effects/effects/drain/airDrain.ws","f6dfcd618bbd3f9e1f398d0b47c97e2c5b67add5c5f94d533611934ee3428e15"),
+        new("mods/modGodMode/content/scripts/game/gameplay/effects/effects/drain/airDrainDiving.ws","4b7ccc7530c28fec9f0f8a1d440284f42cf7349c4e1766b9d15fa0f756129af4")
+    ],"God Mode – Play How You Want To");
+
     private static readonly RadarRule[] VerifiedRadarRules =
     [
         new(AgTravel, FastTravelNg,
@@ -93,7 +162,126 @@ internal sealed partial class Engine
             "普通探索时传送到自定义地图标记。",
             "Almighty Geralt verwendet eine Aktion für die erste oder letzte Markierung; All Quest Markers on Map Remaster erlaubt die Auswahl über die Karte. Einschränkungen unterscheiden sich. Kein vollständiger Ersatz und kein Spieltest.",
             "Almighty Geralt uses an action for the first or last marker; All Quest Markers on Map Remaster allows selection from the map. Restrictions differ. Not a full replacement or game test.",
-            "Almighty Geralt 对第一个或最后一个标记执行传送操作；All Quest Markers on Map Remaster 可在地图上选择标记。限制不同。并非完全替代，也未经游戏测试。")
+            "Almighty Geralt 对第一个或最后一个标记执行传送操作；All Quest Markers on Map Remaster 可在地图上选择标记。限制不同。并非完全替代，也未经游戏测试。"),
+        new(AgCharacter, NoFall,
+            "Kein Fallschaden nach gewöhnlichen Stürzen für Geralt.",
+            "No fall damage after ordinary falls for Geralt.",
+            "杰洛特普通坠落时不受伤害。",
+            "Almighty Geralt hat einen optionalen Schalter; PERFECT No Fall Damage verändert den Sturzschaden dauerhaft, solange das Skript installiert ist. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Almighty Geralt has an optional toggle; PERFECT No Fall Damage changes fall damage while its script is installed. Shared partial feature, not a full replacement or game test.",
+            "Almighty Geralt 提供开关；PERFECT No Fall Damage 在脚本安装期间持续修改坠落伤害。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCharacter, GodFall,
+            "Kein Fallschaden nach gewöhnlichen Stürzen für Geralt.",
+            "No fall damage after ordinary falls for Geralt.",
+            "杰洛特普通坠落时不受伤害。",
+            "Beide bieten Schalter, greifen jedoch an unterschiedlichen Stellen der Landung bzw. Schadensberechnung ein. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both offer toggles but intervene at different points in landing or damage calculation. Shared partial feature, not a full replacement or game test.",
+            "两者均有开关，但在着陆或伤害计算的不同环节生效。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(NoFall, GodFall,
+            "Kein Fallschaden nach gewöhnlichen Stürzen für Geralt.",
+            "No fall damage after ordinary falls for Geralt.",
+            "杰洛特普通坠落时不受伤害。",
+            "PERFECT No Fall Damage arbeitet ohne Schalter; God Mode bietet eine optionale Änderung der Landeberechnung. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "PERFECT No Fall Damage has no toggle; God Mode offers an optional landing-calculation change. Shared partial feature, not a full replacement or game test.",
+            "PERFECT No Fall Damage 无开关；God Mode 提供可选着陆计算修改。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCharacter, CheatStamina,
+            "Keine Ausdauerkosten für Geralt bei normalen Ausdaueraktionen (z. B. Zeichen und Sprint).",
+            "No stamina cost for Geralt during ordinary stamina actions (e.g. signs and sprinting).",
+            "杰洛特的普通耐力动作（如法印和冲刺）不消耗耐力。",
+            "Geralt Cheats blockiert den Verbrauch ohne Menüschalter und enthält auch Schwimm- und Pferdeausdauer; Almighty Geralt besitzt separate Optionen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Geralt Cheats blocks consumption without a menu toggle and includes swimming and horse stamina; Almighty Geralt has separate options. Shared partial feature, not a full replacement or game test.",
+            "Geralt Cheats 无菜单开关，并包括游泳和坐骑耐力；Almighty Geralt 提供独立选项。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCharacter, GodStamina,
+            "Keine Ausdauerkosten für Geralt bei normalen Ausdaueraktionen (z. B. Zeichen und Sprint).",
+            "No stamina cost for Geralt during ordinary stamina actions (e.g. signs and sprinting).",
+            "杰洛特的普通耐力动作（如法印和冲刺）不消耗耐力。",
+            "Almighty Geralt blockiert den Verbrauch und füllt Ausdauer nach; God Mode verändert Kosten und Verbrauch bei normalen Aktionen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Almighty Geralt blocks consumption and refills stamina; God Mode modifies costs and drain for ordinary actions. Shared partial feature, not a full replacement or game test.",
+            "Almighty Geralt 阻止消耗并补充耐力；God Mode 修改普通动作的消耗。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(CheatStamina, GodStamina,
+            "Keine Ausdauerkosten für Geralt bei normalen Ausdaueraktionen (z. B. Zeichen und Sprint).",
+            "No stamina cost for Geralt during ordinary stamina actions (e.g. signs and sprinting).",
+            "杰洛特的普通耐力动作（如法印和冲刺）不消耗耐力。",
+            "Geralt Cheats wirkt ohne Menüschalter und umfasst zusätzlich Pferde- und Schwimmausdauer; God Mode bietet eine optionale Kostenänderung. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Geralt Cheats works without a menu toggle and also covers horse and swimming stamina; God Mode offers an optional cost change. Shared partial feature, not a full replacement or game test.",
+            "Geralt Cheats 无菜单开关，还涵盖坐骑和游泳耐力；God Mode 提供可选消耗修改。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCharacter, CheatStamina,
+            "Keine Ausdauerkosten beim normalen Galopp mit dem gerittenen Pferd.",
+            "No stamina cost when galloping normally on the ridden horse.",
+            "正常骑马疾驰时不消耗坐骑耐力。",
+            "Geralt Cheats blockiert den Verbrauch für Pferde allgemein; Almighty Geralt beschränkt seine Option auf das gerittene Pferd. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Geralt Cheats blocks drain for horses generally; Almighty Geralt limits its option to the ridden horse. Shared partial feature, not a full replacement or game test.",
+            "Geralt Cheats 阻止所有马匹耐力消耗；Almighty Geralt 的选项仅针对当前坐骑。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCharacter, HorseStamina,
+            "Keine Ausdauerkosten beim normalen Galopp mit dem gerittenen Pferd.",
+            "No stamina cost when galloping normally on the ridden horse.",
+            "正常骑马疾驰时不消耗坐骑耐力。",
+            "Infinite Horse Stamina hat eine separate Rennoption; die Hinweise gelten für normalen Galopp, nicht für jedes Pferderennen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Infinite Horse Stamina has a separate racing option; the overlap is normal galloping, not every horse race. Shared partial feature, not a full replacement or game test.",
+            "Infinite Horse Stamina 有独立赛马选项；重合范围仅为普通疾驰。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(CheatStamina, HorseStamina,
+            "Keine Ausdauerkosten beim normalen Galopp mit dem gerittenen Pferd.",
+            "No stamina cost when galloping normally on the ridden horse.",
+            "正常骑马疾驰时不消耗坐骑耐力。",
+            "Geralt Cheats betrifft Pferde allgemein; Infinite Horse Stamina nur das gerittene Pferd und Rennen optional. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Geralt Cheats affects horses generally; Infinite Horse Stamina affects the ridden horse, with optional races. Shared partial feature, not a full replacement or game test.",
+            "Geralt Cheats 影响所有马匹；Infinite Horse Stamina 针对当前坐骑，赛马可选。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCharacter, HealthRegen,
+            "Automatische, einstellbare Regeneration von Geralts Lebensenergie auch im Kampf.",
+            "Automatic, configurable regeneration of Geralt's vitality, including in combat.",
+            "杰洛特的生命值可配置自动恢复，包括战斗中。",
+            "Almighty Geralt regeneriert einen Prozentsatz der maximalen Lebensenergie pro Sekunde; Custom Health Regenaration erhöht die Spielattribute um feste HP-Werte außerhalb und innerhalb des Kampfes. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Almighty Geralt regenerates a percentage of maximum vitality per second; Custom Health Regenaration adds fixed HP values to game attributes in and out of combat. Shared partial feature, not a full replacement or game test.",
+            "Almighty Geralt 每秒恢复最大生命值的百分比；Custom Health Regenaration 分别为战斗内外的游戏属性增加固定生命值。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCharacter, CheatHealth,
+            "Schutz vor gewöhnlichem Lebensenergieverlust durch Kampfschaden für Geralt.",
+            "Protection against ordinary vitality loss from combat damage for Geralt.",
+            "保护杰洛特免受普通战斗伤害造成的生命值损失。",
+            "Almighty Geralt nutzt Unverwundbarkeitsmodi; Geralt Cheats blockiert den Vitalitätsabzug ohne Menüschalter. Kein Nachweis für Schutz vor allen Todesursachen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Almighty Geralt uses invulnerability modes; Geralt Cheats blocks vitality drain without a menu toggle. Not proof against every cause of death. Shared partial feature, not a full replacement or game test.",
+            "Almighty Geralt 使用无敌模式；Geralt Cheats 无菜单开关并阻止生命值扣除。不保证所有死亡原因均可避免。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCharacter, GodHealth,
+            "Schutz vor gewöhnlichem Lebensenergieverlust durch Kampfschaden für Geralt.",
+            "Protection against ordinary vitality loss from combat damage for Geralt.",
+            "保护杰洛特免受普通战斗伤害造成的生命值损失。",
+            "Almighty Geralt nutzt Unverwundbarkeitsmodi; God Mode greift zusätzlich in Schadensverarbeitung und Lebensenergie ein. Nicht jede Todesursache ist abgedeckt. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Almighty Geralt uses invulnerability modes; God Mode also modifies damage processing and vitality. Not every cause of death is covered. Shared partial feature, not a full replacement or game test.",
+            "Almighty Geralt 使用无敌模式；God Mode 还修改伤害处理和生命值。不保证覆盖所有死亡原因。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(CheatHealth, GodHealth,
+            "Schutz vor gewöhnlichem Lebensenergieverlust durch Kampfschaden für Geralt.",
+            "Protection against ordinary vitality loss from combat damage for Geralt.",
+            "保护杰洛特免受普通战斗伤害造成的生命值损失。",
+            "Geralt Cheats blockiert direkten Vitalitätsabzug; God Mode verändert Schadensverarbeitung und Vitalität optional. Keine Garantie gegen alle Todesursachen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Geralt Cheats blocks direct vitality drain; God Mode optionally changes damage processing and vitality. No guarantee against every cause of death. Shared partial feature, not a full replacement or game test.",
+            "Geralt Cheats 阻止直接生命值扣除；God Mode 可选修改伤害处理与生命值。不保证所有死亡原因。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCharacter, CheatToxicity,
+            "Tränke und Absude können ohne zusätzliche Toxizität genutzt werden.",
+            "Potions and decoctions can be used without additional toxicity.",
+            "使用魔药和煎药时可不增加毒性。",
+            "Almighty Geralt verändert die Trinkprüfung und Toxizitätswerte; Geralt Cheats verhindert die Erhöhung ohne Menüschalter. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Almighty Geralt changes drinking checks and toxicity values; Geralt Cheats blocks increases without a menu toggle. Shared partial feature, not a full replacement or game test.",
+            "Almighty Geralt 修改饮用检查和毒性数值；Geralt Cheats 无菜单开关并阻止毒性增加。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCharacter, GodToxicity,
+            "Tränke und Absude können ohne zusätzliche Toxizität genutzt werden.",
+            "Potions and decoctions can be used without additional toxicity.",
+            "使用魔药和煎药时可不增加毒性。",
+            "God Mode kann den Toxizitätswert auf 0 % setzen; Almighty Geralt verhindert die Erhöhung beim Trinken. Andere Toxizitätsmechanismen unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "God Mode can set toxicity to 0%; Almighty Geralt prevents increases when drinking. Other toxicity mechanisms differ. Shared partial feature, not a full replacement or game test.",
+            "God Mode 可将毒性设为 0%；Almighty Geralt 阻止饮用时毒性增加。其他毒性机制不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(CheatToxicity, GodToxicity,
+            "Tränke und Absude können ohne zusätzliche Toxizität genutzt werden.",
+            "Potions and decoctions can be used without additional toxicity.",
+            "使用魔药和煎药时可不增加毒性。",
+            "Geralt Cheats blockiert den Anstieg; God Mode kann Toxizität optional auf 0 % festsetzen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Geralt Cheats blocks increases; God Mode can optionally set toxicity to 0%. Shared partial feature, not a full replacement or game test.",
+            "Geralt Cheats 阻止毒性增加；God Mode 可选择将毒性固定为 0%。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCharacter, GodAir,
+            "Kein Luftverbrauch beim gewöhnlichen Tauchen.",
+            "No air consumption during ordinary diving.",
+            "普通潜水时不消耗空气。",
+            "Almighty Geralt füllt Luft bei Bedarf nach; God Mode unterbindet den Abzug im Taucheffekt. Andere Gefahren sind nicht Teil des Hinweises. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Almighty Geralt refills air when needed; God Mode blocks drain in the diving effect. Other hazards are not covered by this notice. Shared partial feature, not a full replacement or game test.",
+            "Almighty Geralt 按需补充空气；God Mode 阻止潜水效果中的消耗。此提示不涵盖其他危险。 仅为共同的部分功能，不代表完全替代或游戏测试。")
     ];
     internal static int RadarRuleCount => VerifiedRadarRules.Length;
 
@@ -165,11 +353,20 @@ internal sealed partial class Engine
     internal RadarOverlap[] RadarCompare(ModRow[] rows, Receipt? incoming = null, RadarRule[]? rules = null)
     {
         var results = new List<RadarOverlap>();
+        // Keep evidence scoped to this comparison; never reuse stale results across scans.
+        var installedProofs = new Dictionary<(ModRow, RadarVariant), bool>();
+        bool HasProof(ModRow row, RadarVariant variant)
+        {
+            var key = (row, variant);
+            if (!installedProofs.TryGetValue(key, out var verified))
+                installedProofs[key] = verified = VerifiedInstalled(row, variant);
+            return verified;
+        }
         foreach (var rule in rules ?? VerifiedRadarRules)
         {
             if (rule.Left.NexusId == rule.Right.NexusId) continue;
-            var left = rows.Where(r => VerifiedInstalled(r,rule.Left)).Take(2).ToArray();
-            var right = rows.Where(r => VerifiedInstalled(r,rule.Right)).Take(2).ToArray();
+            var left = rows.Where(r => HasProof(r,rule.Left)).Take(2).ToArray();
+            var right = rows.Where(r => HasProof(r,rule.Right)).Take(2).ToArray();
             string? first = null, second = null, installed = null;
             if (incoming is null)
             {

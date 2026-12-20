@@ -85,3 +85,24 @@ Als Nächstes sollen Originalarchive eigenständiger Mods für folgende im AG-Me
 - Freischalten von Schnellreise-Wegweisern
 
 Diese Liste ist ausschließlich eine Recherchepriorität, keine veröffentlichte Erkennungsregel. Ein Eintrag wird erst in das Radar aufgenommen, wenn die gemeinsame Funktion auch in der anderen konkreten Mod-Version anhand ihrer Dateien belegt ist.
+
+## Test 4 – Leben, Ausdauer und Fallschaden
+
+Die folgenden konkreten Originalarchive wurden ausgewertet: PERFECT No Fall Damage (8621, 2.1.1), Geralt Cheats (13153, 1.1), Infinite Horse Stamina (13303, 1.1.0), Custom Health Regenaration (15637, 1) und God Mode – Play How You Want To (7249, V54). Es werden nur die belegten Teilfunktionen gemeldet; der Umfang aller anderen Module bleibt ungeprüft.
+
+| Teilfunktion | Verglichene Implementierungen | Regeln |
+| --- | --- | --- |
+| Normaler Fallschaden | AG, PERFECT No Fall Damage, God Mode | 3 |
+| Normale Ausdaueraktionen | AG, Geralt Cheats, God Mode | 3 |
+| Pferdeausdauer beim normalen Galopp | AG, Geralt Cheats, Infinite Horse Stamina | 3 |
+| Einstellbare Lebensregeneration auch im Kampf | AG, Custom Health Regenaration | 1 |
+| Schutz vor gewöhnlichem Kampfschaden | AG, Geralt Cheats, God Mode | 3 |
+| Tränke und Absude ohne zusätzliche Toxizität | AG, Geralt Cheats, God Mode (0 % einstellbar) | 3 |
+| Kein Luftverbrauch beim gewöhnlichen Tauchen | AG, God Mode | 1 |
+
+AG = Almighty Geralt 2.0. Insgesamt 17 neue Paarregeln, 22 mit den bisherigen Karten- und Reiseregeln. Die folgenden Grenzen sind bewusst berücksichtigt:
+- Das modulare Geralt-Cheats-Archiv enthält unabhängige Skripte. Fehlende oder geänderte Einzeldateien schließen nur die zugehörigen Regeln aus. Ausdauer von Pferd und Geralt im selben Skript wird getrennt gemeldet.
+- Custom Health Regenaration verändert feste Regenerationsattribute; AG berechnet die Heilung als Anteil der maximalen Vitalität. Kein Anspruch auf identische Regenerationsraten.
+- God Mode verwendet zur Pferdeausdauer einen HUD-Pfad; die Unabhängigkeit von der Anzeige ist nicht belegt. Daher noch keine Regel dafür. Die deklarierte Regenerationsvariable allein belegt keine implementierte automatische Lebensregeneration. Geralt Cheats besitzt eine Luftabzug-Funktion, deren Abdeckung beim Tauchen noch nicht hinreichend belegt ist. Deshalb keine Luftregel dafür.
+- Die weiteren Funktionen von God Mode sowie die Gegenstandsoptionen von Geralt Cheats bleiben bis zum gezielten Skriptvergleich offen.
+- Exakte Signaturen stehen in `ModRadar.cs`; DNA der Originaldateien wird nur als SHA-256 und Pfad veröffentlicht, keine fremden Originalskripte. Die Prüfung belegt Funktionalität im Skript, keinen Spieltest.

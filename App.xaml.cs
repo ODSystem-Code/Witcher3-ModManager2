@@ -272,7 +272,7 @@ internal static class Test
         Check(engine.RadarCompare([rowA,rowB],rules:[rule]).Single().Description.Contains("Testunterschied"),"Unterschiede fehlen im Hinweis.");
         var secondRule = rule with { German="Zweite Testfunktion", English="Second test feature", Chinese="第二项测试功能" };
         Check(engine.RadarCompare([rowA,rowB],rules:[rule,secondRule]).Length==2,"Mehrere gemeinsame Funktionen wurden nicht getrennt erkannt.");
-        Check(Engine.RadarRuleCount == 5,"Verifizierte Paarregeln fehlen oder ungeprüfte Regeln sind aktiv.");
+        Check(Engine.RadarRuleCount == 22,"Verifizierte Paarregeln fehlen oder ungeprüfte Regeln sind aktiv.");
         Check(Count(rowA with {Version="1.1"},rowB)==0,"Falsche Version erkannt.");
         Check(Count(rowA with {Nexus="https://www.nexusmods.com/witcher3/mods/900003"},rowB)==0,"Falsche Nexus-ID erkannt.");
         Check(Count(rowA with {Removed=true},rowB)==0,"Deinstallierte Mod wurde als vorhanden angezeigt.");
@@ -302,6 +302,18 @@ internal static class Test
         Check(engine.RadarCompare([rowA],incoming with {Version="2.1"},[rule]).Length==0,"Unbekannte Archivversion gemeldet.");
         Check(engine.RadarCompare([rowB],new Receipt("fixture","Alpha",true,[new(pa,Hash(pa)),new(menu,Hash(menu))],rowA.Nexus,rowA.Version),[rule]).Length==1,
             "Gemeinsame optionale Archivfunktion wurde nicht erkannt.");
+        // A modular archive can omit one feature file without hiding the other.
+        const string extraFile = "mods/modBeta/content/scripts/extra.ws";
+        var betaExtra = beta with { Files=[new(extraFile,Hash(extraFile))] };
+        var modularRule = secondRule with { Right=betaExtra };
+        Check(engine.RadarCompare([rowA,rowB],rules:[rule,modularRule]).Length==1,"Fehlendes optionales Skript erzeugt einen Hinweis.");
+        Check(engine.RadarCompare([rowA],incoming,[rule,modularRule]).Length==1,"Fehlende optionale Archivfunktion wurde gemeldet.");
+        File.WriteAllText(PathFor(extraFile),extraFile);
+        Check(engine.RadarCompare([rowA,rowB],rules:[rule,modularRule]).Length==2,"Zusätzliches Funktionsskript wurde nicht erkannt.");
+        var fullArchive = incoming with { Files=[new(pb,Hash(pb)),new(extraFile,Hash(extraFile))] };
+        Check(engine.RadarCompare([rowA],fullArchive,[rule,modularRule]).Length==2,"Modulares Archiv verliert bestätigte Teilfunktionen.");
+        File.Delete(PathFor(extraFile));
+        Check(engine.RadarCompare([rowA,rowB],rules:[rule,modularRule]).Length==1,"Frühere Dateiprüfung wurde nach Änderung wiederverwendet.");
         Check(engine.RadarCompare([rowA,rowB]).Length==0,"Testregel wurde als öffentliche Regel ausgeliefert.");
     }
 
