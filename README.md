@@ -1,5 +1,7 @@
 # The Witcher 3 ModManager²
 
+**Quellcode: 0.4.7c · Carbon Forge** – optische Überarbeitung ohne Funktionsänderungen.
+
 **[Windows-Version 0.4.7 herunterladen](https://github.com/ODSystem-Code/Witcher3-ModManager2/releases/download/v0.4.7/Witcher3-ModManager2-v0.4.7-Windows.zip)** · [Änderungen](CHANGELOG.md) · [Support](README.txt)
 
 Verwalte Mods für The Witcher 3 auf Windows. Prüfe Archive vor der Installation, ändere die Ladereihenfolge und finde heraus, welche Mod einen Fehler auslöst.
@@ -14,6 +16,8 @@ Für die Nexus-Abfrage kannst du optional einen API-Schlüssel hinterlegen. Ein 
 
 ## Fehler eingrenzen
 
+Die Screenshots zeigen die bisherige Farbgestaltung; die Funktionen sind in 0.4.7c unverändert.
+
 | Hexersinne | Systemprüfung |
 | --- | --- |
 | [![Geführter Mod-Test](docs/hexersinne.png)](docs/hexersinne.png) | [![Prüfung der Installation](docs/systempruefung.png)](docs/systempruefung.png) |
@@ -22,6 +26,8 @@ Für die Nexus-Abfrage kannst du optional einen API-Schlüssel hinterlegen. Ein 
 **Wichtig für Testläufe** – Pausiere den Test in Hexersinne, um den vorherigen Zustand wiederherzustellen. Beim bloßen Schließen bleibt die Testauswahl aktiv.
 
 ## English
+
+**Source: 0.4.7c · Carbon Forge** – visual refresh only; the existing Windows download is 0.4.7.
 
 [Download for Windows](https://github.com/ODSystem-Code/Witcher3-ModManager2/releases/download/v0.4.7/Witcher3-ModManager2-v0.4.7-Windows.zip) and extract the entire ZIP. Install the .NET 10 Desktop Runtime for Windows x64 and run **The Witcher3 ModManager².exe**. Check your game path before managing mods. The archive includes German, English and Simplified Chinese guides.
 
@@ -33,6 +39,6 @@ Mit dem .NET 10 SDK unter Windows im Projektordner ausführen. Der Ordner `patch
 dotnet publish WitcherWerkstatt.csproj --configfile NuGet.Config -c Release -o .\publish
 ```
 
-Der lokale Build startet über `publish\WitcherWerkstatt.exe`.
+Der lokale Build startet über `publish\WitcherWerkstatt.exe` und zeigt die Produktversion **0.4.7c** an. Die technische Assembly-Version bleibt 0.4.7.
 
 SHA-256 des Windows-ZIP: siehe [Release v0.4.7](https://github.com/ODSystem-Code/Witcher3-ModManager2/releases/tag/v0.4.7).

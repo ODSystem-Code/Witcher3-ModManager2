@@ -234,7 +234,7 @@ public partial class MainWindow
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, $"https://api.nexusmods.com/v1/games/witcher3/mods/{id}.json");
         request.Headers.Add("apikey", key);
-        var versionNumber = typeof(MainWindow).Assembly.GetName().Version!.ToString(3);
+        var versionNumber = App.DisplayVersion;
         request.Headers.UserAgent.ParseAdd($"WitcherWerkstatt/{versionNumber}");
 
         using var response = await client.SendAsync(request, token);

@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.4.7c – Carbon Forge (Color)
+
+Reine Designanpassung: Schwarz, Signalgelb und Kupfer; vorhandene Typografie, Anordnung und Wolfsmedaillon bleiben erhalten. Die linke Spalte ist bis 260 px, die rechte bis 380 px breit (bei schmaleren Fenstern bleiben die bisherigen Mindestbreiten erhalten). Das Vorschaubild ist 150 px hoch. Hexersinne, Systemprüfung und Fensterrahmen nutzen dieselbe Farbpalette. Die Funktionen und die numerische Assembly-Version 0.4.7 bleiben unverändert; die sichtbare Produktversion trägt das Suffix c für Color.
+
 ## 0.4.7
 
 Deinstallierte Mods können nach Bestätigung endgültig aus der Bibliothek entfernt werden. Bis dahin bleibt die Wiederherstellung möglich. Gemeinsame Dateien und Redux-Verwaltungsdaten werden beim endgültigen Entfernen nicht verändert.

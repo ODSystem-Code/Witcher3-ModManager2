@@ -37,6 +37,7 @@ public partial class MainWindow
         var soft=(Brush)Resources["Soft"];
         var ink=(Brush)Resources["Ink"];
         var copper=(Brush)Resources["Copper"];
+        var yellow=(Brush)Resources["Yellow"];
         var green=(Brush)Resources["Green"];
         var panel=(Brush)Resources["Panel"];
         var root=new DockPanel{Background=(Brush)Resources["Ground"]};
@@ -52,7 +53,7 @@ public partial class MainWindow
         var issues=findings.Count(f=>f.Warning);
         var head=new DockPanel{Margin=new Thickness(24,22,24,17)};
         Dock(head,System.Windows.Controls.Dock.Top);
-        var indicator=Text(issues==0?L("Keine Hinweise","No alerts","无提示"):issues+L(" zu prüfen"," to review"," 项待检查"),issues>0?copper:green,15);
+        var indicator=Text(issues==0?L("Keine Hinweise","No alerts","无提示"):issues+L(" zu prüfen"," to review"," 项待检查"),issues>0?yellow:green,15);
         DockPanel.SetDock(indicator,System.Windows.Controls.Dock.Right);
         head.Children.Add(indicator);
         var title=Text(HealthTitle,ink,28);
@@ -134,15 +135,15 @@ public partial class MainWindow
         foreach(var f in findings.OrderByDescending(f=>f.Warning))
         {
             var card=new Border{Margin=new Thickness(0,0,0,5),CornerRadius=new CornerRadius(7),BorderThickness=new Thickness(1),
-                BorderBrush=f.Warning?new SolidColorBrush(Color.FromRgb(105,75,47)):(Brush)Resources["Edge"],Background=panel};
+                BorderBrush=f.Warning?copper:(Brush)Resources["Edge"],Background=panel};
             var body=new StackPanel();card.Child=body;
             var inner=new StackPanel{Margin=new Thickness(39,0,16,14),Visibility=Visibility.Collapsed};
             var row=new DockPanel{LastChildFill=true};
             bool expandable=f.Notes.Length>0||f.Fix!=null;
-            var marker=Text(f.Warning?"!":"·",f.Warning?copper:soft,17);marker.Width=24;
+            var marker=Text(f.Warning?"!":"·",f.Warning?yellow:soft,17);marker.Width=24;
             row.Children.Add(marker);
             var arrow=Text(expandable?"＋":"",soft);arrow.Width=22;DockPanel.SetDock(arrow,System.Windows.Controls.Dock.Right);row.Children.Add(arrow);
-            var summary=Text(f.Summary,f.Warning?copper:soft);summary.Margin=new Thickness(8,0,12,0);
+            var summary=Text(f.Summary,f.Warning?yellow:soft);summary.Margin=new Thickness(8,0,12,0);
             DockPanel.SetDock(summary,System.Windows.Controls.Dock.Right);row.Children.Add(summary);
             var label=Text(f.Title,ink,14);label.FontWeight=FontWeights.SemiBold;row.Children.Add(label);
             var button=Btn("",()=>{bool open=inner.Visibility==Visibility.Visible;inner.Visibility=open?Visibility.Collapsed:Visibility.Visible;arrow.Text=open?"＋":"−";});
