@@ -1,6 +1,6 @@
 # The Witcher 3 ModManager²
 
-**Quellcode: 0.4.8 Test 9 · Carbon Forge und Mod-Radar** – Testzweig, stabile Veröffentlichung siehe unten.
+**Quellcode: 0.4.8 Test 10 · Carbon Forge und Mod-Radar** – Testzweig, stabile Veröffentlichung siehe unten.
 
 **[Windows-Version 0.4.7 herunterladen](https://github.com/ODSystem-Code/Witcher3-ModManager2/releases/download/v0.4.7/Witcher3-ModManager2-v0.4.7-Windows.zip)** · [Änderungen](CHANGELOG.md) · [Support](README.txt)
 
@@ -27,7 +27,7 @@ Die Screenshots zeigen die bisherige Farbgestaltung. Die Testversion vereint Car
 
 ## English
 
-**Source: 0.4.8 Test 9 · Carbon Forge and Mod Radar** – test branch; existing stable Windows download below.
+**Source: 0.4.8 Test 10 · Carbon Forge and Mod Radar** – test branch; existing stable Windows download below.
 
 [Download for Windows](https://github.com/ODSystem-Code/Witcher3-ModManager2/releases/download/v0.4.7/Witcher3-ModManager2-v0.4.7-Windows.zip) and extract the entire ZIP. Install the .NET 10 Desktop Runtime for Windows x64 and run **The Witcher3 ModManager².exe**. Check your game path before managing mods. The archive includes German, English and Simplified Chinese guides.
 
@@ -39,6 +39,6 @@ Mit dem .NET 10 SDK unter Windows im Projektordner ausführen. Der Ordner `patch
 dotnet publish WitcherWerkstatt.csproj --configfile NuGet.Config -c Release -o .\publish
 ```
 
-Der lokale Build startet über `publish\WitcherWerkstatt.exe` und zeigt die Produktversion **0.4.8-test.9** an. Die technische Assembly-Version ist 0.4.8.
+Der lokale Build startet über `publish\WitcherWerkstatt.exe` und zeigt die Produktversion **0.4.8-test.10** an. Die technische Assembly-Version ist 0.4.8.
 
 SHA-256 des Windows-ZIP: siehe [Release v0.4.7](https://github.com/ODSystem-Code/Witcher3-ModManager2/releases/tag/v0.4.7).

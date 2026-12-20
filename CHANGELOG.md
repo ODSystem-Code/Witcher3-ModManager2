@@ -1,6 +1,6 @@
 # Änderungen
 
-## 0.4.8 (Test 9)
+## 0.4.8 (Test 10)
 
 Mod-Radar: versions- und dateigeprüfte gemeinsame Funktionen in Systemprüfung und Installationsvorschau. Erste Regel: bestätigte Schnellreise-Kernfunktion von Almighty Geralt 2.0 und Fast Travel Anywhere NG 1.0.2 unabhängig vom aktuellen Schnellreise-Schalter. Zusätzliche Schutzprüfungen werden ausdrücklich genannt. Die Installationsvorschau zeigt, in welcher vorhandenen Mod die Funktion bereits enthalten ist.
 
@@ -17,6 +17,8 @@ Test 7: Auto Take All – Remastered 5.0.2 nach Bytecodeanalyse freigegeben. Elf
 Test 8: 15 neue Vergleichsregeln für Tränke, Absude, Bomben, Öle, Armbrustbolzen, Nachladeanimation, Rezeptmengen und Sammelreparatur. Insgesamt 73 Regeln für 28 gemeinsame Teilfunktionen in 14 Mod-Versionen. Unterschiedliche Verbrauchsmechanismen und Sonderfälle werden ausdrücklich abgegrenzt. Carbon Forge bleibt erhalten.
 
 Test 9: Mod-Radar übersichtlicher dargestellt. Systemprüfung und Installationsvorschau gruppieren bestätigte Funktionen je Mod-Paar, heben Funktionsnamen hervor und zeigen die beiden Nexus-Links je Paar nur einmal an. Textberichte enthalten weiterhin alle Details und Quell-URLs. Die 73 Vergleichsregeln bleiben unverändert.
+
+Test 10: Sechs neue Regeln für Händlergeld, Preisfaktoren, Rückgabe von Runen/Glyphen und Preise für Zerlegen, Sockel und Verbesserungsentfernung. Die Sammelreparatur-Regel aus Test 8 wurde nach Prüfung der tatsächlichen Abrechnung in God Mode zurückgezogen. Nun 78 Regeln für 33 Teilfunktionen, unverändert 14 Mod-Versionen. Einzel- und Sammelreparatur bleiben offen. Carbon Forge und Gruppierung unverändert.
 
 ## 0.4.7c – Carbon Forge (Color)
 

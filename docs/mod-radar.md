@@ -169,3 +169,14 @@ Die bereits vorliegenden Originalarchive von Almighty Geralt 2.0, Geralt Cheats 
 ## Test 9 – Darstellung
 
 Die Ausgabe gruppiert Ergebnisse nach Mod-Paar einschließlich Versionsbezeichnung und Quellen; die Reihenfolge der beiden Quellen ist für die Gruppierung unerheblich. Bei der Installationsvorschau bleibt auch der bereits vorhandene Anbieter eindeutig. Jede Funktion mit ihrem eigenen Hinweis bleibt sichtbar. Quellen erscheinen einmal je Paar als anklickbare Nexus-Links; der Textbericht enthält die vollständigen URLs. Die Systemprüfung zeigt die Anzahl gemeinsamer Funktionen. Die Erkennung, Fingerabdrücke und alle 73 Regeln aus Test 8 bleiben unverändert. Die Installationsvorschau bleibt schreibgeschützt und die Installation freiwillig.
+
+## Test 10 – Händler und Schmiededienste
+
+Almighty Geralt 2.0 und God Mode V54: sechs neue Regeln, eine zurückgezogen (78 Paarregeln, 33 Teilfunktionen, 14 Mod-Versionen). Originaldateien und Konfigurationen werden per SHA-256 geprüft.
+
+- Händlergeld: beide erhöhen den Geldbestand beim Gespräch auf einen konfigurierbaren Mindestbetrag, mit unterschiedlichen Ausschlüssen. God Mode schließt Inventare mit Alchemisten-Tag aus, AG prüft endliche Kassen. Keine Gleichsetzung der Sortimentsfunktionen.
+- Preise: AG multipliziert GetMerchantPriceModifier; God Mode skaliert die tatsächlichen GiveItem-/ReceiveItem-Preise und hat separate Faktoren und Basispreisoption. Gemeinsame prozentuale Preisänderung, keine identische Preisformel.
+- Rückgabe von Verbesserungen: AG speichert vor der Aktion die Verbesserungsnamen und fügt sie danach hinzu. God Mode fügt im Entfernungspfad die ausgelesenen Verbesserungen hinzu. Gebühren sind separat.
+- Zerlegen, Sockel hinzufügen, Verbesserungen entfernen: beide setzen das jeweilige actionPrice-Feld (beim Zerlegen auch Stapelpreis) auf null. AG setzt zusätzlich den Aktionsparameter auf null. God Modes üblicher Bestätigungs-/Abrechnungspfad übernimmt den übergebenen Preis ohne Neuberechnung; der Hinweis ist auf diese Preisfunktion im normalen Schmiedemenü begrenzt, kein Spieltest aller Sondermenüs.
+
+Korrektur: Sammelreparatur aus Test 8 ist nicht mehr aktiv. God Mode setzt zwar den Preis der Bestätigung auf null, berechnet in RepairAll aber den Gesamtpreis erneut über die unveränderte GetTotalRepairCost-Funktion und zieht ihn ab. Darum keine bestätigte kostenlose Sammelreparatur; Einzelreparatur bleibt ebenfalls offen. Automatischer Schrottverkauf und Sortimentsauffüllung werden erst nach Vergleich weiterer Originalarchive freigegeben. Keine fremden Originalskripte veröffentlicht.

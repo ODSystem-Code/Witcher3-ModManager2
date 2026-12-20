@@ -279,13 +279,52 @@ internal sealed partial class Engine
        
             new("mods/modGodMode/content/scripts/game/gameplay/alchemy/alchemyManager.ws","ebbdf203b189fd2b106a4da44afbd6db18cf835bc09ddd86c70d0609e5a75a17")]
     };
-    private static readonly RadarVariant GodRepair = GodFall with
+    private static readonly RadarVariant GodBlacksmith = GodFall with
     {
         Files = [
         new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
         new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
        
             new("mods/modGodMode/content/scripts/game/gui/menus/blacksmithMenu.ws","a4af9894b201c33a0bcce1f1e205e885d42b630acdc717e62d8a0de26b060b37")]
+    };
+    private static readonly RadarVariant GodMerchantMoney = GodFall with
+    {
+        Files = [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+            new("mods/modGodMode/content/scripts/game/npc/merchantNPC.ws","75da6c1853cb437c5e4b0acb0eb531ab28fe3bdb666df031cb4fe7f884daef4b")]
+    };
+    private static readonly RadarVariant GodMerchantPrices = GodFall with
+    {
+        Files = [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+            new("mods/modGodMode/content/scripts/game/components/inventoryComponent.ws","93aeb608934790fff7dbc1c22f5159fe57c6a768d8d405c45b6d9fff605e44d3"),
+            new("mods/modGodMode/content/scripts/game/gui/_old/components/guiShopInventoryComponent.ws","6d3f4a00cb0f5fe4af4459d2c9182142898313d9876452107162e97d05330850")]
+    };
+    private static readonly RadarVariant GodDismantle = GodFall with
+    {
+        Files = [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+            new("mods/modGodMode/content/scripts/game/gui/menus/blacksmithMenu.ws","a4af9894b201c33a0bcce1f1e205e885d42b630acdc717e62d8a0de26b060b37"),
+            new("mods/modGodMode/content/scripts/game/gui/_old/components/guiDisassembleInventoryComponent.ws","eb1244e249417aceff78414955d74d48348a2b9cd005b89cfc7c640f9dfacc21")]
+    };
+    private static readonly RadarVariant GodAddSockets = GodFall with
+    {
+        Files = [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+            new("mods/modGodMode/content/scripts/game/gui/menus/blacksmithMenu.ws","a4af9894b201c33a0bcce1f1e205e885d42b630acdc717e62d8a0de26b060b37"),
+            new("mods/modGodMode/content/scripts/game/gui/_old/components/guiAddSocketsInventoryComponent.ws","a4e5419560beaec1c406f1a0eed42344d168aa0acecbc329f3f7291e2db5ef2d")]
+    };
+    private static readonly RadarVariant GodRuneRemoval = GodFall with
+    {
+        Files = [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+            new("mods/modGodMode/content/scripts/game/gui/menus/blacksmithMenu.ws","a4af9894b201c33a0bcce1f1e205e885d42b630acdc717e62d8a0de26b060b37"),
+            new("mods/modGodMode/content/scripts/game/gui/_old/components/guiSocketsInventoryComponent.ws","077bcdc94231ae95b6424cb1e4124d330962ef792d7aed38e89d0ed68da3c7a8")]
     };
     private static readonly RadarVariant AgCraft = AgTravel with
     {
@@ -806,13 +845,48 @@ internal sealed partial class Engine
             "Beide setzen Rezeptmengen auf null; bei Aufwertung bestehender Alchemiegegenstände sind abweichende Verbrauchspfade möglich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
             "Both zero recipe quantities; upgrading existing alchemy items can involve different consumption paths. Shared partial feature, not a full replacement or game test.",
             "两者将配方数量归零；升级已有炼金物品可能经过不同消耗流程。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
-        new(AgCraft, GodRepair,
-            "Alle reparierbaren Ausrüstungsgegenstände beim Schmied gesammelt ohne Reparaturgebühr reparieren.",
-            "Repair all repairable equipment at a smith in one action without a repair fee.",
-            "在铁匠处一次免费修理所有可修理装备。",
-            "Beide setzen die Gesamtgebühr für die Sammelreparatur auf null. Andere Schmiededienste und Einzelreparaturen sind nicht Teil dieser Regel. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
-            "Both zero the total fee for bulk repair. Other smith services and individual repairs are not covered. Shared partial feature, not a full replacement or game test.",
-            "两者将批量修理总费用归零。不涉及其他铁匠服务及单件修理。 仅为共同的部分功能，不代表完全替代或游戏测试。")
+        new(AgCraft, GodMerchantMoney,
+            "Kronenvorrat gewöhnlicher Händler beim Gespräch auf einen einstellbaren Mindestbetrag auffüllen.",
+            "Top up ordinary merchants' crowns to a configurable minimum when starting a conversation.",
+            "与普通商人交谈时将其金币补充至可配置的最低金额。",
+            "AG prüft Spielerinteraktion und endliche Händlerkasse; God Mode nimmt Alchemisten mit einem bestimmten Inventar-Tag aus und rechnet in Tausenderbeträgen. Sortiment und Wiederauffüllzeiten sind nicht Teil der Regel. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG checks player interaction and finite merchant funds; God Mode excludes alchemists with a particular inventory tag and uses amounts in thousands. Stock and restocking intervals are not covered. Shared partial feature, not a full replacement or game test.",
+            "AG 检查玩家交互及有限商人资金；God Mode 排除带特定库存标签的炼金商人，按千计算。此规则不涵盖商品或补货间隔。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCraft, GodMerchantPrices,
+            "Normale Händlerpreise prozentual verändern.",
+            "Adjust ordinary merchant prices by a percentage.",
+            "按百分比调整普通商人价格。",
+            "AG multipliziert den Händler-Preismodifikator mit einem gemeinsamen Faktor. God Mode skaliert normale Kauf- und Verkaufstransaktionen separat und bietet eine zusätzliche Basispreisoption. Die Preisberechnung und Werte müssen nicht übereinstimmen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG multiplies the merchant price modifier by a shared factor. God Mode scales normal buy and sell transactions independently and offers an additional base-price option. Price calculations and amounts need not match. Shared partial feature, not a full replacement or game test.",
+            "AG 对商人价格修正使用统一倍率；God Mode 分别缩放普通买卖交易，并提供基础价格选项。计算和实际金额不一定相同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCraft, GodBlacksmith,
+            "Runen und Glyphen beim Entfernen von Verbesserungen ins Spielerinventar zurückgeben.",
+            "Return runes and glyphs to the player inventory when removing upgrades.",
+            "移除强化时将符文和铭文返还玩家物品栏。",
+            "Beide geben die zuvor ermittelten Verbesserungsgegenstände ins Inventar zurück. Unterschiedliche Gebühren und andere Arten der Entfernung bleiben unberührt. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both return the identified enhancement items to the inventory. Different fees and other removal methods are not covered. Shared partial feature, not a full replacement or game test.",
+            "两者均将已识别的强化物品返还物品栏。不涵盖不同费用或其他移除方式。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCraft, GodDismantle,
+            "Preis für das gewöhnliche Zerlegen beim Schmied auf null setzen.",
+            "Set the price of ordinary dismantling at a smith to zero.",
+            "将铁匠处普通分解价格设为零。",
+            "Beide setzen den Einzel- und Stapelpreis im Schmiedemenü auf null. AG nullt zusätzlich den Aktionsparameter; God Mode verwendet den übergebenen Preis bei der Abrechnung. Sondermenüs sind nicht geprüft. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both zero the single and stack prices in the smith menu. AG also zeros the action parameter; God Mode uses the supplied price in settlement. Special menus are not verified. Shared partial feature, not a full replacement or game test.",
+            "两者均将铁匠菜单的单件及堆叠价格归零。AG 还将操作参数归零；God Mode 按传入价格结算。未验证特殊菜单。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCraft, GodAddSockets,
+            "Preis für das Hinzufügen eines normalen Ausrüstungssockels beim Schmied auf null setzen.",
+            "Set the fee for adding an ordinary equipment socket at a smith to zero.",
+            "将铁匠处添加普通装备插槽的费用设为零。",
+            "Beide nullen den Menüpreis. AG nullt zusätzlich den Aktionsparameter; God Mode verwendet den übergebenen Preis beim Abbuchen. Kein Aufheben von Sockelgrenzen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both zero the menu price. AG also zeros the action parameter; God Mode uses the supplied price when charging. Socket limits are not removed by this feature. Shared partial feature, not a full replacement or game test.",
+            "两者均将菜单价格归零。AG 还将操作参数归零；God Mode 按传入金额扣费。此功能不解除插槽上限。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCraft, GodRuneRemoval,
+            "Preis für das gewöhnliche Entfernen von Ausrüstungsverbesserungen beim Schmied auf null setzen.",
+            "Set the fee for ordinary equipment-upgrade removal at a smith to zero.",
+            "将铁匠处普通装备强化移除费用设为零。",
+            "Beide nullen den Menüpreis. AG nullt zusätzlich den Aktionsparameter; God Mode verwendet den übergebenen Preis beim Abbuchen. Das Zurückerhalten der Verbesserungen ist eine eigene Funktion. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both zero the menu price. AG also zeros the action parameter; God Mode uses the supplied price when charging. Returning upgrades is a separate feature. Shared partial feature, not a full replacement or game test.",
+            "两者均将菜单价格归零。AG 还将操作参数归零；God Mode 按传入金额扣费。返还强化物品是独立功能。 仅为共同的部分功能，不代表完全替代或游戏测试。")
     ];
     internal static int RadarRuleCount => VerifiedRadarRules.Length;
 
