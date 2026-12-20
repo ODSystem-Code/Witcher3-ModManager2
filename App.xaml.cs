@@ -319,6 +319,25 @@ internal static class Test
             "Gruppierte Installationsvorschau verliert Informationen oder ist editierbar.");
         Check(preview.Document.Blocks.OfType<System.Windows.Documents.Paragraph>().SelectMany(p=>p.Inlines.OfType<System.Windows.Documents.Hyperlink>()).Count()==2,
             "Installationsvorschau zeigt Quellen nicht einmal pro Paar.");
+        var noMatch = new Plan("Paket installieren", [], RadarOverlaps: [], RadarCheckAttempted: true);
+        foreach (var (language, empty, unavailable) in new[]
+        {
+            ("de", "Keine bestätigten gemeinsamen Funktionen gefunden", "Prüfung nicht abgeschlossen"),
+            ("en", "No confirmed shared features found", "Check could not be completed"),
+            ("zh-CN", "未发现已确认的共同功能", "未能完成检查")
+        })
+        {
+            window.SetLanguage(language, false);
+            Check(window.RadarImportStatus(noMatch)?.Contains(empty)==true,
+                "Leeres Radar-Ergebnis fehlt oder ist nicht übersetzt.");
+            Check(window.RadarImportStatus(noMatch with { RadarOverlaps = null })?.Contains(unavailable)==true,
+                "Nicht abgeschlossene Radar-Prüfung wurde als leerer Treffer gemeldet.");
+            Check(window.RadarImportStatus(noMatch with { RadarOverlaps = [first] }) is null,
+                "Zusätzliche Statusmeldung trotz bestätigter Funktionen.");
+            Check(window.RadarImportStatus(new Plan("Paket deinstallieren", [])) is null,
+                "Radar-Meldung bei Aktion ohne Prüfung.");
+        }
+        window.SetLanguage("de", false);
     }
 
     public static string RunRadar(string output)
@@ -419,6 +438,12 @@ internal static class Test
             Check(Engine.MapArchive(z).Single().Destination == "mods/modStashFromGlossary/content/scripts/local/example.ws",
                 "Mod-Ordner ohne mods-Präfix wurde falsch zugeordnet.");
         Check(engine.RadarCompare([rowA,rowB]).Length==0,"Testregel wurde als öffentliche Regel ausgeliefert.");
+        var unknown = Path.Combine(root,"Radar-fixture-unknown.zip");
+        Archive(unknown, ("mods/modRadarUnknown/content/scripts/local/unknown.ws", "fixture"));
+        var installPlan = engine.ImportArchive(unknown);
+        Check(installPlan.RadarCheckAttempted && installPlan.RadarOverlaps is { Length: 0 },
+            "Installationsplan ohne bekannte Funktionen trägt kein abgeschlossenes leeres Radar-Ergebnis.");
+        Check(!Directory.Exists(PathFor("mods/modRadarUnknown")), "Radar-Vorschau installiert Dateien.");
     }
 
     public static string RunExisting(string output)

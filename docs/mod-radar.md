@@ -191,3 +191,7 @@ Originalarchive: Customizable Merchant Prices (15188, 1.3), Moderately Rich Merc
 - Auto Sell Junk: lokaler Read-only-Parser auf Basis der MIT-lizenzierten W3ModWorkbench-Parserlogik (siehe Test 7). 134 Namen, 23 Funktionskörper bis Tabellenende vollständig dekodiert; alle berechneten Instruktionsgrößen stimmen. Initialisierung, Inventarlistener, Filter, Moduswahl und SellItem (RemoveItem/AddMoney) bzw. RecycleItem (AddAnItem/RemoveItem) nachgewiesen. Vergleich mit AGs automatischer Warteschlangen-/Inventarscan-Verarbeitung (2 Regeln). AG zerlegt kostenlos, ASJ prüft Kosten und Reserve; Unterschiede in Filter und Preisbasis bleiben sichtbar. Kein Questerfolg oder Spielkompatibilität behauptet.
 
 Die Archivpfade und SHA-256-Werte werden exakt geprüft; Moderately Rich Merchants beginnt im Mod-Ordner ohne mods-Präfix und wird wie normale Mod-Archive zugeordnet. 7z-Inhalt lokal gelesen. Keine fremden Dateien veröffentlicht. Keine Spieltests.
+
+## Test 12 – Status bei der Installationsvorschau
+
+Auch eine abgeschlossene Prüfung ohne bestätigte gemeinsame Funktionen wird angezeigt. Die Meldung weist auf die begrenzte Abdeckung hin; sie ist keine Aussage über Konfliktfreiheit. Eine nicht abgeschlossene Prüfung erscheint als eigener Status. Bestehende positive Hinweise bleiben unverändert; die 91 Regeln und die Dateiprüfungen ändern sich nicht. Bei Aktionen ohne Radar-Vergleich (z. B. Deinstallation oder Update) wird kein solcher Status angezeigt.

@@ -1128,9 +1128,9 @@ internal sealed partial class Engine
         return results.Distinct().ToArray();
     }
 
-    private RadarOverlap[] RadarForImport(Receipt incoming)
+    private RadarOverlap[]? RadarForImport(Receipt incoming)
     {
-        if (RadarRuleCount == 0) return [];
+        if (RadarRuleCount == 0) return null;
         try
         {
             var (rows, _) = Scan();
@@ -1139,7 +1139,8 @@ internal sealed partial class Engine
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or System.Xml.XmlException or ArgumentException)
         {
             // Radar is advisory and never blocks installation on missing evidence.
-            return [];
+            // Null distinguishes an unavailable check from a successful empty comparison.
+            return null;
         }
     }
 }

@@ -1,5 +1,5 @@
 THE WITCHER 3 MODMANAGER²
-Version 0.4.8 (Test 11 · Carbon Forge) · ODSystem
+Version 0.4.8 (Test 12 · Carbon Forge) · ODSystem
 For The Witcher 3: Wild Hunt – Remastered on Windows
 
 
@@ -29,7 +29,7 @@ The ModManager² is an independent tool from ODSystem.
 
 
 THE WITCHER 3 MODMANAGER²
-Version 0.4.8 (Test 11 · Carbon Forge) · ODSystem
+Version 0.4.8 (Test 12 · Carbon Forge) · ODSystem
 Für The Witcher 3: Wild Hunt – Remastered unter Windows
 
 

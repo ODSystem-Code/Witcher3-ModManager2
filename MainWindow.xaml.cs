@@ -428,6 +428,18 @@ public partial class MainWindow : Window
         return window;
     }
 
+    internal string? RadarImportStatus(Plan plan)
+    {
+        if (!plan.RadarCheckAttempted || plan.RadarOverlaps is { Length: > 0 }) return null;
+        return plan.RadarOverlaps is null
+            ? L("Mod-Radar: Prüfung nicht abgeschlossen. Die Installation bleibt deine Entscheidung.",
+                "Mod Radar: Check could not be completed. You decide whether to install.",
+                "模组雷达：未能完成检查。是否安装由你决定。")
+            : L("Mod-Radar: Keine bestätigten gemeinsamen Funktionen gefunden. Nicht alle Mods und Funktionen sind erfasst; mögliche Konflikte sind damit nicht ausgeschlossen.",
+                "Mod Radar: No confirmed shared features found. Not all mods and features are covered; possible conflicts are not ruled out.",
+                "模组雷达：未发现已确认的共同功能。并非所有模组和功能均已收录，仍可能存在冲突。");
+    }
+
     private Plan? Confirm(Plan plan, string? question = null, string? action = null, string? selection = null, Window? owner = null)
     {
         var window = Dialog(question ?? plan.Title, plan.RemoveShared is null ? 770 : 820, 490);
@@ -521,7 +533,19 @@ public partial class MainWindow : Window
                     "The listed features are already available, regardless of activation. Other features may differ. You decide whether to install.",
                     "下列功能已经存在，无论是否启用。其他功能可能不同。是否安装由你决定。"),preview.Text));
         else
+        {
+            if (RadarImportStatus(plan) is { } status)
+            {
+                var radarStatus = new TextBlock
+                {
+                    Text = status, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12),
+                    Foreground = plan.RadarOverlaps is null ? (Brush)Resources["Copper"] : (Brush)Resources["Ink"]
+                };
+                DockPanel.SetDock(radarStatus, Dock.Top);
+                layout.Children.Add(radarStatus);
+            }
             layout.Children.Add(preview);
+        }
         window.Content = layout;
         return window.ShowDialog() == true ? selectedPlan : null;
     }
