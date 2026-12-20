@@ -314,7 +314,7 @@ internal static class Test
         Check(engine.RadarCompare([rowA,rowB],rules:[rule]).Single().Description.Contains("Testunterschied"),"Unterschiede fehlen im Hinweis.");
         var secondRule = rule with { German="Zweite Testfunktion", English="Second test feature", Chinese="第二项测试功能" };
         Check(engine.RadarCompare([rowA,rowB],rules:[rule,secondRule]).Length==2,"Mehrere gemeinsame Funktionen wurden nicht getrennt erkannt.");
-        Check(Engine.RadarRuleCount == 58,"Verifizierte Paarregeln fehlen oder ungeprüfte Regeln sind aktiv.");
+        Check(Engine.RadarRuleCount == 73,"Verifizierte Paarregeln fehlen oder ungeprüfte Regeln sind aktiv.");
         Check(Count(rowA with {Version="1.1"},rowB)==0,"Falsche Version erkannt.");
         Check(Count(rowA with {Nexus="https://www.nexusmods.com/witcher3/mods/900003"},rowB)==0,"Falsche Nexus-ID erkannt.");
         Check(Count(rowA with {Removed=true},rowB)==0,"Deinstallierte Mod wurde als vorhanden angezeigt.");

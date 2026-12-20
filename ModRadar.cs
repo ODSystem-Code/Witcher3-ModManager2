@@ -223,6 +223,83 @@ internal sealed partial class Engine
         new("bin/config/r4game/user_config_matrix/pc/modAutoTakeAll.xml","583a38808c819745b46a10fb3597da2adad0b831a78f2f462397ceab3ede7e91")
     ],"Auto Take All – Remastered");
 
+    private static readonly RadarVariant GodPotion = GodFall with
+    {
+        Files = [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+       
+            new("mods/modGodMode/content/scripts/game/player/playerWitcher.ws","da587c3ba8207a0c081ebb11735a5d76cfca87db110521d770e861dcdc3617b3")]
+    };
+    private static readonly RadarVariant GodBomb = GodFall with
+    {
+        Files = [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+       
+            new("mods/modGodMode/content/scripts/game/gameplay/items/throwables/petards/petard.ws","b8bd9c9ae0395d21983664e1551ec158429059a8b2ccaa66fe9bffe5b754a0a2")]
+    };
+    private static readonly RadarVariant GodOil = GodFall with
+    {
+        Files = [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+       
+            new("mods/modGodMode/content/scripts/game/player/r4Player.ws","57f506a5ce06843d7fcbabf88eac51e06331fe02b8cb3055a6aee504a73eab61")]
+    };
+    private static readonly RadarVariant GodBolt = GodFall with
+    {
+        Files = [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+       
+            new("mods/modGodMode/content/scripts/game/projectile/playerBoltProjectile.ws","9361c2ff9cdb0df286b8146af4ae4cf3461051260e9e105c7bac22ce190d0ae3")]
+    };
+    private static readonly RadarVariant GodReload = GodFall with
+    {
+        Files = [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+       
+            new("mods/modGodMode/content/scripts/game/gameplay/items/rangedWeapons/rangedWeapon.ws","03c132eab369c5374ac2a0091ca7990884ea7e144ee7295166815f672bd76a73")]
+    };
+    private static readonly RadarVariant GodCraft = GodFall with
+    {
+        Files = [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+       
+            new("mods/modGodMode/content/scripts/game/gameplay/crafting/craftingManager.ws","f33144ae3c7e01335bb5dfe55605d10afa2cda9f14a43fd23c31aa168007f638")]
+    };
+    private static readonly RadarVariant GodAlchemy = GodFall with
+    {
+        Files = [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+       
+            new("mods/modGodMode/content/scripts/game/gameplay/alchemy/alchemyManager.ws","ebbdf203b189fd2b106a4da44afbd6db18cf835bc09ddd86c70d0609e5a75a17")]
+    };
+    private static readonly RadarVariant GodRepair = GodFall with
+    {
+        Files = [
+        new("bin/config/r4game/user_config_matrix/pc/modGodModeGUI.xml","975b349c7a98a55339c98adedbc82daaca79b3054ab6741b57e52922f59a29c1"),
+        new("mods/modGodMode/content/scripts/mod/modGodModeConfig.ws","483e563e22911592fe27fc8c1265335ed6f7ae74125c43be7946853111839da9"),
+       
+            new("mods/modGodMode/content/scripts/game/gui/menus/blacksmithMenu.ws","a4af9894b201c33a0bcce1f1e205e885d42b630acdc717e62d8a0de26b060b37")]
+    };
+    private static readonly RadarVariant AgCraft = AgTravel with
+    {
+        Files = [..AgTravel.Files,
+            new("mods/modAlmightyGeralt/content/scripts/local/ag_crafttrade.ws","d40e0a33c2af45866d219430383f638ebffa197243ec2e099e23cdccf68726d6")]
+    };
+    private static readonly RadarVariant AgReload = AgTravel with
+    {
+        Files = [..AgTravel.Files,
+            new("mods/modAlmightyGeralt/content/scripts/local/ag_combat.ws","4f00489e497200fd8bf556d70249cc79183a5686a0d8b85a0c1f2450b1ddcc04")]
+    };
+    private static readonly RadarVariant CheatItems = new(13153,"1.1",
+    [new("mods/modGeraltCheats/content/scripts/local/cheatItems.ws","6a24e732b438dbc79c85b0ca2223d0d73d2c9c1f3d4e048a7b468cdf646a72fc")],"Geralt Cheats");
+
     private static readonly RadarRule[] VerifiedRadarRules =
     [
         new(AgTravel, FastTravelNg,
@@ -630,7 +707,112 @@ internal sealed partial class Engine
             "通过一次操作收取附近普通容器中的战利品。",
             "Auto Take All hat eine optionale Hotkey-Sammelfunktion für Quellen im Modus Convenient; Bedienung und Regeln können abweichen. Auto Take All setzt zusätzlich Shared Utils voraus; dessen Installation wird hier nicht geprüft. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
             "Auto Take All has an optional hotkey sweep for sources in Convenient mode; operation and rules may differ. Auto Take All also requires Shared Utils; its installation is not checked here. Shared partial feature, not a full replacement or game test.",
-            "Auto Take All 为 Convenient 模式来源提供可选快捷键收集；操作和规则可能不同。 Auto Take All 还需要 Shared Utils；此处不检查其安装情况。仅为共同的部分功能，不代表完全替代或游戏测试。")
+            "Auto Take All 为 Convenient 模式来源提供可选快捷键收集；操作和规则可能不同。 Auto Take All 还需要 Shared Utils；此处不检查其安装情况。仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgItems, CheatItems,
+            "Tränke verlieren bei normaler Benutzung keine Ladungen.",
+            "Potions do not lose charges during normal use.",
+            "正常饮用药水时不消耗次数。",
+            "AG füllt auch bereits verbrauchte Ladungen auf; Geralt Cheats unterbindet den Ladungsabzug allgemein. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG also refills depleted charges; Geralt Cheats prevents charge removal generally. Shared partial feature, not a full replacement or game test.",
+            "AG 还会补充已消耗次数；Geralt Cheats 普遍阻止次数扣除。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgItems, GodPotion,
+            "Tränke verlieren bei normaler Benutzung keine Ladungen.",
+            "Potions do not lose charges during normal use.",
+            "正常饮用药水时不消耗次数。",
+            "AG füllt auch bereits verbrauchte Ladungen auf; God Mode überspringt den Abzug beim Trinken. Toxizitätsprüfungen sind davon getrennt. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG also refills depleted charges; God Mode skips the deduction when drinking. Toxicity checks are separate. Shared partial feature, not a full replacement or game test.",
+            "AG 还会补充已消耗次数；God Mode 跳过饮用时扣除。毒性检查另算。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(CheatItems, GodPotion,
+            "Tränke verlieren bei normaler Benutzung keine Ladungen.",
+            "Potions do not lose charges during normal use.",
+            "正常饮用药水时不消耗次数。",
+            "Geralt Cheats blockiert den allgemeinen Ladungsabzug; God Mode überspringt ihn beim Trinken. Toxizitätsprüfungen bleiben getrennt. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Geralt Cheats blocks general charge removal; God Mode skips it when drinking. Toxicity checks are separate. Shared partial feature, not a full replacement or game test.",
+            "Geralt Cheats 阻止通用次数扣除；God Mode 跳过饮用时扣除。毒性检查另算。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgItems, CheatItems,
+            "Absude verlieren bei normaler Benutzung keine Ladungen.",
+            "Decoctions do not lose charges during normal use.",
+            "正常饮用煎药时不消耗次数。",
+            "AG erfasst Absude ausdrücklich als Mutagen-Tränke und füllt Ladungen nach; Geralt Cheats blockiert den allgemeinen Ladungsabzug. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG explicitly handles decoctions as mutagen potions and refills charges; Geralt Cheats blocks general charge removal. Shared partial feature, not a full replacement or game test.",
+            "AG 明确处理突变煎药并补充次数；Geralt Cheats 阻止通用次数扣除。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgItems, GodPotion,
+            "Absude verlieren bei normaler Benutzung keine Ladungen.",
+            "Decoctions do not lose charges during normal use.",
+            "正常饮用煎药时不消耗次数。",
+            "God Mode nutzt denselben Trinkpfad für Mutagen-Tränke; AG füllt zusätzlich Ladungen auf. Die Toxizität ist eine eigene Funktion. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "God Mode uses the same drinking path for mutagen potions; AG also refills charges. Toxicity is a separate feature. Shared partial feature, not a full replacement or game test.",
+            "God Mode 对突变煎药使用同一饮用流程；AG 还会补充次数。毒性是独立功能。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(CheatItems, GodPotion,
+            "Absude verlieren bei normaler Benutzung keine Ladungen.",
+            "Decoctions do not lose charges during normal use.",
+            "正常饮用煎药时不消耗次数。",
+            "God Mode überspringt den Abzug im gemeinsamen Trinkpfad; Geralt Cheats blockiert ihn allgemein. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "God Mode skips the deduction in the shared drinking path; Geralt Cheats blocks it generally. Shared partial feature, not a full replacement or game test.",
+            "God Mode 跳过共用饮用流程的扣除；Geralt Cheats 普遍阻止扣除。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgItems, CheatItems,
+            "Normale Hexerbomben verlieren beim Werfen keine Ladungen.",
+            "Ordinary witcher bombs do not lose charges when thrown.",
+            "普通猎魔人炸弹投掷时不消耗次数。",
+            "AG füllt auch verbrauchte Ladungen wieder auf; Geralt Cheats blockiert den allgemeinen Ladungsabzug. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG also refills spent charges; Geralt Cheats blocks general charge removal. Shared partial feature, not a full replacement or game test.",
+            "AG 还会补充已消耗次数；Geralt Cheats 阻止通用次数扣除。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgItems, GodBomb,
+            "Normale Hexerbomben verlieren beim Werfen keine Ladungen.",
+            "Ordinary witcher bombs do not lose charges when thrown.",
+            "普通猎魔人炸弹投掷时不消耗次数。",
+            "God Mode überspringt einen größeren Teil des Wurfpfads; AG füllt zusätzlich Ladungen auf. Abklingzeit und Nestverhalten können abweichen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "God Mode skips a larger part of the throwing path; AG also refills charges. Cooldown and nest behavior may differ. Shared partial feature, not a full replacement or game test.",
+            "God Mode 跳过投掷流程的较大部分；AG 还会补充次数。冷却与巢穴行为可能不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(CheatItems, GodBomb,
+            "Normale Hexerbomben verlieren beim Werfen keine Ladungen.",
+            "Ordinary witcher bombs do not lose charges when thrown.",
+            "普通猎魔人炸弹投掷时不消耗次数。",
+            "Geralt Cheats blockiert den Ladungsabzug; God Mode überspringt einen größeren Teil des Wurfpfads. Abklingzeit und Nestverhalten können abweichen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Geralt Cheats blocks charge removal; God Mode skips a larger part of the throwing path. Cooldown and nest behavior may differ. Shared partial feature, not a full replacement or game test.",
+            "Geralt Cheats 阻止次数扣除；God Mode 跳过投掷流程的较大部分。冷却与巢穴行为可能不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgItems, GodOil,
+            "Aufgetragene Schwertöle verlieren bei normalen Treffern keine Ladungen.",
+            "Applied blade oils do not lose charges on ordinary hits.",
+            "涂在剑上的剑油在普通命中时不消耗次数。",
+            "AG blockiert den Ladungsabzug am Öleffekt; God Mode überspringt die Abnahme beim Schwerttreffer. Automatisches Auftragen ist nicht Teil dieser Regel. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG blocks charge removal on the oil effect; God Mode skips the deduction on sword hits. Automatic application is not covered. Shared partial feature, not a full replacement or game test.",
+            "AG 阻止剑油效果次数扣除；God Mode 跳过剑命中时的扣除。不涉及自动涂油。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(CheatItems, GodBolt,
+            "Verbrauch normaler Armbrustbolzen beim regulären Schuss verhindern.",
+            "Prevent consumption of ordinary crossbow bolts during regular shots.",
+            "普通射击时阻止弩箭消耗。",
+            "Geralt Cheats setzt kurzzeitig den vorhandenen Debug-Fakt; God Mode überspringt die Entnahme direkt. AG füllt dagegen den Vorrat nach und ist hier nicht enthalten. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Geralt Cheats briefly sets the existing debug fact; God Mode skips removal directly. AG instead refills the stack and is not included here. Shared partial feature, not a full replacement or game test.",
+            "Geralt Cheats 短暂设置已有调试标记；God Mode 直接跳过扣除。AG 则补充库存，因此不在此规则中。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgReload, GodReload,
+            "Die Nachladeanimation der Armbrust bei normalen Schüssen überspringen.",
+            "Skip the crossbow reload animation during regular shots.",
+            "普通射击时跳过弩的装填动画。",
+            "Beide überspringen die Nachladeanimation im gleichen Skriptpfad. Unbegrenzte Munition ist eine eigene Funktion. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both skip the reload animation in the same script path. Unlimited ammunition is a separate feature. Shared partial feature, not a full replacement or game test.",
+            "两者在同一脚本流程跳过装填动画。无限弹药是独立功能。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCraft, GodCraft,
+            "Materialanforderungen gewöhnlicher Schmiede-Baupläne auf null setzen.",
+            "Set material requirements of ordinary crafting diagrams to zero.",
+            "将普通锻造图纸所需材料数量设为零。",
+            "Beide setzen die Rezeptmengen auf null. Andere Voraussetzungen und Sonderfälle bei der Herstellung bleiben möglich; Gebühren sind davon getrennt. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both zero the recipe quantities. Other requirements and special crafting cases may remain; fees are separate. Shared partial feature, not a full replacement or game test.",
+            "两者将图纸材料数量归零。仍可能有其他要求及特殊制作情形；费用另算。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCraft, GodAlchemy,
+            "Zutatenanforderungen gewöhnlicher Alchemierezepte auf null setzen.",
+            "Set ingredient requirements of ordinary alchemy recipes to zero.",
+            "将普通炼金配方所需材料数量设为零。",
+            "Beide setzen Rezeptmengen auf null; bei Aufwertung bestehender Alchemiegegenstände sind abweichende Verbrauchspfade möglich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both zero recipe quantities; upgrading existing alchemy items can involve different consumption paths. Shared partial feature, not a full replacement or game test.",
+            "两者将配方数量归零；升级已有炼金物品可能经过不同消耗流程。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCraft, GodRepair,
+            "Alle reparierbaren Ausrüstungsgegenstände beim Schmied gesammelt ohne Reparaturgebühr reparieren.",
+            "Repair all repairable equipment at a smith in one action without a repair fee.",
+            "在铁匠处一次免费修理所有可修理装备。",
+            "Beide setzen die Gesamtgebühr für die Sammelreparatur auf null. Andere Schmiededienste und Einzelreparaturen sind nicht Teil dieser Regel. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both zero the total fee for bulk repair. Other smith services and individual repairs are not covered. Shared partial feature, not a full replacement or game test.",
+            "两者将批量修理总费用归零。不涉及其他铁匠服务及单件修理。 仅为共同的部分功能，不代表完全替代或游戏测试。")
     ];
     internal static int RadarRuleCount => VerifiedRadarRules.Length;
 

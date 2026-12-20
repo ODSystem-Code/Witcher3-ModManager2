@@ -146,3 +146,22 @@ Die Aufrufketten belegen die Initialisierung des automatischen Sammlers, die Aus
 | Nahe Beute per Aktion | AG, Seamless | 2 |
 
 Insgesamt 58 Regeln, 19 gemeinsame Teilfunktionen, 14 geprüfte Mod-Versionen. Unterschiede in Filtern, Reichweite, Bedienung und Schutzregeln bleiben bestehen; Nester und Pferdelager sind nicht als gemeinsame Funktion freigegeben. Auto Take All benötigt laut Installationsanleitung Shared Utils (Nexus 12997); dessen Installation wird vom Radar nicht geprüft und der Hinweis nennt diese Voraussetzung. Kein Spiel- oder Kompatibilitätstest. Geänderte oder fehlende Prüfdateien erzeugen keinen Hinweis. Es werden nur eigene Belegzusammenfassungen und SHA-256-Fingerabdrücke veröffentlicht, keine fremden Originaldateien oder dekodierten Skripte.
+
+
+## Test 8 – Verbrauch und Handwerk
+
+Die bereits vorliegenden Originalarchive von Almighty Geralt 2.0, Geralt Cheats 1.1 und God Mode V54 wurden für weitere Funktionen verglichen. AG-Skripte sind UTF-16LE-kodiert; Hashes beziehen sich auf die unveränderten Archivbytes. Die Regeln sind nach Teilfunktionen getrennt, insbesondere Tränke, Absude und Bomben, und prüfen die jeweils relevanten Funktionsdateien samt Konfigurationsdateien (Geralt Cheats: unabhängiges cheatItems-Skript).
+
+| Gemeinsame Teilfunktion | Verglichene Implementierungen | Neue Paarregeln |
+| --- | --- | --- |
+| Trankladungen bei Benutzung nicht abziehen | AG, Geralt Cheats, God Mode | 3 |
+| Absudladungen bei Benutzung nicht abziehen | AG, Geralt Cheats, God Mode | 3 |
+| Bombenladungen beim normalen Wurf nicht abziehen | AG, Geralt Cheats, God Mode | 3 |
+| Schwertölladungen bei normalen Treffern nicht abziehen | AG, God Mode | 1 |
+| Normale Armbrustbolzen beim Schuss nicht verbrauchen | Geralt Cheats, God Mode | 1 |
+| Nachladeanimation überspringen | AG, God Mode | 1 |
+| Rezeptmengen von Schmiede-Bauplänen nullsetzen | AG, God Mode | 1 |
+| Zutatenmengen gewöhnlicher Alchemierezepte nullsetzen | AG, God Mode | 1 |
+| Gebühren für Sammelreparatur beim Schmied nullsetzen | AG, God Mode | 1 |
+
+15 neue Regeln, insgesamt 73 Regeln, 28 gemeinsame Teilfunktionen, unverändert 14 konkrete Mod-Versionen. Die Nachweise: AG ag_items.ws blockiert Ladungsabzug für die jeweiligen Kategorien und füllt Ladungen bei Abfrage nach; God Mode playerWitcher.ws (einschließlich Mutagenpfad) und petard.ws überspringen Ladungsabzug im jeweiligen Verbrauchspfad. Geralt Cheats cheatItems.ws blockiert den allgemeinen Singleton-Abzug; der Bolzenpfad setzt den Debug-Fakt, dessen Prüfung in God Mode playerBoltProjectile.ws nachgewiesen ist. AG füllt Bolzen periodisch auf und wird bewusst nicht bei der Regel für verhinderten Verbrauch aufgeführt. AG ag_items.ws und God Mode r4Player.ws verhindern Ölladungsabnahme; ag_combat.ws und rangedWeapon.ws unterdrücken dieselbe Reload-Animation. Die Rezeptmengen werden in ag_crafttrade.ws und den jeweiligen craftingManager/alchemyManager-Skripten auf null geändert. Die Sammelreparaturgebühr wird in AG über GetTotalRepairCost und in God Mode über OnRepairAllItems auf null gesetzt. Keine Aussage über alle Spezialrezepte, andere Gebühren, einzelne Reparaturen, Nester, Haltbarkeit, Verbrauch von Nahrung oder vollständige Austauschbarkeit. AGs gebündelte Schalter und God Modes Einzelschalter ändern nicht den vorhandenen Funktionsumfang. Keine Spielprüfung; nur bestätigter gemeinsamer Skriptpfad. Originalskripte werden nicht veröffentlicht.

@@ -1,6 +1,6 @@
 # Änderungen
 
-## 0.4.8 (Test 7)
+## 0.4.8 (Test 8)
 
 Mod-Radar: versions- und dateigeprüfte gemeinsame Funktionen in Systemprüfung und Installationsvorschau. Erste Regel: bestätigte Schnellreise-Kernfunktion von Almighty Geralt 2.0 und Fast Travel Anywhere NG 1.0.2 unabhängig vom aktuellen Schnellreise-Schalter. Zusätzliche Schutzprüfungen werden ausdrücklich genannt. Die Installationsvorschau zeigt, in welcher vorhandenen Mod die Funktion bereits enthalten ist.
 
@@ -13,6 +13,8 @@ Test 5: Carbon Forge aus 0.4.7c vollständig übernommen; alle 22 Radar-Regeln b
 Test 6: 25 neue Paarregeln für automatische Beuteaufnahme, Kräuter, Lagertruhe, Traggewicht, Ausrüstungsstufen sowie weitere belegte Schnellreise-, Fallschaden- und Toxizitätsschaden-Überschneidungen. Insgesamt 47 Regeln und 13 Mod-Versionen. Auto Take All 5.0.2 mangels überprüfbarer Skriptquellen noch nicht freigegeben. Carbon Forge bleibt erhalten.
 
 Test 7: Auto Take All – Remastered 5.0.2 nach Bytecodeanalyse freigegeben. Elf neue Paarregeln für fünf bereits bekannte Beutefunktionen, insgesamt 58 Regeln und 14 Mod-Versionen. Shared Utils ist erforderlich; dessen Installation wird nicht geprüft. Exakte Bytecode-Fingerabdrücke werden auch im Selbsttest geprüft. Carbon Forge bleibt erhalten.
+
+Test 8: 15 neue Vergleichsregeln für Tränke, Absude, Bomben, Öle, Armbrustbolzen, Nachladeanimation, Rezeptmengen und Sammelreparatur. Insgesamt 73 Regeln für 28 gemeinsame Teilfunktionen in 14 Mod-Versionen. Unterschiedliche Verbrauchsmechanismen und Sonderfälle werden ausdrücklich abgegrenzt. Carbon Forge bleibt erhalten.
 
 ## 0.4.7c – Carbon Forge (Color)
 
