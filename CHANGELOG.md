@@ -1,6 +1,6 @@
 # Änderungen
 
-## 0.4.8 (Test 10)
+## 0.4.8 (Test 11)
 
 Mod-Radar: versions- und dateigeprüfte gemeinsame Funktionen in Systemprüfung und Installationsvorschau. Erste Regel: bestätigte Schnellreise-Kernfunktion von Almighty Geralt 2.0 und Fast Travel Anywhere NG 1.0.2 unabhängig vom aktuellen Schnellreise-Schalter. Zusätzliche Schutzprüfungen werden ausdrücklich genannt. Die Installationsvorschau zeigt, in welcher vorhandenen Mod die Funktion bereits enthalten ist.
 
@@ -19,6 +19,8 @@ Test 8: 15 neue Vergleichsregeln für Tränke, Absude, Bomben, Öle, Armbrustbol
 Test 9: Mod-Radar übersichtlicher dargestellt. Systemprüfung und Installationsvorschau gruppieren bestätigte Funktionen je Mod-Paar, heben Funktionsnamen hervor und zeigen die beiden Nexus-Links je Paar nur einmal an. Textberichte enthalten weiterhin alle Details und Quell-URLs. Die 73 Vergleichsregeln bleiben unverändert.
 
 Test 10: Sechs neue Regeln für Händlergeld, Preisfaktoren, Rückgabe von Runen/Glyphen und Preise für Zerlegen, Sockel und Verbesserungsentfernung. Die Sammelreparatur-Regel aus Test 8 wurde nach Prüfung der tatsächlichen Abrechnung in God Mode zurückgezogen. Nun 78 Regeln für 33 Teilfunktionen, unverändert 14 Mod-Versionen. Einzel- und Sammelreparatur bleiben offen. Carbon Forge und Gruppierung unverändert.
+
+Test 11: Vier Originalarchive ergänzt: Customizable Merchant Prices 1.3, Moderately Rich Merchants 1.52, Totally Free Merchant Services 1.0 und Auto Sell Junk Remastered 2.0.1 (Bytecode geprüft). 13 zusätzliche Regeln, insgesamt 91 für 38 Teilfunktionen und 18 Mod-Versionen. Sammelreparatur-Preisregel ausschließlich AG/Free Merchant Services, nicht God Mode. Carbon Forge bleibt unverändert.
 
 ## 0.4.7c – Carbon Forge (Color)
 

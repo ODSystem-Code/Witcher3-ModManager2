@@ -339,6 +339,53 @@ internal sealed partial class Engine
     private static readonly RadarVariant CheatItems = new(13153,"1.1",
     [new("mods/modGeraltCheats/content/scripts/local/cheatItems.ws","6a24e732b438dbc79c85b0ca2223d0d73d2c9c1f3d4e048a7b468cdf646a72fc")],"Geralt Cheats");
 
+    private static readonly RadarVariant MerchantPrices = new(15188,"1.3",
+    [
+        new("Mods/modMerchantPrices/content/scripts/local/merchantPrices.ws","a0bf56ca9ec7edb7ca84aa2171d536bfe83379fb40d47a4c527ec785bdf5ed62"),
+        new("Mods/modMerchantPrices/content/scripts/game/gui/_old/components/guiShopInventoryComponent.ws","98e80c86710a7a32931fe00a766dce8bbe33f2e6e42fd3a3ed9b1eede08149aa"),
+        new("bin/config/r4game/user_config_matrix/pc/modMerchantPrices.xml","43d9ea336cf9668d8ac489498e121edacf394f33e4c89134a5ac71805aef7dca")
+    ],"Customizable Merchant Prices");
+    private static readonly RadarVariant RichMerchants = new(8212,"1.52",
+    [
+        new("mods/modRicherMerchants/content/scripts/game/components/inventoryComponent.ws","52c0f46c4ea07a83674d53999cf328b18af32adfcef41c561ffe27edf1ee9592")
+    ],"Moderately Rich Merchants");
+    private static readonly RadarVariant AutoSellJunk = new(10940,"2.0.1",
+    [
+        new("mods/modAutoSellJunk/content/precompiled.rsblob","1c3add38624e417abf6aa8be72afa8515061d7a2b0e4c216116bc097ddb3e1d4"),
+        new("mods/modAutoSellJunk/content/info.json","eb7866cd4f492987aa4bdb53dc251ec32a0cf73ee6e8f326dea22c12888c6e61"),
+        new("bin/config/r4game/user_config_matrix/pc/modAutoSellJunk.xml","43ee1750c1460fdf6ba76c4f0311b9d78dae5d11ecb663434b9b77c68cbb5a16")
+    ],"Auto Sell Junk – Remastered");
+    private static readonly RadarVariant AgSellJunk = AgTravel with
+    {
+        Files = [..AgTravel.Files,
+        new("mods/modAlmightyGeralt/content/scripts/local/qol/sellJunk.ws","98fac2fb9b3d93f27f6d27f57bba35a7bdc22da9658f01990fe22b2c53925940")]
+    };
+    private static readonly RadarVariant FreeDismantle = new(15763,"1.0",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/FreeMerchantServices.xml","daf19370445ae1a2ab9e74ca9e50f7aebf176c03a0804d26c91ed9fd954108ba"),
+        new("mods/modFreeMerchantServices/content/scripts/local/FreeDismantling_Anno.ws","e49d316752fecc52467431a2b34949213d45a2d99db0652b6117bc14e7e4b7de")
+    ],"Totally Free Merchant Services");
+    private static readonly RadarVariant FreeSockets = new(15763,"1.0",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/FreeMerchantServices.xml","daf19370445ae1a2ab9e74ca9e50f7aebf176c03a0804d26c91ed9fd954108ba"),
+        new("mods/modFreeMerchantServices/content/scripts/local/FreeAddSockets_Anno.ws","01f84503e5f7d31ad8fda0b50e14f32f2ddafb539b0014a4b463d07c6de21ce2")
+    ],"Totally Free Merchant Services");
+    private static readonly RadarVariant FreeRemoval = new(15763,"1.0",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/FreeMerchantServices.xml","daf19370445ae1a2ab9e74ca9e50f7aebf176c03a0804d26c91ed9fd954108ba"),
+        new("mods/modFreeMerchantServices/content/scripts/local/FreeUpgradeRemoval_Anno.ws","2d6e3207f88704ca7fc3cc63a73efafa34b9176baf13df8c2768fe4f214a82d8")
+    ],"Totally Free Merchant Services");
+    private static readonly RadarVariant FreeRepair = new(15763,"1.0",
+    [
+        new("bin/config/r4game/user_config_matrix/pc/FreeMerchantServices.xml","daf19370445ae1a2ab9e74ca9e50f7aebf176c03a0804d26c91ed9fd954108ba"),
+        new("mods/modFreeMerchantServices/content/scripts/local/FreeRepairs_Anno.ws","a2d797b0106849e5101335c7cc1171839502ce9716d3e4a2ab7161937a74bae6")
+    ],"Totally Free Merchant Services");
+    private static readonly RadarVariant GodFunds = GodMerchantMoney with
+    {
+        Files = [..GodMerchantMoney.Files,
+            new("mods/modGodMode/content/scripts/game/components/inventoryComponent.ws","93aeb608934790fff7dbc1c22f5159fe57c6a768d8d405c45b6d9fff605e44d3")]
+    };
+
     private static readonly RadarRule[] VerifiedRadarRules =
     [
         new(AgTravel, FastTravelNg,
@@ -886,7 +933,98 @@ internal sealed partial class Engine
             "将铁匠处普通装备强化移除费用设为零。",
             "Beide nullen den Menüpreis. AG nullt zusätzlich den Aktionsparameter; God Mode verwendet den übergebenen Preis beim Abbuchen. Das Zurückerhalten der Verbesserungen ist eine eigene Funktion. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
             "Both zero the menu price. AG also zeros the action parameter; God Mode uses the supplied price when charging. Returning upgrades is a separate feature. Shared partial feature, not a full replacement or game test.",
-            "两者均将菜单价格归零。AG 还将操作参数归零；God Mode 按传入金额扣费。返还强化物品是独立功能。 仅为共同的部分功能，不代表完全替代或游戏测试。")
+            "两者均将菜单价格归零。AG 还将操作参数归零；God Mode 按传入金额扣费。返还强化物品是独立功能。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCraft, MerchantPrices,
+            "Normale Händlerpreise prozentual verändern.",
+            "Adjust ordinary merchant prices by a percentage.",
+            "按百分比调整普通商人价格。",
+            "AG verwendet einen gemeinsamen Faktor; Customizable Merchant Prices 1.3 hat separate Faktoren je Warenkategorie und Kauf/Verkauf (10–190 %). Berechnung und Preise können abweichen. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG uses a shared factor; Customizable Merchant Prices 1.3 uses separate factors per category and buy/sell (10–190%). Calculations and prices may differ. Shared partial feature, not a full replacement or game test.",
+            "AG 使用统一倍率；Customizable Merchant Prices 1.3 按类别及买卖分别设置倍率（10–190%）。计算和价格可能不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(GodMerchantPrices, MerchantPrices,
+            "Normale Händlerpreise prozentual verändern.",
+            "Adjust ordinary merchant prices by a percentage.",
+            "按百分比调整普通商人价格。",
+            "Beide skalieren tatsächliche Kauf- und Verkaufszahlungen. Customizable Merchant Prices trennt zusätzlich Kategorien und erhält Verkaufssperren; God Mode hat andere Wertebereiche. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Both scale actual purchase and sale payments. Customizable Merchant Prices also separates item categories and preserves sale restrictions; God Mode has different ranges. Shared partial feature, not a full replacement or game test.",
+            "两者均缩放实际买卖金额。Customizable Merchant Prices 还按类别区分并保留交易限制；God Mode 的范围不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCraft, FreeDismantle,
+            "Preis für das gewöhnliche Zerlegen beim Schmied auf null setzen.",
+            "Set the price of ordinary dismantling at a smith to zero.",
+            "将铁匠处普通分解价格设为零。",
+            "Free Merchant Services hat einen eigenen Schalter für Zerlegen und setzt den jeweiligen Menüpreis auf null. AG nullt auch den Aktionsparameter. Andere Dienste sind nicht Teil dieser Regel. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Free Merchant Services has a separate toggle for dismantling and zeros the relevant menu price. AG also zeros the action parameter. Other services are not covered. Shared partial feature, not a full replacement or game test.",
+            "Free Merchant Services 有分解的独立开关，将相应菜单价格归零。AG 还将操作参数归零。不涵盖其他服务。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(GodDismantle, FreeDismantle,
+            "Preis für das gewöhnliche Zerlegen beim Schmied auf null setzen.",
+            "Set the price of ordinary dismantling at a smith to zero.",
+            "将铁匠处普通分解价格设为零。",
+            "Free Merchant Services hat einen eigenen Schalter für Zerlegen und setzt den jeweiligen Menüpreis auf null. God Mode verwendet den übergebenen Preis bei der Abrechnung. Andere Dienste sind nicht Teil dieser Regel. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Free Merchant Services has a separate toggle for dismantling and zeros the relevant menu price. God Mode uses the supplied price in settlement. Other services are not covered. Shared partial feature, not a full replacement or game test.",
+            "Free Merchant Services 有分解的独立开关，将相应菜单价格归零。God Mode 按传入金额结算。不涵盖其他服务。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCraft, FreeSockets,
+            "Preis für das Hinzufügen eines normalen Ausrüstungssockels beim Schmied auf null setzen.",
+            "Set the fee for adding an ordinary equipment socket at a smith to zero.",
+            "将铁匠处添加普通装备插槽的费用设为零。",
+            "Free Merchant Services hat einen eigenen Schalter für Sockel hinzufügen und setzt den jeweiligen Menüpreis auf null. AG nullt auch den Aktionsparameter. Andere Dienste sind nicht Teil dieser Regel. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Free Merchant Services has a separate toggle for adding sockets and zeros the relevant menu price. AG also zeros the action parameter. Other services are not covered. Shared partial feature, not a full replacement or game test.",
+            "Free Merchant Services 有添加插槽的独立开关，将相应菜单价格归零。AG 还将操作参数归零。不涵盖其他服务。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(GodAddSockets, FreeSockets,
+            "Preis für das Hinzufügen eines normalen Ausrüstungssockels beim Schmied auf null setzen.",
+            "Set the fee for adding an ordinary equipment socket at a smith to zero.",
+            "将铁匠处添加普通装备插槽的费用设为零。",
+            "Free Merchant Services hat einen eigenen Schalter für Sockel hinzufügen und setzt den jeweiligen Menüpreis auf null. God Mode verwendet den übergebenen Preis bei der Abrechnung. Andere Dienste sind nicht Teil dieser Regel. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Free Merchant Services has a separate toggle for adding sockets and zeros the relevant menu price. God Mode uses the supplied price in settlement. Other services are not covered. Shared partial feature, not a full replacement or game test.",
+            "Free Merchant Services 有添加插槽的独立开关，将相应菜单价格归零。God Mode 按传入金额结算。不涵盖其他服务。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCraft, FreeRemoval,
+            "Preis für das gewöhnliche Entfernen von Ausrüstungsverbesserungen beim Schmied auf null setzen.",
+            "Set the fee for ordinary equipment-upgrade removal at a smith to zero.",
+            "将铁匠处普通装备强化移除费用设为零。",
+            "Free Merchant Services hat einen eigenen Schalter für Verbesserungen entfernen und setzt den jeweiligen Menüpreis auf null. AG nullt auch den Aktionsparameter. Andere Dienste sind nicht Teil dieser Regel. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Free Merchant Services has a separate toggle for removing upgrades and zeros the relevant menu price. AG also zeros the action parameter. Other services are not covered. Shared partial feature, not a full replacement or game test.",
+            "Free Merchant Services 有移除强化的独立开关，将相应菜单价格归零。AG 还将操作参数归零。不涵盖其他服务。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(GodRuneRemoval, FreeRemoval,
+            "Preis für das gewöhnliche Entfernen von Ausrüstungsverbesserungen beim Schmied auf null setzen.",
+            "Set the fee for ordinary equipment-upgrade removal at a smith to zero.",
+            "将铁匠处普通装备强化移除费用设为零。",
+            "Free Merchant Services hat einen eigenen Schalter für Verbesserungen entfernen und setzt den jeweiligen Menüpreis auf null. God Mode verwendet den übergebenen Preis bei der Abrechnung. Andere Dienste sind nicht Teil dieser Regel. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Free Merchant Services has a separate toggle for removing upgrades and zeros the relevant menu price. God Mode uses the supplied price in settlement. Other services are not covered. Shared partial feature, not a full replacement or game test.",
+            "Free Merchant Services 有移除强化的独立开关，将相应菜单价格归零。God Mode 按传入金额结算。不涵盖其他服务。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgSellJunk, AutoSellJunk,
+            "Gewöhnlichen aufgesammelten Schrott automatisch ohne Händlerbesuch gegen Kronen verkaufen.",
+            "Automatically sell ordinary collected junk for crowns without visiting a merchant.",
+            "自动出售拾取的普通杂物换取金币，无需拜访商人。",
+            "AG verarbeitet Warteschlange und Inventarscan, Auto Sell Junk reagiert auf Inventarereignisse. Preisbasis, Filter und Schutzregeln unterscheiden sich. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG processes a queue and inventory scan; Auto Sell Junk reacts to inventory events. Price basis, filters and safeguards differ. Shared partial feature, not a full replacement or game test.",
+            "AG 处理队列并扫描库存；Auto Sell Junk 响应库存事件。价格基础、筛选与保护规则不同。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgSellJunk, AutoSellJunk,
+            "Gewöhnlichen aufgesammelten Schrott automatisch in Zerlegebestandteile umwandeln, ohne einen Schmied zu besuchen.",
+            "Automatically convert ordinary collected junk into dismantling components without visiting a smith.",
+            "自动将拾取的普通杂物分解成材料，无需拜访铁匠。",
+            "AG zerlegt ohne Gebühr; Auto Sell Junk prüft Zerlegekosten und Mindestreserve und bietet einen dynamischen Modus. Nicht jeder Gegenstand wird zerlegt. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG dismantles without a fee; Auto Sell Junk checks dismantling costs and a cash reserve and offers a dynamic mode. Not every item is dismantled. Shared partial feature, not a full replacement or game test.",
+            "AG 免费分解；Auto Sell Junk 检查分解费用和最低金币储备，并提供动态模式。并非所有物品均会分解。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(GodFunds, RichMerchants,
+            "Händlergeld bei regulärer Initialisierung und der zeitgesteuerten Geldauffüllung erhöhen.",
+            "Increase merchant funds during normal initialization and timed fund replenishment.",
+            "提高普通商人的初始资金及定时补充资金。",
+            "Moderately Rich Merchants verdoppelt Grundbeträge in den geprüften Pfaden und erhöht Kassenlimits; God Mode nutzt einen konfigurierbaren Faktor. Das Auffüllen auf einen Mindestbetrag beim Gespräch ist eine andere Funktion. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Moderately Rich Merchants doubles base amounts in the verified paths and raises caps; God Mode uses a configurable factor. Topping up to a minimum on conversation is a separate feature. Shared partial feature, not a full replacement or game test.",
+            "Moderately Rich Merchants 在已验证流程中将基础金额翻倍并提高上限；God Mode 使用可配置倍率。交谈时补足最低金额是独立功能。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(GodFunds, RichMerchants,
+            "Zeitgesteuerte Händlergeld-Auffüllung nach einem Spieltag ermöglichen.",
+            "Enable timed merchant fund replenishment after one in-game day.",
+            "允许商人资金在一个游戏日后定时补充。",
+            "Moderately Rich Merchants setzt den Standard auf einen Tag; God Mode bietet eine einstellbare Gesprächsprüfung mit einem Tag als mögliche Einstellung. Das ist keine garantierte vollständige Kassenauffüllung. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "Moderately Rich Merchants sets the default to one day; God Mode provides a configurable conversation-time check with one day as an option. This is not guaranteed full replenishment. Shared partial feature, not a full replacement or game test.",
+            "Moderately Rich Merchants 将默认设为一天；God Mode 在交谈时检查可配置间隔，一天是可选值。不保证完全补满资金。 仅为共同的部分功能，不代表完全替代或游戏测试。"),
+        new(AgCraft, FreeRepair,
+            "Gesamtgebühr der Sammelreparatur ausgerüsteter reparierbarer Gegenstände beim Schmied auf null setzen.",
+            "Set the total bulk-repair fee for equipped repairable items at a smith to zero.",
+            "将铁匠处已装备可修理物品的批量修理总费用设为零。",
+            "AG nullt die Abfrage der Gesamtgebühr; Free Merchant Services ersetzt zusätzlich die tatsächliche Sammelreparatur und setzt deren Preisfaktor auf null. God Mode wird bewusst nicht gemeldet, weil er die Gebühr erneut berechnet. Gemeinsame Teilfunktion, kein vollständiger Ersatz oder Spieltest.",
+            "AG zeros the total-fee query; Free Merchant Services also replaces the actual bulk repair and zeros its price factor. God Mode is deliberately excluded because it recalculates the fee. Shared partial feature, not a full replacement or game test.",
+            "AG 将总费用查询归零；Free Merchant Services 还替换实际批量修理并将价格倍率归零。God Mode 会重新计算费用，故不纳入。 仅为共同的部分功能，不代表完全替代或游戏测试。")
     ];
     internal static int RadarRuleCount => VerifiedRadarRules.Length;
 
