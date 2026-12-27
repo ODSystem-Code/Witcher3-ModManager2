@@ -1,0 +1,86 @@
+name: Windows release 0.4.7c
+on:
+  push:
+    branches: [release-v0.4.7c]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0ed2780d48424eacfc4ebc942d1563d579a6ef10
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build Windows x64
+        shell: pwsh
+        run: |
+          dotnet publish WitcherWerkstatt.csproj --configfile NuGet.Config -c Release -r win-x64 --self-contained false -o publish
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $version = (Get-Item -LiteralPath 'publish/WitcherWerkstatt.dll').VersionInfo.ProductVersion
+          if ($version -ne '0.4.7c') { throw "Unexpected product version: $version" }
+      - name: Test removing and restoring existing mods
+        shell: pwsh
+        run: |
+          $report = Join-Path $PWD 'existing-mod-test.txt'
+          $proc = Start-Process -FilePath 'publish/WitcherWerkstatt.exe' -ArgumentList @('--self-test-existing', ('"' + $report + '"')) -PassThru -Wait
+          if (Test-Path $report) { Get-Content -LiteralPath $report }
+          if ($proc.ExitCode -ne 0 -or !(Test-Path $report)) { throw 'Existing mod test failed' }
+      - name: Render Carbon Forge preview
+        shell: pwsh
+        run: |
+          $preview = Join-Path $PWD 'carbon-forge-preview.png'
+          $proc = Start-Process -FilePath 'publish/WitcherWerkstatt.exe' -ArgumentList @('--render', ('"' + $preview + '"')) -PassThru -Wait
+          if (Test-Path "$preview.error.txt") { Get-Content -LiteralPath "$preview.error.txt" }
+          if ($proc.ExitCode -ne 0 -or !(Test-Path $preview) -or (Get-Item $preview).Length -eq 0) { throw 'UI preview failed' }
+      - name: Prepare Windows package
+        shell: pwsh
+        run: |
+          Rename-Item -LiteralPath 'publish/WitcherWerkstatt.exe' -NewName 'The Witcher3 ModManager².exe'
+          Copy-Item -LiteralPath README.txt,SharpCompress-LICENSE.txt,CHANGELOG.md -Destination publish
+          Compress-Archive -Path 'publish/*' -DestinationPath 'Witcher3-ModManager2-v0.4.7c-Windows.zip'
+          if (!(Test-Path 'Witcher3-ModManager2-v0.4.7c-Windows.zip')) { throw 'Missing ZIP' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Witcher3-ModManager2-v0.4.7c-Windows
+          path: Witcher3-ModManager2-v0.4.7c-Windows.zip
+          if-no-files-found: error
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Witcher3-ModManager2-v0.4.7c-Windows
+      - name: Publish new release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=Witcher3-ModManager2-v0.4.7c-Windows.zip
+          unzip -t "$archive"
+          sha=$(sha256sum "$archive" | cut -d' ' -f1)
+          cat > release-notes.md <<'EOF'
+          ## Carbon Forge (Color)
+          
+          Schwarz, Signalgelb und Kupfer für Hauptfenster, Hexersinne, Systemprüfung und native Fensterrahmen. Die Seitenbereiche sind responsiv (bis 260/380 px), die Nexus-Vorschau ist 150 px hoch. Typografie, Anordnung, Wolfsmedaillon und Mod-Verwaltungsfunktionen bleiben erhalten.
+          
+          Sichtbare Produktversion: **0.4.7c (Color)**; technische Version: 0.4.7.
+          
+          Das Windows-ZIP vollständig entpacken und **The Witcher3 ModManager².exe** starten. Benötigt die .NET 10 Desktop Runtime für Windows x64.
+          
+          Automatisiert geprüft: Windows-Release-Build, Entfernen und Wiederherstellen vorhandener Mods sowie Rendern der Oberfläche. Kein Spieltest auf einem realen Windows-Spielrechner.
+          
+          [Alle Änderungen](https://github.com/ODSystem-Code/Witcher3-ModManager2/blob/0ed2780d48424eacfc4ebc942d1563d579a6ef10/CHANGELOG.md)
+          EOF
+          printf '\nSHA-256: `%s`\n' "$sha" >> release-notes.md
+          gh release create v0.4.7c "$archive" --target 0ed2780d48424eacfc4ebc942d1563d579a6ef10 --title 'The Witcher 3 ModManager² v0.4.7c – Carbon Forge' --notes-file release-notes.md --latest
