@@ -357,6 +357,7 @@
         <Button x:Name="FolderButton" Click="OpenFolder" Margin="0,0,6,6" Content="{local:Loc 'Dateiort'}"/>
         <Button x:Name="FilesButton" Click="OpenFiles" Content="Nexus ↓" Margin="0,0,6,6"/>
         <Button x:Name="NexusButton" Click="OpenNexus" Margin="0,0,6,6" Content="Nexus"/>
+        <Button x:Name="ReduxTransferButton" Click="TakeOverRedux" Margin="0,0,6,6" Visibility="Collapsed" Content="{local:Loc 'Von Redux übernehmen'}"/>
         <Button x:Name="UpdateButton" Click="UpdateMod" Margin="0,0,6,6" Content="{local:Loc 'Archiv aktualisieren'}"/>
         <Button x:Name="RemoveButton" Click="RemoveMod" Margin="0,0,6,6" Content="{local:Loc 'Deinstallieren'}"/>
        </WrapPanel>

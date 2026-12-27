@@ -247,6 +247,7 @@ public partial class MainWindow : Window
             ? Visibility.Visible : Visibility.Collapsed;
         FilesButton.Visibility = NexusButton.Visibility = NexusAddress(mod) is not null ? Visibility.Visible : Visibility.Collapsed;
         UpdateNexusCard(mod);
+        ReduxTransferButton.Visibility = mod is { Origin: "Redux", Receipt: null, Removed: false } ? Visibility.Visible : Visibility.Collapsed;
         UpdateButton.Visibility = owned ? Visibility.Visible : Visibility.Collapsed;
         RemoveButton.Content = T(mod?.Removed == true ? "Endgültig entfernen" : "Deinstallieren");
         RemoveButton.Visibility = owned || mod?.CanRemove == true || mod is { Removed: true, ExistingKey: not null }
@@ -351,6 +352,14 @@ public partial class MainWindow : Window
             _ = PlanAndApply(() => engine.ChangePackage(receipt, false), question, button);
         else if (mod.ExistingKey is { } key)
             _ = PlanAndApply(() => engine.ChangeExisting(key, action), question, button);
+    }
+
+    private void TakeOverRedux(object sender, RoutedEventArgs e)
+    {
+        if (busy || Selection.Mod is not { Origin: "Redux", ExistingKey: { } key, Removed: false }) return;
+        if (MessageBox.Show(this, T("Bitte Redux vollständig schließen. Für diese Mod wird der Redux-Eintrag nach der Sicherung entfernt. Spiel-Dateien bleiben unverändert. Fortfahren?"),
+            T("Von Redux übernehmen"), MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+        _ = PlanAndApply(() => engine.TakeOverRedux(key), "Redux-Mod übernehmen?", "Übernehmen");
     }
 
     private void RemoveMod(object sender, RoutedEventArgs e)
@@ -486,6 +495,14 @@ public partial class MainWindow : Window
                 : UpdateFileSummary(plan.Changes.Where(change => plan.UpdateBackupFolder is null ||
                     !change.Path.StartsWith(plan.UpdateBackupFolder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)).ToArray())
         };
+        if (plan.Transfer is { } transfer)
+            preview.Text = T("Die Mod-Dateien und die Ladereihenfolge bleiben beim Übernehmen unverändert. Redux gibt nur diesen Eintrag ab. Die Sicherung enthält die Originaldateien und die bisherige Redux-Verwaltung.")
+                + Environment.NewLine + Environment.NewLine
+                + transfer.Name + " · " + T("Version") + " " + (string.IsNullOrWhiteSpace(transfer.Version) ? "—" : transfer.Version)
+                + Environment.NewLine + (transfer.Nexus.Length > 0 ? transfer.Nexus + Environment.NewLine : "")
+                + T("Zu übernehmende Dateien: {0}", transfer.Files.Length) + Environment.NewLine
+                + T("Sicherungsordner: {0}", transfer.BackupFolder) + Environment.NewLine + Environment.NewLine
+                + string.Join(Environment.NewLine, transfer.Files.Select(file => file.Path));
         if (plan.Title == "Endgültig entfernen")
             preview.Text = T("Nur der Wiederherstellungseintrag wird entfernt. Dateien im Spielordner und gemeinsame Dateien bleiben unverändert.");
         if (plan.Protected is { Length: > 0 })
@@ -496,7 +513,7 @@ public partial class MainWindow : Window
             var message = plan.Overwrite ? T("Diese Mod ist bereits installiert. Möchtest du sie mit dem ausgewählten Archiv überschreiben?") :
                 "";
             if (plan.Title == "Dateien dieser Mod sind bereits vorhanden.")
-                message = T("Diese Dateien werden außerhalb der Werkstatt verwaltet.");
+                message = T("Diese Dateien werden außerhalb der Werkstatt verwaltet.") + Environment.NewLine + T("Bei einer Redux-Mod wähle den vorhandenen Eintrag in der Bibliothek und „Von Redux übernehmen“. Öffne danach das Update-Archiv erneut.");
             preview.Text = (message.Length == 0 ? "" : message + Environment.NewLine + Environment.NewLine) + installed +
                 Environment.NewLine + Environment.NewLine + preview.Text;
         }

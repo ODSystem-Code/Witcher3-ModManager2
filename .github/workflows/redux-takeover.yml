@@ -1,0 +1,90 @@
+name: Redux takeover test release 0.4.7.1
+on:
+  push:
+    branches: [feature/redux-takeover-0471]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build Windows x64
+        shell: pwsh
+        run: |
+          dotnet publish WitcherWerkstatt.csproj --configfile NuGet.Config -c Release -r win-x64 --self-contained false -o publish
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $version = (Get-Item -LiteralPath 'publish/WitcherWerkstatt.dll').VersionInfo.ProductVersion
+          if ($version -ne '0.4.7.1') { throw "Unexpected product version: $version" }
+      - name: Verify Redux migration and update
+        shell: pwsh
+        run: |
+          $report = Join-Path $PWD 'redux-transfer-report.txt'
+          $proc = Start-Process -FilePath 'publish/WitcherWerkstatt.exe' -ArgumentList @('--self-test-redux', ('"' + $report + '"')) -PassThru -Wait
+          if (Test-Path $report) { Get-Content -LiteralPath $report }
+          if ($proc.ExitCode -ne 0 -or !(Test-Path $report)) { throw 'Redux transfer test failed' }
+      - name: Regression test existing mods
+        shell: pwsh
+        run: |
+          $report = Join-Path $PWD 'existing-mod-test.txt'
+          $proc = Start-Process -FilePath 'publish/WitcherWerkstatt.exe' -ArgumentList @('--self-test-existing', ('"' + $report + '"')) -PassThru -Wait
+          if (Test-Path $report) { Get-Content -LiteralPath $report }
+          if ($proc.ExitCode -ne 0 -or !(Test-Path $report)) { throw 'Existing mod test failed' }
+      - name: Render Carbon Forge preview
+        shell: pwsh
+        run: |
+          $preview = Join-Path $PWD 'carbon-forge-preview.png'
+          $proc = Start-Process -FilePath 'publish/WitcherWerkstatt.exe' -ArgumentList @('--render', ('"' + $preview + '"')) -PassThru -Wait
+          if (Test-Path "$preview.error.txt") { Get-Content -LiteralPath "$preview.error.txt" }
+          if ($proc.ExitCode -ne 0 -or !(Test-Path $preview) -or (Get-Item $preview).Length -eq 0) { throw 'UI preview failed' }
+      - name: Prepare Windows package
+        shell: pwsh
+        run: |
+          Rename-Item -LiteralPath 'publish/WitcherWerkstatt.exe' -NewName 'The Witcher3 ModManager².exe'
+          Copy-Item -LiteralPath README.txt,SharpCompress-LICENSE.txt,CHANGELOG.md -Destination publish
+          Compress-Archive -Path 'publish/*' -DestinationPath 'Witcher3-ModManager2-v0.4.7.1-Windows.zip'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Witcher3-ModManager2-v0.4.7.1-Windows
+          path: Witcher3-ModManager2-v0.4.7.1-Windows.zip
+          if-no-files-found: error
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Witcher3-ModManager2-v0.4.7.1-Windows
+      - name: Publish Redux transfer prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=Witcher3-ModManager2-v0.4.7.1-Windows.zip
+          unzip -t "$archive"
+          sha=$(sha256sum "$archive" | cut -d' ' -f1)
+          cat > release-notes.md <<'EOF'
+          ## Redux-Übernahme – Testversion
+          
+          Carbon Forge bleibt erhalten. Unter **Pfade und Import** den Redux-Ordner mit installed.xml prüfen. Redux und das Spiel vollständig schließen. Eine vollständig aktive Redux-Mod in der Bibliothek wählen und **Von Redux übernehmen** anklicken. Vorschau und Sicherung prüfen, dann bestätigen. Anschließend kann die Mod über das passende Archiv aktualisiert werden.
+          
+          Die Übernahme sichert Mod-Dateien und vorhandene Redux-/Einstellungsdaten, ändert keine Spiel-Dateien oder Ladereihenfolge und entfernt nur den ausgewählten Redux-Eintrag. Gemeinsam genutzte, geschützte, unbekannte, fehlende oder inaktive Bestandteile werden abgelehnt. Eine übernommene Mod nicht erneut in Redux verwalten.
+          
+          **Vorabversion:** Automatisierter Windows-Build, Redux-Übernahme mit synthetischem Modbestand, Konflikt- und Wiederherstellungstests, Aktualisierung und Carbon-Forge-Render. Noch nicht mit einem realen Redux-Spielbestand getestet. Zunächst mit einer einfachen einzelnen Mod beginnen. 0.4.7c bleibt das stabile Release; der separate Entwicklungszweig 0.4.8 bleibt unberührt.
+          
+          Das ZIP vollständig entpacken und **The Witcher3 ModManager².exe** starten. Benötigt .NET 10 Desktop Runtime für Windows x64.
+          EOF
+          printf '\nSHA-256: `%s`\n' "$sha" >> release-notes.md
+          gh release create v0.4.7.1 "$archive" --target "$SOURCE_SHA" --title 'The Witcher 3 ModManager² v0.4.7.1 – Redux-Übernahme (Test)' --notes-file release-notes.md --prerelease --latest=false

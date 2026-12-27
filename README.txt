@@ -1,5 +1,5 @@
 THE WITCHER 3 MODMANAGER²
-Version 0.4.7c · ODSystem
+Version 0.4.7.1 · ODSystem
 For The Witcher 3: Wild Hunt – Remastered on Windows
 
 
@@ -25,11 +25,18 @@ START
 4. Open ZIP, RAR, or 7z mod archives via "Add archive" or
    Drag them into the window. Check the preview before applying.
 
+REDUX TAKEOVER
+Close Redux and the game. Select one fully enabled Redux mod in the library,
+choose “Take over from Redux” and check the preview and backup folder.
+Game files and load order remain unchanged; the selected Redux entry is removed.
+Shared/protected/unknown or missing components are blocked. Do not manage
+transferred mods with Redux again. Test one simple mod first.
+
 The ModManager² is an independent tool from ODSystem.
 
 
 THE WITCHER 3 MODMANAGER²
-Version 0.4.7c · ODSystem
+Version 0.4.7.1 · ODSystem
 Für The Witcher 3: Wild Hunt – Remastered unter Windows
 
 
@@ -54,5 +61,13 @@ STARTEN
    Dokumentenordner von The Witcher 3.
 4. Öffne ZIP-, RAR- oder 7z-Modarchive über „Archiv hinzufügen“ oder
    ziehe sie in das Fenster. Prüfe die Vorschau vor dem Anwenden.
+
+REDUX-ÜBERNAHME
+Redux und das Spiel schließen. Eine vollständig aktive Redux-Mod in der
+Bibliothek auswählen, „Von Redux übernehmen“ anklicken und Vorschau sowie
+Sicherungsordner prüfen. Spiel-Dateien und Ladereihenfolge bleiben unverändert;
+nur der ausgewählte Redux-Eintrag wird entfernt. Gemeinsame, geschützte,
+unbekannte oder fehlende Bestandteile werden abgelehnt. Übernommene Mods
+nicht erneut mit Redux verwalten. Zunächst eine einfache Mod testen.
 
 Der ModManager² ist ein unabhängiges Werkzeug von ODSystem.

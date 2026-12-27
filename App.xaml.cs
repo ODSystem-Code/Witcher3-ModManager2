@@ -18,6 +18,12 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        if (e.Args.Length == 2 && e.Args[0] == "--self-test-redux")
+        {
+            try { File.WriteAllText(e.Args[1], Test.RunRedux(Path.GetDirectoryName(Path.GetFullPath(e.Args[1]))!)); Shutdown(0); }
+            catch (Exception ex) { File.WriteAllText(e.Args[1], ex.ToString()); Shutdown(1); }
+            return;
+        }
         if (e.Args.Length == 2 && e.Args[0] == "--self-test-existing")
         {
             try { File.WriteAllText(e.Args[1], Test.RunExisting(Path.GetDirectoryName(Path.GetFullPath(e.Args[1]))!)); Shutdown(0); }
@@ -76,7 +82,7 @@ internal static class PreviewBackground
     }
 }
 
-internal static class Test
+internal static partial class Test
 {
     private static void Check(bool success, string description)
     {

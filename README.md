@@ -1,8 +1,8 @@
 # The Witcher 3 ModManager²
 
-**Quellcode: 0.4.7c · Carbon Forge** – optische Überarbeitung ohne Funktionsänderungen.
+**Testversion 0.4.7.1 · Carbon Forge mit Redux-Übernahme** – bestehende Mods einzeln und mit Sicherung übernehmen.
 
-**[Windows-Version 0.4.7c herunterladen](https://github.com/ODSystem-Code/Witcher3-ModManager2/releases/download/v0.4.7c/Witcher3-ModManager2-v0.4.7c-Windows.zip)** · [Änderungen](CHANGELOG.md) · [Support](README.txt)
+**[Windows-Testversion 0.4.7.1 herunterladen](https://github.com/ODSystem-Code/Witcher3-ModManager2/releases/download/v0.4.7.1/Witcher3-ModManager2-v0.4.7.1-Windows.zip)** · [Änderungen](CHANGELOG.md) · [Support](README.txt)
 
 Verwalte Mods für The Witcher 3 auf Windows. Prüfe Archive vor der Installation, ändere die Ladereihenfolge und finde heraus, welche Mod einen Fehler auslöst.
 
@@ -13,6 +13,17 @@ Verwalte Mods für The Witcher 3 auf Windows. Prüfe Archive vor der Installatio
 3. Überprüfe den Spielpfad und führe die Systemprüfung aus. Sie zeigt dir zuerst die Befunde. Du entscheidest, welche Reparaturen du ausführst.
 
 Für die Nexus-Abfrage kannst du optional einen API-Schlüssel hinterlegen. Ein gelbes **?** bedeutet, dass der Manager den Update-Status nicht sicher bestimmen konnte. Bewege die Maus darüber, um den Grund zu sehen. Ein grüner **↑** zeigt ein verfügbares Update.
+
+## Von Redux übernehmen
+
+1. Prüfe unter **Pfade und Import**, dass der Redux-Ordner mit `installed.xml` ausgewählt ist. Schließe Redux und das Spiel. Die betreffende Mod muss vollständig aktiviert sein.
+2. Wähle die vorhandene Mod in der Bibliothek und klicke **Von Redux übernehmen**.
+3. Prüfe die Vorschau und den angegebenen Sicherungsordner; bestätige erst dann. Mod-Dateien und `mods.settings` bleiben unverändert. Nur der ausgewählte Eintrag wird aus Redux entfernt und in ModManager² registriert.
+4. Öffne anschließend das passende Update-Archiv über **Archiv aktualisieren**.
+
+Die Sicherung enthält die Originaldateien der Mod sowie Kopien des Redux-Index, der vorhandenen Metadaten und der vorhandenen Einstellungsdatei. Bewahre sie auf. Kopiere nicht den gesamten alten Redux-Index über einen neueren Stand zurück, da dies spätere Übernahmen überschreiben würde.
+
+Geteilte, geschützte oder unbekannte Bestandteile, fehlende Dateien und inaktive Mods werden in dieser Version bewusst nicht übernommen. Die bisherige Schutzfunktion bleibt aktiv. Verwalte eine übernommene Mod nicht erneut mit Redux. Teste zunächst eine einzelne, einfache Mod.
 
 ## Fehler eingrenzen
 
@@ -27,9 +38,9 @@ Die Screenshots zeigen die bisherige Farbgestaltung; die Funktionen sind in 0.4.
 
 ## English
 
-**Source: 0.4.7c · Carbon Forge** – visual refresh only; the Windows release is available as 0.4.7c.
+**Test release: 0.4.7.1 · Carbon Forge with Redux takeover.** Close Redux and the game, select an enabled Redux mod in the library, then choose “Take over from Redux”. Review and confirm the backup and file list. Shared, protected, missing and unknown components are blocked. The game files and load order remain unchanged during takeover. Do not manage the transferred mod with Redux again.
 
-[Download for Windows](https://github.com/ODSystem-Code/Witcher3-ModManager2/releases/download/v0.4.7c/Witcher3-ModManager2-v0.4.7c-Windows.zip) and extract the entire ZIP. Install the .NET 10 Desktop Runtime for Windows x64 and run **The Witcher3 ModManager².exe**. Check your game path before managing mods. The archive includes German, English and Simplified Chinese guides.
+[Download for Windows](https://github.com/ODSystem-Code/Witcher3-ModManager2/releases/download/v0.4.7.1/Witcher3-ModManager2-v0.4.7.1-Windows.zip) and extract the entire ZIP. Install the .NET 10 Desktop Runtime for Windows x64 and run **The Witcher3 ModManager².exe**. Check your game path before managing mods. The archive includes German, English and Simplified Chinese guides.
 
 ## Aus dem Quellcode bauen
 
@@ -39,6 +50,6 @@ Mit dem .NET 10 SDK unter Windows im Projektordner ausführen. Der Ordner `patch
 dotnet publish WitcherWerkstatt.csproj --configfile NuGet.Config -c Release -o .\publish
 ```
 
-Der lokale Build startet über `publish\WitcherWerkstatt.exe` und zeigt die Produktversion **0.4.7c** an. Die technische Assembly-Version bleibt 0.4.7.
+Der lokale Build startet über `publish\WitcherWerkstatt.exe` und zeigt die Produktversion **0.4.7.1** an.
 
-SHA-256 des Windows-ZIP: siehe [Release v0.4.7c](https://github.com/ODSystem-Code/Witcher3-ModManager2/releases/tag/v0.4.7c).
+SHA-256 des Windows-ZIP: siehe [Testrelease v0.4.7.1](https://github.com/ODSystem-Code/Witcher3-ModManager2/releases/tag/v0.4.7.1).

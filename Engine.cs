@@ -52,10 +52,10 @@ internal record ModRow(string Name, string Origin, string Category, string Versi
     public string Monogram => new(DisplayName.Where(char.IsLetterOrDigit).Take(2).Select(char.ToUpperInvariant).ToArray());
 }
 internal record Payload(string Path, string Hash);
-internal record Receipt(string Id, string Name, bool Enabled, Payload[] Files, string? Nexus = null, string? Version = null, string? ArchiveName = null);
+internal record Receipt(string Id, string Name, bool Enabled, Payload[] Files, string? Nexus = null, string? Version = null, string? ArchiveName = null, string? Category = null, string? Author = null);
 internal record Change(string Path, string? Before, string? After);
 internal record PackageUpdate(string FromVersion, string ToVersion);
-internal record Plan(string Title, Change[] Changes, string[]? Protected = null, string[]? Skipped = null, string[]? SavedLocalFiles = null, string? InstalledPackage = null, bool Overwrite = false, string[]? SharedFiles = null, Plan? RemoveShared = null, PackageUpdate? Update = null, string? UpdateBackupFolder = null, string? ExpectedManifest = null, RepairItem[]? RepairItems = null);
+internal record Plan(string Title, Change[] Changes, string[]? Protected = null, string[]? Skipped = null, string[]? SavedLocalFiles = null, string? InstalledPackage = null, bool Overwrite = false, string[]? SharedFiles = null, Plan? RemoveShared = null, PackageUpdate? Update = null, string? UpdateBackupFolder = null, string? ExpectedManifest = null, RepairItem[]? RepairItems = null, ReduxTransfer? Transfer = null, Change[]? ReadGuards = null);
 internal record OrderRow(string Name, int? Priority, string Origin)
 {
     public string OriginText => T(Origin);
@@ -237,7 +237,7 @@ internal sealed partial class Engine(Locations locations, string state)
             var priorities = names.Select(n => settings.Get(n).Priority).Distinct().ToArray();
             var parts = receipt.Files.Select(f => new Component(f.Path, f.Path.Split('/')[0])).ToArray();
             var source = NexusArchiveSource(receipt.Name);
-            rows.Add(new(receipt.Name, "Werkstatt", "Lokales Paket", receipt.Version ?? source.Version, "",
+            rows.Add(new(receipt.Name, "Werkstatt", receipt.Category ?? "Lokales Paket", receipt.Version ?? source.Version, receipt.Author ?? "",
                 receipt.Nexus ?? source.Url, receipt.Enabled,
                 priorities.Length == 1 ? priorities[0] : null, names, parts, receipt.Id, true, ArchiveName: receipt.ArchiveName ?? receipt.Name));
         }
@@ -572,7 +572,7 @@ internal sealed partial class Engine(Locations locations, string state)
         var source = NexusArchiveSource(archiveName);
         var oldUrl = old is null ? "" : old.Nexus ?? NexusArchiveSource(old.Name).Url;
         var newReceipt = new Receipt(id, old?.Name ?? archiveName, old?.Enabled ?? true, [.. files],
-            source.Url.Length > 0 ? source.Url : oldUrl, source.Version, Path.GetFileName(path));
+            source.Url.Length > 0 ? source.Url : oldUrl, source.Version, Path.GetFileName(path), old?.Category, old?.Author);
         return Package(all, initialManifest, old, newReceipt, old is null ? "Paket installieren" : "Paket aktualisieren",
             backUpUpdateEdits: old?.Enabled == true)
             with
@@ -787,9 +787,16 @@ internal sealed partial class Engine(Locations locations, string state)
             _ = SafePath(state, "existing.json");
             return;
         }
+        // Only the two exact Redux data files may be changed by a transfer or its recovery.
+        if (locations.Redux.Length > 0 && new[] { "installed.xml", "mod_metadata.json" }
+            .Any(name => IgnoreCase.Equals(Path.GetFullPath(Path.Combine(locations.Redux, name)), path)))
+        {
+            _ = SafePath(locations.Redux, Path.GetFileName(path));
+            return;
+        }
         var statePath = Relative(Path.GetRelativePath(state, path));
         var backupParts = statePath.Split('/');
-        if (backupParts.Length >= 4 && IgnoreCase.Equals(backupParts[0], "update-backups") &&
+        if (backupParts.Length >= 4 && (IgnoreCase.Equals(backupParts[0], "update-backups") || IgnoreCase.Equals(backupParts[0], "redux-backups")) &&
             Guid.TryParseExact(backupParts[1], "N", out _) &&
             IgnoreCase.Equals(SafePath(state, statePath), path)) return;
         var relative = Path.GetRelativePath(locations.Game, path);
@@ -845,6 +852,8 @@ internal sealed partial class Engine(Locations locations, string state)
         if (plan.ExpectedManifest != null && HashFile(Manifest) != plan.ExpectedManifest)
             throw new IOException(T("Seit der Vorschau geändert: {0}",Manifest));
         if (BelongsToCurrentInstallation(Journal)) throw new IOException(T("Eine frühere Änderung muss zuerst wiederhergestellt werden."));
+        if (plan.Transfer is { } transfer)
+            ValidateReduxTransfer(transfer, plan.ReadGuards ?? []);
         foreach (var change in plan.Changes)
         {
             CheckTarget(change.Path);
@@ -854,8 +863,15 @@ internal sealed partial class Engine(Locations locations, string state)
         AtomicCopy(Blob(Put(JsonSerializer.SerializeToUtf8Bytes(plan.Changes, Json))), Journal);
         try
         {
+            var transferValidated = false;
             foreach (var change in plan.Changes)
             {
+                if (plan.Transfer is { } pendingTransfer && !transferValidated &&
+                    !change.Path.StartsWith(pendingTransfer.BackupFolder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                {
+                    ValidateReduxTransfer(pendingTransfer, plan.ReadGuards ?? []);
+                    transferValidated = true;
+                }
                 if (change.Before != null && HashFile(change.Path) != change.Before)
                     throw new IOException(T("Seit der Vorschau geändert: {0}", change.Path));
                 Write(change.Path, change.After, change.Before != null);
